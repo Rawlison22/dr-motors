@@ -26,7 +26,7 @@ export function dotStyle(name: string, image: string): React.CSSProperties {
 export function ColorDots({ model, active, onPick }: {
   model: CatalogModel; active: string; onPick: (image: string, name: string) => void;
 }) {
-  if (model.colors.length < 2) return null;
+  if (model.colors.length === 0) return null;
   return (
     <div className="color-dots" role="group" aria-label={`Cores de ${model.name}`}>
       {model.colors.map((c, i) => (

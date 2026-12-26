@@ -207,8 +207,15 @@ export const catalog: CatalogModel[] = [
    "Disco / Tambor"
   ]
  ],
- "colors": [],
- "colorNames": [],
+ "colors": [
+  {
+   "name": "Vermelho",
+   "image": B + "motos/jet-125c/JET_125.png"
+  }
+ ],
+ "colorNames": [
+  "Vermelho"
+ ],
  "cover": B + "motos/jet-125c/JET_125.png",
  "gallery": [
   B + "motos/jet-125c/IMG_3718.jpg",
@@ -10403,8 +10410,15 @@ export const catalog: CatalogModel[] = [
    "FULL LED, dois modos de condução, pisca alerta, portas USB e USB-C, multimídia mp3/mp4, câmera de ré, alto falantes, porta copos e bagageiro traseiro"
   ]
  ],
- "colors": [],
- "colorNames": [],
+ "colors": [
+  {
+   "name": "Azul",
+   "image": "https://www.shineray.com.br/wp-content/uploads/2025/01/CGE-Rover-1.webp"
+  }
+ ],
+ "colorNames": [
+  "Azul"
+ ],
  "cover": "https://www.shineray.com.br/wp-content/uploads/2025/01/CGE-Rover-1.webp",
  "gallery": [
   "https://www.shineray.com.br/wp-content/uploads/2024/10/Itens-de-Serie-CGE-Rover-01-1.webp",
@@ -10774,8 +10788,15 @@ export const catalog: CatalogModel[] = [
    "Dois modos de condução, pisca alerta, bancos revestidos de couro e iluminação Full LED"
   ]
  ],
- "colors": [],
- "colorNames": [],
+ "colors": [
+  {
+   "name": "Branco",
+   "image": "https://www.shineray.com.br/wp-content/uploads/2024/05/CGE8.webp"
+  }
+ ],
+ "colorNames": [
+  "Branco"
+ ],
  "cover": "https://www.shineray.com.br/wp-content/uploads/2024/05/CGE8.webp",
  "gallery": [
   "https://www.shineray.com.br/wp-content/uploads/2024/04/Album-CGE-8-1.webp",
