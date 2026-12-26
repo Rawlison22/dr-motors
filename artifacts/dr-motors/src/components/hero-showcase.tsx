@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { heroPhotos } from '@/lib/hero-photos';
 
-// Fundo do hero: carrossel com uma foto com cenário de cada um dos 74 modelos,
+// Fundo do hero: carrossel com uma foto da moto inteira de cada um dos 74 modelos (cenário quando o oficial tem; senão sem fundo),
 // atrás do texto inicial, em ordem ALEATÓRIA e rodando sem parar — mesmo com
 // a aba oculta ou o hero fora da tela. Ao voltar, já está em outra foto:
 // o avanço é calculado pelo tempo decorrido, então mesmo que o navegador
@@ -86,10 +86,10 @@ export function HeroBackground() {
   return (
     <div className="hero-bg" aria-hidden="true">
       {prev !== null && prev !== idx && (
-        <img key={`prev-${prev}`} className="hero-bg-photo is-active"
+        <img key={`prev-${prev}`} className={`hero-bg-photo is-active ${heroPhotos[prev].fit === 'contain' ? 'is-contain' : ''}`}
           src={heroPhotos[prev].src} alt="" referrerPolicy="no-referrer" draggable={false} />
       )}
-      <img key={`cur-${idx}`} className="hero-bg-photo is-active hero-bg-photo-in"
+      <img key={`cur-${idx}`} className={`hero-bg-photo is-active hero-bg-photo-in ${current.fit === 'contain' ? 'is-contain' : ''}`}
         src={current.src} alt="" referrerPolicy="no-referrer" draggable={false}
         loading="eager" />
       <div className="hero-bg-overlay" />
