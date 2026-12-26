@@ -13,7 +13,7 @@ export const heroPhotos: HeroPhoto[] = [
   { name: "JET 50", src: "https://www.shineray.com.br/wp-content/uploads/2026/03/01-scaled.webp", fit: "cover" }, // cenario-inteira
   { name: "Jet 125C", src: `${B}motos/jet-125c/IMG_3718.jpg`, fit: "cover" }, // local-loja
   { name: "New Jet 125C", src: "https://www.shineray.com.br/wp-content/uploads/2026/02/Cor-JET-125-1.webp", fit: "contain" }, // inteira-sem-fundo
-  { name: "JET 125 EFI", src: "https://www.shineray.com.br/wp-content/uploads/2026/02/Cor-JET-125-1.webp", fit: "contain" }, // inteira-sem-fundo
+  { name: "JET 125 EFI", src: "https://www.shineray.com.br/wp-content/uploads/2026/02/Cor-JET-125-5.webp", fit: "contain" }, // inteira-sem-fundo
   { name: "Rio 125 EFI", src: "https://www.shineray.com.br/wp-content/uploads/2023/12/Cor-RIO-125-EFI.webp", fit: "contain" }, // inteira-sem-fundo
   { name: "New JEF 150", src: "https://www.shineray.com.br/wp-content/uploads/2023/08/Cor-JEF-150.png", fit: "contain" }, // inteira-sem-fundo
   { name: "New JEF 170", src: "https://www.shineray.com.br/wp-content/uploads/2026/06/01-scaled.webp", fit: "cover" }, // cenario-inteira

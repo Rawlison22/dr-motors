@@ -34,7 +34,7 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Cilindrada",
-   "47,6 cc"
+   "47,9 cc"
   ],
   [
    "Potência máxima",
@@ -113,20 +113,8 @@ export const catalog: CatalogModel[] = [
    "Tambor (Ø=110mm)"
   ],
   [
-   "Potência",
-   "2,7 – 3,6 cv"
-  ],
-  [
    "Alimentação",
    "Carburador"
-  ],
-  [
-   "Tanque",
-   "3,5 L"
-  ],
-  [
-   "Freios",
-   "Disco / Tambor"
   ],
   [
    "Iluminação",
@@ -336,16 +324,8 @@ export const catalog: CatalogModel[] = [
    "Tambor (Ø = 111mm) com acionamento mecânico"
   ],
   [
-   "Potência",
-   "8,15 cv"
-  ],
-  [
    "Alimentação",
    "Carburador"
-  ],
-  [
-   "Tanque",
-   "3 L"
   ],
   [
    "Painel",
@@ -354,10 +334,6 @@ export const catalog: CatalogModel[] = [
   [
    "Rodas",
    "Liga leve, aro 17\" dianteira e 14\" traseira"
-  ],
-  [
-   "Freio dianteiro",
-   "Disco"
   ],
   [
    "Iluminação",
@@ -536,10 +512,6 @@ export const catalog: CatalogModel[] = [
    "Liga leve, aro 17\" dianteira e 14\" traseira"
   ],
   [
-   "Freio dianteiro",
-   "Disco"
-  ],
-  [
    "Acessórios",
    "Porta USB 5V, gancho para bolsa e protetor de escapamento"
   ],
@@ -702,14 +674,6 @@ export const catalog: CatalogModel[] = [
   [
    "Alimentação",
    "Injeção eletrônica (EFI)"
-  ],
-  [
-   "Freio dianteiro",
-   "Hidráulico Disco (Ø = 220mm)"
-  ],
-  [
-   "Freio traseiro",
-   "Tambor (Ø = 111mm)"
   ],
   [
    "Painel",
@@ -877,10 +841,6 @@ export const catalog: CatalogModel[] = [
    "Liga leve aro 17”"
   ],
   [
-   "Freio dianteiro",
-   "Disco"
-  ],
-  [
    "Iluminação",
    "Farol FULL LED e lanternas full led"
   ],
@@ -1036,14 +996,6 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Traseiro",
-   "Tambor (Ø=128mm) com acionamento mecânico"
-  ],
-  [
-   "Freio dianteiro",
-   "Disco (Ø=235mm) com acionamento hidráulico"
-  ],
-  [
-   "Freio traseiro",
    "Tambor (Ø=128mm) com acionamento mecânico"
   ]
  ],
@@ -1219,10 +1171,6 @@ export const catalog: CatalogModel[] = [
   [
    "Alimentação",
    "Carburador"
-  ],
-  [
-   "Freios",
-   "Disco / Disco"
   ],
   [
    "Painel",
@@ -1422,10 +1370,6 @@ export const catalog: CatalogModel[] = [
    "Raiadas, aro 19\" dianteira e 17\" traseira"
   ],
   [
-   "Freios",
-   "Disco dianteiro e traseiro"
-  ],
-  [
    "Iluminação",
    "Full LED com luz DRL"
   ],
@@ -1599,20 +1543,8 @@ export const catalog: CatalogModel[] = [
    "Disco (Ø=220mm) com acionamento hidráulico"
   ],
   [
-   "Potência",
-   "15,63 cv"
-  ],
-  [
-   "Torque",
-   "14 Nm"
-  ],
-  [
    "Alimentação",
    "Injeção eletrônica EFI"
-  ],
-  [
-   "Tanque",
-   "14,5 L"
   ],
   [
    "Painel",
@@ -1621,10 +1553,6 @@ export const catalog: CatalogModel[] = [
   [
    "Rodas",
    "Raiadas, aro 19\" dianteira e 17\" traseira"
-  ],
-  [
-   "Freios",
-   "Disco dianteiro e traseiro"
   ],
   [
    "Iluminação",
@@ -1805,18 +1733,6 @@ export const catalog: CatalogModel[] = [
    "ABS de duplo canal"
   ],
   [
-   "Potência",
-   "27,9 cv"
-  ],
-  [
-   "Torque",
-   "22,5 Nm"
-  ],
-  [
-   "Freios",
-   "ABS 2 canais"
-  ],
-  [
    "Alimentação",
    "Injeção eletrônica (EFI)"
   ],
@@ -1983,10 +1899,6 @@ export const catalog: CatalogModel[] = [
   [
    "Rodas",
    "Liga leve, aro 17\" dianteira e 14\" traseira"
-  ],
-  [
-   "Freio dianteiro",
-   "Disco"
   ],
   [
    "Iluminação",
@@ -2278,7 +2190,7 @@ export const catalog: CatalogModel[] = [
    "Convencional (dois amortecedores)"
   ],
   [
-   "Peso liquido",
+   "Peso líquido",
    "116 kg"
   ],
   [
@@ -2316,14 +2228,6 @@ export const catalog: CatalogModel[] = [
   [
    "Tipo de freio",
    "CBS com acionamento mecânico"
-  ],
-  [
-   "Freio dianteiro",
-   "Disco (Ø=230mm) com acionamento hidráulico"
-  ],
-  [
-   "Freio traseiro",
-   "Tambor (Ø=130mm) com acionamento mecânico"
   ]
  ],
  "colors": [
@@ -2626,14 +2530,6 @@ export const catalog: CatalogModel[] = [
    "Injeção eletrônica"
   ],
   [
-   "Freio dianteiro",
-   "Disco (Ø=210mm) com acionamento hidráulico"
-  ],
-  [
-   "Freio traseiro",
-   "Tambor (Ø=130mm)"
-  ],
-  [
    "Painel",
    "100% digital"
   ],
@@ -2782,10 +2678,6 @@ export const catalog: CatalogModel[] = [
   [
    "Rodas",
    "Liga leve aro 17”"
-  ],
-  [
-   "Freio dianteiro",
-   "Disco"
   ],
   [
    "Iluminação",
@@ -2943,14 +2835,6 @@ export const catalog: CatalogModel[] = [
   [
    "Traseiro",
    "Tambor (Ø=130mm) com acionamento mecânico"
-  ],
-  [
-   "Freio dianteiro",
-   "Disco (Ø=240mm) com acionamento hidráulico"
-  ],
-  [
-   "Freio traseiro",
-   "Tambor (Ø=130mm) com acionamento mecânico"
   ]
  ],
  "colors": [
@@ -3058,10 +2942,6 @@ export const catalog: CatalogModel[] = [
   [
    "Suspensão traseira",
    "Balança monoamortecedora (monoshock)"
-  ],
-  [
-   "Peso bruto",
-   "194kg"
   ],
   [
    "Peso líquido",
@@ -3902,10 +3782,7 @@ export const catalog: CatalogModel[] = [
   "https://www.shineray.com.br/wp-content/uploads/2026/08/07-1.webp",
   "https://www.shineray.com.br/wp-content/uploads/2026/08/08.webp",
   "https://www.shineray.com.br/wp-content/uploads/2026/08/09.webp",
-  "https://www.shineray.com.br/wp-content/uploads/2026/08/10.webp",
-  "https://www.shineray.com.br/wp-content/uploads/2026/08/Cor-Denver-400.webp",
-  "https://www.shineray.com.br/wp-content/uploads/2026/08/Cromado-Denver-400.webp",
-  "https://www.shineray.com.br/wp-content/uploads/2026/08/Cor-Denver-400@1x_1.png"
+  "https://www.shineray.com.br/wp-content/uploads/2026/08/10.webp"
  ],
  "officialName": "DENVER 400"
 },
@@ -4205,34 +4082,6 @@ export const catalog: CatalogModel[] = [
    "ABS de canal único"
   ],
   [
-   "Curso da suspensão dianteira - suspensão",
-   "107 mm"
-  ],
-  [
-   "Curso da suspensão dianteira - roda",
-   "107 mm"
-  ],
-  [
-   "Curso da suspensão traseira - suspensão",
-   "31 mm"
-  ],
-  [
-   "Curso da suspensão traseira - roda",
-   "60 mm"
-  ],
-  [
-   "Curso da suspensão dianteira (suspensão)",
-   "107 mm"
-  ],
-  [
-   "Curso da suspensão traseira (suspensão)",
-   "31 mm"
-  ],
-  [
-   "Curso da suspensão traseira (roda)",
-   "60 mm"
-  ],
-  [
    "Garantia",
    "3 anos de garantia e revisão com preço fixo"
   ]
@@ -4406,38 +4255,6 @@ export const catalog: CatalogModel[] = [
   [
    "Tipo de freio",
    "ABS de duplo canal"
-  ],
-  [
-   "Curso da suspensão dianteira - suspensão",
-   "110 mm"
-  ],
-  [
-   "Curso da suspensão dianteira - roda",
-   "110 mm"
-  ],
-  [
-   "Curso da suspensão traseira - suspensão",
-   "44 mm"
-  ],
-  [
-   "Curso da suspensão traseira - roda",
-   "90,7 mm"
-  ],
-  [
-   "Curso da suspensão dianteira (suspensão)",
-   "110 mm"
-  ],
-  [
-   "Curso da suspensão dianteira (roda)",
-   "110 mm"
-  ],
-  [
-   "Curso da suspensão traseira (suspensão)",
-   "44 mm"
-  ],
-  [
-   "Curso da suspensão traseira (roda)",
-   "90,7 mm"
   ],
   [
    "Garantia",
@@ -4625,38 +4442,6 @@ export const catalog: CatalogModel[] = [
    "ABS de duplo canal"
   ],
   [
-   "Curso da suspensão dianteira - suspensão",
-   "152 mm"
-  ],
-  [
-   "Curso da suspensão dianteira - roda",
-   "152 mm"
-  ],
-  [
-   "Curso da suspensão traseira - suspensão",
-   "40 mm"
-  ],
-  [
-   "Curso da suspensão traseira - roda",
-   "120 mm"
-  ],
-  [
-   "Curso da suspensão dianteira (suspensão)",
-   "152 mm"
-  ],
-  [
-   "Curso da suspensão dianteira (roda)",
-   "152 mm"
-  ],
-  [
-   "Curso da suspensão traseira (suspensão)",
-   "40 mm"
-  ],
-  [
-   "Curso da suspensão traseira (roda)",
-   "120 mm"
-  ],
-  [
    "Garantia",
    "3 anos de garantia e revisão com preço fixo"
   ]
@@ -4837,38 +4622,6 @@ export const catalog: CatalogModel[] = [
    "ABS de duplo canal"
   ],
   [
-   "Curso da suspensão dianteira - suspensão",
-   "75 mm"
-  ],
-  [
-   "Curso da suspensão dianteira - roda",
-   "75 mm"
-  ],
-  [
-   "Curso da suspensão traseira - suspensão",
-   "30 mm"
-  ],
-  [
-   "Curso da suspensão traseira - roda",
-   "90 mm"
-  ],
-  [
-   "Curso da suspensão dianteira (suspensão)",
-   "75 mm"
-  ],
-  [
-   "Curso da suspensão dianteira (roda)",
-   "75 mm"
-  ],
-  [
-   "Curso da suspensão traseira (suspensão)",
-   "30 mm"
-  ],
-  [
-   "Curso da suspensão traseira (roda)",
-   "90 mm"
-  ],
-  [
    "Garantia",
    "3 anos de garantia e revisão com preço fixo"
   ]
@@ -5032,40 +4785,8 @@ export const catalog: CatalogModel[] = [
    "ABS de duplo canal"
   ],
   [
-   "Curso da suspensão dianteira - Suspensão",
-   "126mm"
-  ],
-  [
-   "Curso da suspensão dianteira - Roda",
-   "126mm"
-  ],
-  [
-   "Curso da suspensão traseira - Suspensão",
-   "29mm"
-  ],
-  [
-   "Curso da suspensão traseira - Roda",
-   "75mm"
-  ],
-  [
    "Distância do solo",
    "130mm"
-  ],
-  [
-   "Curso da suspensão dianteira (Suspensão)",
-   "126mm"
-  ],
-  [
-   "Curso da suspensão dianteira (Roda)",
-   "126mm"
-  ],
-  [
-   "Curso da suspensão traseira (Suspensão)",
-   "29mm"
-  ],
-  [
-   "Curso da suspensão traseira (Roda)",
-   "75mm"
   ],
   [
    "Garantia",
@@ -5236,38 +4957,6 @@ export const catalog: CatalogModel[] = [
   [
    "Tipo de freio",
    "ABS de duplo canal"
-  ],
-  [
-   "Curso da suspensão dianteira - suspensão",
-   "100 mm"
-  ],
-  [
-   "Curso da suspensão dianteira - roda",
-   "100 mm"
-  ],
-  [
-   "Curso da suspensão traseira - suspensão",
-   "45 mm"
-  ],
-  [
-   "Curso da suspensão traseira - roda",
-   "116,65 mm"
-  ],
-  [
-   "Curso da suspensão dianteira (suspensão)",
-   "100 mm"
-  ],
-  [
-   "Curso da suspensão dianteira (roda)",
-   "100 mm"
-  ],
-  [
-   "Curso da suspensão traseira (suspensão)",
-   "45 mm"
-  ],
-  [
-   "Curso da suspensão traseira (roda)",
-   "116,65 mm"
   ],
   [
    "Garantia",
@@ -5448,38 +5137,6 @@ export const catalog: CatalogModel[] = [
   [
    "Tipo de freio",
    "ABS de duplo canal"
-  ],
-  [
-   "Curso da suspensão dianteira - suspensão",
-   "86 mm"
-  ],
-  [
-   "Curso da suspensão dianteira - roda",
-   "86 mm"
-  ],
-  [
-   "Curso da suspensão traseira - suspensão",
-   "32 mm"
-  ],
-  [
-   "Curso da suspensão traseira - roda",
-   "80 mm"
-  ],
-  [
-   "Curso da suspensão dianteira (suspensão)",
-   "86 mm"
-  ],
-  [
-   "Curso da suspensão dianteira (roda)",
-   "86 mm"
-  ],
-  [
-   "Curso da suspensão traseira (suspensão)",
-   "32 mm"
-  ],
-  [
-   "Curso da suspensão traseira (roda)",
-   "80 mm"
   ],
   [
    "Garantia",
@@ -5665,38 +5322,6 @@ export const catalog: CatalogModel[] = [
   [
    "Tipo de freio",
    "ABS de duplo canal"
-  ],
-  [
-   "Curso da suspensão dianteira - suspensão",
-   "150 mm"
-  ],
-  [
-   "Curso da suspensão dianteira - roda",
-   "125 mm"
-  ],
-  [
-   "Curso da suspensão traseira - suspensão",
-   "60 mm"
-  ],
-  [
-   "Curso da suspensão traseira - roda",
-   "90 mm"
-  ],
-  [
-   "Curso da suspensão dianteira (suspensão)",
-   "150 mm"
-  ],
-  [
-   "Curso da suspensão dianteira (roda)",
-   "125 mm"
-  ],
-  [
-   "Curso da suspensão traseira (suspensão)",
-   "60 mm"
-  ],
-  [
-   "Curso da suspensão traseira (roda)",
-   "90 mm"
   ],
   [
    "Garantia",
@@ -6045,22 +5670,6 @@ export const catalog: CatalogModel[] = [
   [
    "Tipo de freio",
    "ABS de duplo canal"
-  ],
-  [
-   "Curso da suspensão dianteira (suspensão)",
-   "115 mm"
-  ],
-  [
-   "Curso da suspensão dianteira (roda)",
-   "115 mm"
-  ],
-  [
-   "Curso da suspensão traseira (suspensão)",
-   "38 mm"
-  ],
-  [
-   "Curso da suspensão traseira (roda)",
-   "62 mm"
   ],
   [
    "Garantia",
@@ -7061,10 +6670,6 @@ export const catalog: CatalogModel[] = [
    "Disco (Ø=140mm) com acionamento hidráulico"
   ],
   [
-   "Tempo de carga",
-   "6 horas em média"
-  ],
-  [
    "Rodas",
    "Liga leve aro 6"
   ],
@@ -7196,10 +6801,6 @@ export const catalog: CatalogModel[] = [
   [
    "Freio traseiro",
    "disco"
-  ],
-  [
-   "Tempo de carga",
-   "6-8 horas em média"
   ],
   [
    "Rodas",
@@ -7347,7 +6948,7 @@ export const catalog: CatalogModel[] = [
    "30mm"
   ],
   [
-   "Curso da suspensão tradeira – Roda",
+   "Curso da suspensão traseira – Roda",
    "50mm"
   ],
   [
@@ -9978,16 +9579,8 @@ export const catalog: CatalogModel[] = [
    "disco"
   ],
   [
-   "Potência máxima",
-   "6,8 cv"
-  ],
-  [
    "Capacidade de inclinação",
    "Até 25°"
-  ],
-  [
-   "Carga útil",
-   "Até 250 kg"
   ]
  ],
  "colors": [
@@ -10024,10 +9617,6 @@ export const catalog: CatalogModel[] = [
   [
    "Tipo do motor",
    "48V AC 5KW Motor"
-  ],
-  [
-   "Potência máxima",
-   "5kW (6,8CV)"
   ],
   [
    "Velocidade máxima",
@@ -10258,14 +9847,6 @@ export const catalog: CatalogModel[] = [
    "Até 25°"
   ],
   [
-   "Tempo de carga",
-   "6 a 8 horas"
-  ],
-  [
-   "Carga útil",
-   "Até 380 kg"
-  ],
-  [
    "Painel",
    "Tela LCD de 4″"
   ],
@@ -10316,10 +9897,6 @@ export const catalog: CatalogModel[] = [
   [
    "Tipo do motor",
    "48V AC 5KW Motor"
-  ],
-  [
-   "Potência máxima",
-   "5kW (6,8CV)"
   ],
   [
    "Velocidade máxima",
@@ -10822,7 +10399,7 @@ export const catalog: CatalogModel[] = [
  "slug": "dtruck",
  "page": "https://www.shineray.com.br/produto/dtruck/",
  "category": "Outros",
- "cc": null,
+ "cc": 1597,
  "tagline": "Potência e utilitário que te leva além!",
  "description": "Conheça o DTRUCK: Potência e utilitário que te leva além!",
  "specs": [
@@ -10831,7 +10408,7 @@ export const catalog: CatalogModel[] = [
    "SWJ16"
   ],
   [
-   "Cilindradas",
+   "Cilindrada",
    "1597cm³"
   ],
   [
@@ -11346,7 +10923,7 @@ export const catalog: CatalogModel[] = [
  "slug": "tlux",
  "page": "https://www.shineray.com.br/produto/tlux/",
  "category": "Outros",
- "cc": null,
+ "cc": 1597,
  "tagline": "Potência e utilitário que te leva além!",
  "description": "Conheça o TLux: Potência e utilitário que te leva além!",
  "specs": [
@@ -11455,10 +11032,6 @@ export const catalog: CatalogModel[] = [
   {
    "name": "Branco",
    "image": "https://www.shineray.com.br/wp-content/uploads/2025/01/TLUX-COR.webp"
-  },
-  {
-   "name": "Branco",
-   "image": "https://www.shineray.com.br/wp-content/uploads/2024/09/TLUX-COR-1.webp"
   }
  ],
  "colorNames": [
