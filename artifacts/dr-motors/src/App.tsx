@@ -1,9 +1,5 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ErrorBoundary } from '@/components/error-boundary';
-import { Toaster } from '@/components/ui/toaster';
-import { TooltipProvider } from '@/components/ui/tooltip';
-import { InquiryDialog } from '@/components/inquiry-dialog';
 import { LocationPopover } from '@/components/location-popover';
 import NotFound from '@/pages/not-found';
 import { ArrowDown, ArrowUpRight, MessageCircle, MoveRight, Search } from 'lucide-react';
@@ -13,8 +9,35 @@ import { catalog, categories, type CatalogModel } from '@/lib/catalog';
 import drMotorsLogo from '@assets/dr-motors-logo-transparente_1794323280971.png';
 import { Link, Route, Switch, useLocation, useParams, Router as WouterRouter } from 'wouter';
 
-const queryClient = new QueryClient();
+// O diálogo de consulta (form + validação) só carrega no primeiro clique.
+const InquiryDialog = lazy(() =>
+  import('@/components/inquiry-dialog').then((m) => ({ default: m.InquiryDialog })),
+);
+
 const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const compact = (s: string) => norm(s).replace(/[^a-z0-9]/g, '');
+// Termos que o cliente usa e que não estão no nome/categoria do modelo.
+const categoryAliases: Record<string, string> = {
+  ATV: 'quadriciclo quadri',
+  Ciclomotor: 'cinquentinha 50cc',
+  'Elétrica': 'eletrica bike bicicleta eletrica scooter eletrica',
+  Cub: 'cub biz',
+};
+const matchesQuery = (m: CatalogModel, query: string) => {
+  const haystack = norm(
+    `${m.name} ${m.officialName} ${m.category} ${m.cc ?? ''} ${m.colorNames.join(' ')} ${categoryAliases[m.category] ?? ''}`,
+  );
+  const compactHaystack = compact(haystack);
+  // Cada palavra precisa casar (em qualquer ordem); sem espaço também casa
+  // ("shi175", "jet125"), comparando a forma compacta.
+  return norm(query).trim().split(/\s+/).filter(Boolean).every((token) => {
+    // Sem a última letra casa plural/gênero: "vermelha" acha "Vermelho",
+    // "elétricas" acha "Elétrica", "quadriciclos" acha "quadriciclo".
+    const stem = token.length >= 5 ? token.slice(0, -1) : token;
+    return haystack.includes(token) || haystack.includes(stem)
+      || compactHaystack.includes(compact(token));
+  });
+};
 const ccRanges = [
   { id: 'all', label: 'Todas' }, { id: '50', label: 'Até 50cc' }, { id: '125', label: '125cc' },
   { id: '150', label: '150–200cc' }, { id: '250', label: '250cc' }, { id: '400', label: '400cc+' },
@@ -27,36 +50,73 @@ const inRange = (m: CatalogModel, r: string) =>
 const highlights = (m: CatalogModel) => {
   const pick = ['Potência', 'Câmbio', 'Alimentação', 'Freios', 'Tanque', 'Motor', 'Bateria', 'Autonomia'];
   const found = pick.map((k) => m.specs.find(([a]) => norm(a).includes(norm(k)))).filter(Boolean) as [string, string][];
-  return (found.length ? found : m.specs).slice(0, 5);
+  // Uma mesma ficha pode casar com duas palavras-chave; não repetir a linha.
+  const unique = [...new Map(found.map((spec) => [spec[0], spec])).values()];
+  return (unique.length ? unique : m.specs).slice(0, 5);
 };
 
 function Card({ m, index, total, onInquiry }: { m: CatalogModel; index: number; total: number; onInquiry: (n: string) => void }) {
   const [photo, setPhoto] = useState(m.cover);
-  const [colorName, setColorName] = useState('');
   const [hoverIdx, setHoverIdx] = useState(-1);
+  const [broken, setBroken] = useState<ReadonlySet<string>>(new Set());
   const timer = useRef<number | null>(null);
-  const slides = useMemo(() => m.gallery.filter((g) => g !== photo), [photo, m.gallery]);
-  const stopHover = () => { if (timer.current) window.clearInterval(timer.current); timer.current = null; setHoverIdx(-1); };
-  const startHover = () => {
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches || slides.length < 2) return;
-    stopHover(); let i = 0; setHoverIdx(0);
-    timer.current = window.setInterval(() => { i = (i + 1) % slides.length; setHoverIdx(i); }, 1600);
+  // O nome da cor sai da foto exibida: capa que é foto de cor já mostra o
+  // nome, e trocar a foto nunca deixa nome de outra cor na tela.
+  const colorName = m.colors.find((c) => c.image === photo)?.name ?? '';
+  const slides = useMemo(
+    () => m.gallery.filter((g) => g !== photo && !broken.has(g)),
+    [photo, m.gallery, broken],
+  );
+  const stopHover = () => {
+    if (timer.current) window.clearInterval(timer.current);
+    timer.current = null;
+    setHoverIdx(-1);
   };
-  useEffect(() => stopHover, []);
+  const startHover = () => {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches
+      || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      || slides.length < 2) return;
+    stopHover();
+    let i = 0;
+    const preload = (n: number) => {
+      const img = new Image();
+      img.referrerPolicy = 'no-referrer';
+      img.src = slides[n % slides.length];
+    };
+    preload(0); preload(1);
+    setHoverIdx(0);
+    timer.current = window.setInterval(() => {
+      i = (i + 1) % slides.length;
+      setHoverIdx(i);
+      preload(i + 1);
+    }, 1600);
+  };
+  useEffect(() => () => { if (timer.current) window.clearInterval(timer.current); }, []);
+  const shown = hoverIdx >= 0 && slides[hoverIdx] ? slides[hoverIdx] : photo;
+  const onImgError = () => {
+    // Foto fora do ar (hotlink trocado): sai do carrossel; se era a foto
+    // principal, volta para a capa e, sem capa, para o gráfico.
+    setBroken((prev) => new Set(prev).add(shown));
+    if (shown === photo) setPhoto(photo !== m.cover && !broken.has(m.cover) ? m.cover : '');
+    else stopHover();
+  };
   return (
     <article className="motorcycle-card" data-testid={`card-model-${m.slug}`}>
       <div className={`card-visual${photo ? ' has-photo' : ''}`}>
         <div className="visual-head"><span>{m.category}</span><span className="visual-index">{String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span></div>
         {photo ? (
-          <Link href={`/moto/${m.slug}`} className="visual-photo" aria-label={`Ver detalhes de ${m.name}`} onMouseEnter={startHover} onMouseLeave={stopHover}>
-            <img key={hoverIdx >= 0 ? slides[hoverIdx] : photo} src={hoverIdx >= 0 ? slides[hoverIdx] : photo} alt={m.name} loading="lazy" referrerPolicy="no-referrer" draggable={false} className={`photo-layer ${hoverIdx >= 0 ? 'is-fill' : 'is-contain'} is-in`} />
+          <Link href={`/moto/${m.slug}`} className="visual-photo" aria-label={`Ver detalhes de ${m.name}`}
+            onMouseEnter={startHover} onMouseLeave={stopHover} onFocus={startHover} onBlur={stopHover}>
+            <img key={shown} src={shown} alt={`${m.name}${colorName && shown === photo ? ` — ${colorName}` : ''}`}
+              loading="lazy" decoding="async" referrerPolicy="no-referrer" draggable={false} onError={onImgError}
+              className={`photo-layer ${hoverIdx >= 0 && slides[hoverIdx] ? 'is-fill' : 'is-contain'} is-in`} />
           </Link>
         ) : (
-          <div className="visual-graphic" aria-hidden="true">
+          <Link href={`/moto/${m.slug}`} className="visual-graphic" aria-label={`Ver detalhes de ${m.name}`}>
             <span className="graphic-ring ring-large" /><span className="graphic-ring ring-small" />
             <span className="graphic-axis" /><span className="graphic-label">{m.cc ?? (m.category === 'Elétrica' ? '⚡' : '—')}{m.cc ? <i>cc</i> : null}</span>
             <span className="graphic-micro">SHINERAY · DR MOTORS</span>
-          </div>
+          </Link>
         )}
         <span className="card-category-tag">{m.category}{m.cc ? ` · ${m.cc}cc` : ''}</span>
       </div>
@@ -66,7 +126,7 @@ function Card({ m, index, total, onInquiry }: { m: CatalogModel; index: number; 
             <h3><Link href={`/moto/${m.slug}`}>{m.name}</Link></h3></div>
           <Link href={`/moto/${m.slug}`} className="card-arrow" aria-label={`Abrir ${m.name}`}><ArrowUpRight size={18} /></Link>
         </div>
-        <ColorDots model={m} active={photo} onPick={(img, name) => { setPhoto(img); setColorName(name); }} />
+        <ColorDots model={m} active={photo} onPick={(img) => { stopHover(); setPhoto(img); }} />
         {colorName && <p className="card-color-name">{colorName}</p>}
         <dl className="spec-list">
           {highlights(m).map(([k, v]) => <div className="spec-row" key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
@@ -83,6 +143,7 @@ function Card({ m, index, total, onInquiry }: { m: CatalogModel; index: number; 
 function Shell({ children, onInquiry }: { children: ReactNode; onInquiry: (n?: string) => void }) {
   return (
     <div className="site-shell">
+      <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
       <header className="site-header">
         <div className="header-inner">
           <Link className="brand" href="/" aria-label="DR Motors, início">
@@ -111,18 +172,50 @@ function Shell({ children, onInquiry }: { children: ReactNode; onInquiry: (n?: s
   );
 }
 
+const FILTERS_KEY = 'dr-motors:catalog-filters';
+function loadFilters(): { query: string; category: string; range: string } {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(FILTERS_KEY) ?? 'null');
+    if (saved && typeof saved === 'object') {
+      return {
+        query: typeof saved.query === 'string' ? saved.query : '',
+        category: categories.includes(saved.category) ? saved.category : 'all',
+        range: ccRanges.some((r) => r.id === saved.range) ? saved.range : 'all',
+      };
+    }
+  } catch { /* sessionStorage indisponível: começa sem filtro */ }
+  return { query: '', category: 'all', range: 'all' };
+}
+
 function Home({ onInquiry }: { onInquiry: (n?: string) => void }) {
-  const [query, setQuery] = useState('');
-  const [category, setCategory] = useState('all');
-  const [range, setRange] = useState('all');
+  // Voltar do detalhe mantém busca/filtros que a pessoa tinha escolhido.
+  const [initial] = useState(loadFilters);
+  const [query, setQuery] = useState(initial.query);
+  const [category, setCategory] = useState(initial.category);
+  const [range, setRange] = useState(initial.range);
+  useEffect(() => {
+    try { sessionStorage.setItem(FILTERS_KEY, JSON.stringify({ query, category, range })); } catch { /* ignora */ }
+  }, [query, category, range]);
   const visible = useMemo(() => catalog.filter((m) =>
     (category === 'all' || m.category === category) && inRange(m, range) &&
-    (!query || norm(`${m.name} ${m.officialName} ${m.category} ${m.cc ?? ''}`).includes(norm(query)))),
+    (!query.trim() || matchesQuery(m, query))),
   [query, category, range]);
   const clear = () => { setQuery(''); setCategory('all'); setRange('all'); };
+  // Categoria e cilindrada não podem se anular (ex.: Elétrica + 125cc = vazio):
+  // escolher um lado incompatível limpa o outro.
+  const pickCategory = (c: string) => {
+    setCategory(c);
+    if (c === 'Elétrica' && range !== 'all' && range !== 'eletrica') setRange('all');
+    if (c !== 'all' && c !== 'Elétrica' && range === 'eletrica') setRange('all');
+  };
+  const pickRange = (r: string) => {
+    setRange(r);
+    if (r === 'eletrica' && category !== 'all' && category !== 'Elétrica') setCategory('all');
+    if (r !== 'all' && r !== 'eletrica' && category === 'Elétrica') setCategory('all');
+  };
 
   return (
-    <main id="inicio">
+    <main id="conteudo">
       <section className="hero">
         <HeroBackground />
         <div className="hero-inner">
@@ -147,19 +240,20 @@ function Home({ onInquiry }: { onInquiry: (n?: string) => void }) {
 
         <div className="catalog-tools">
           <label className="catalog-search">
-            <Search size={16} />
+            <Search size={16} aria-hidden="true" />
             <input type="search" value={query} onChange={(e) => setQuery(e.target.value)}
-              placeholder="Buscar modelo… ex.: SHI 175, Jet, SBM, elétrica" aria-label="Buscar modelo" />
+              placeholder="Buscar modelo… ex.: SHI 175, Jet, SBM, elétrica" aria-label="Buscar modelo"
+              autoComplete="off" enterKeyHint="search" />
             {query && <button type="button" onClick={() => setQuery('')} aria-label="Limpar busca">✕</button>}
           </label>
-          <p className="results-count" aria-live="polite"><strong>{visible.length}</strong> modelos</p>
+          <p className="results-count" aria-live="polite"><strong>{visible.length}</strong> {visible.length === 1 ? 'modelo' : 'modelos'}</p>
         </div>
         <div className="filter-row">
           <div className="filter-label"><span>Categoria</span><span className="filter-label-mark">↘</span></div>
           <div className="filters" role="group" aria-label="Filtrar por categoria">
             {['all', ...categories].map((c) => (
               <button key={c} type="button" className={`filter-button${category === c ? ' is-active' : ''}`}
-                onClick={() => setCategory(c)} aria-pressed={category === c}>{c === 'all' ? 'Todas' : c}</button>
+                onClick={() => pickCategory(c)} aria-pressed={category === c}>{c === 'all' ? 'Todas' : c}</button>
             ))}
           </div>
         </div>
@@ -168,12 +262,12 @@ function Home({ onInquiry }: { onInquiry: (n?: string) => void }) {
           <div className="filters" role="group" aria-label="Filtrar por cilindrada">
             {ccRanges.map((r) => (
               <button key={r.id} type="button" className={`filter-button${range === r.id ? ' is-active' : ''}`}
-                onClick={() => setRange(r.id)} aria-pressed={range === r.id}>{r.label}</button>
+                onClick={() => pickRange(r.id)} aria-pressed={range === r.id}>{r.label}</button>
             ))}
           </div>
         </div>
 
-        <div className="motorcycle-grid" aria-live="polite">
+        <div className="motorcycle-grid">
           {visible.map((m, i) => <Card key={m.slug} m={m} index={i} total={visible.length} onInquiry={onInquiry} />)}
           {visible.length === 0 && (
             <div className="empty-results"><p>Nenhum modelo encontrado com esses filtros.</p>
@@ -195,8 +289,13 @@ function DetailPage({ onInquiry }: { onInquiry: (n?: string) => void }) {
 
 function Router() {
   const [inquiryOpen, setInquiryOpen] = useState(false);
+  const [inquiryLoaded, setInquiryLoaded] = useState(false);
   const [inquiryModel, setInquiryModel] = useState<string | undefined>();
-  const openInquiry = (model?: string) => { setInquiryModel(model); setInquiryOpen(true); };
+  const openInquiry = (model?: string) => {
+    setInquiryModel(model);
+    setInquiryLoaded(true);
+    setInquiryOpen(true);
+  };
   return (
     <RoutedErrorBoundary>
       <Shell onInquiry={openInquiry}>
@@ -206,27 +305,46 @@ function Router() {
           <Route component={NotFound} />
         </Switch>
       </Shell>
-      <InquiryDialog open={inquiryOpen} initialModel={inquiryModel}
-        models={catalog.map((m) => m.name)} onOpenChange={setInquiryOpen} />
+      {inquiryLoaded && (
+        <Suspense fallback={null}>
+          <InquiryDialog open={inquiryOpen} initialModel={inquiryModel}
+            models={catalog.map((m) => m.name)} onOpenChange={setInquiryOpen} />
+        </Suspense>
+      )}
     </RoutedErrorBoundary>
   );
 }
 
 function RoutedErrorBoundary({ children }: { children: ReactNode }) {
   const [location] = useLocation();
+  const firstRender = useRef(true);
+  const fromPopState = useRef(false);
+  useEffect(() => {
+    const onPop = () => { fromPopState.current = true; };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+  useEffect(() => {
+    // Navegação por clique: âncora rola até a seção (ex.: voltar ao catálogo),
+    // senão começa do topo. Botão voltar do navegador mantém a restauração
+    // de rolagem dele; o primeiro carregamento também.
+    const hash = window.location.hash;
+    if (hash) {
+      document.querySelector(hash)?.scrollIntoView();
+    } else if (!firstRender.current && !fromPopState.current) {
+      window.scrollTo({ top: 0 });
+    }
+    firstRender.current = false;
+    fromPopState.current = false;
+  }, [location]);
   return <ErrorBoundary resetKey={location}>{children}</ErrorBoundary>;
 }
 
 function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-          <Router />
-        </WouterRouter>
-        <Toaster />
-      </TooltipProvider>
-    </QueryClientProvider>
+    <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+      <Router />
+    </WouterRouter>
   );
 }
 

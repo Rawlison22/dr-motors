@@ -29,56 +29,109 @@ export function ColorDots({ model, active, onPick }: {
   model: CatalogModel; active: string; onPick: (image: string, name: string) => void;
 }) {
   if (model.colors.length === 0) return null;
+  // Duas fotos podem ter o mesmo nome de cor; o rótulo diferencia as opções.
+  const seen = new Map<string, number>();
   return (
     <div className="color-dots" role="group" aria-label={`Cores de ${model.name}`}>
-      {model.colors.map((c, i) => (
-        <button key={c.image} type="button" title={c.name || `Cor ${i + 1}`}
-          aria-label={`Ver ${model.name} na cor ${c.name || i + 1}`}
-          aria-pressed={active === c.image}
-          className={`color-dot${active === c.image ? ' is-active' : ''}`}
-          style={dotStyle(c.name, c.image)}
-          onClick={(e) => { e.preventDefault(); e.stopPropagation(); onPick(c.image, c.name); }} />
-      ))}
+      {model.colors.map((c, i) => {
+        const occurrence = (seen.get(c.name) ?? 0) + 1;
+        seen.set(c.name, occurrence);
+        const repeated = model.colors.filter((other) => other.name === c.name).length > 1;
+        const label = c.name
+          ? `${c.name}${repeated ? ` (opção ${occurrence})` : ''}`
+          : `Cor ${i + 1}`;
+        return (
+          <button key={`${c.image}-${i}`} type="button" title={label}
+            aria-label={`Ver ${model.name} na cor ${label}`}
+            aria-pressed={active === c.image}
+            className={`color-dot${active === c.image ? ' is-active' : ''}`}
+            style={dotStyle(c.name, c.image)}
+            onClick={(e) => { e.preventDefault(); e.stopPropagation(); onPick(c.image, c.name); }} />
+        );
+      })}
     </div>
   );
 }
 
 export function ModelDetail({ model, onInquiry }: { model: CatalogModel; onInquiry: (name: string) => void }) {
-  const images = useMemo(() => [...new Set([model.cover, ...model.colors.map((c) => c.image), ...model.gallery].filter(Boolean))], [model]);
+  const [broken, setBroken] = useState<ReadonlySet<string>>(new Set());
+  const images = useMemo(
+    () => [...new Set([model.cover, ...model.colors.map((c) => c.image), ...model.gallery].filter(Boolean))]
+      .filter((src) => !broken.has(src)),
+    [model, broken],
+  );
   const [active, setActive] = useState(0);
-  const [colorName, setColorName] = useState('');
-  useEffect(() => { setActive(0); setColorName(''); window.scrollTo({ top: 0 }); }, [model.slug]);
-  const go = (d: number) => setActive((active + d + images.length) % images.length);
-  const pickColor = (image: string, name: string) => { const i = images.indexOf(image); if (i >= 0) setActive(i); setColorName(name); };
+  const current = Math.min(active, Math.max(images.length - 1, 0));
+  // O nome da cor acompanha a foto exibida, não a última bolinha clicada.
+  const colorName = model.colors.find((c) => c.image === images[current])?.name ?? '';
+
+  useEffect(() => { setActive(0); setBroken(new Set()); }, [model.slug]);
+  useEffect(() => {
+    const previous = document.title;
+    document.title = `${model.name} | DR Motors`;
+    return () => { document.title = previous; };
+  }, [model.name]);
+  // Deixa a foto anterior/próxima pronta para a seta não piscar.
+  useEffect(() => {
+    if (images.length < 2) return;
+    [images[(current + 1) % images.length], images[(current - 1 + images.length) % images.length]]
+      .forEach((src) => { const img = new Image(); img.referrerPolicy = 'no-referrer'; img.src = src; });
+  }, [images, current]);
+
+  const go = (d: number) => {
+    if (images.length < 2) return;
+    setActive((prev) => (Math.min(prev, images.length - 1) + d + images.length) % images.length);
+  };
+  const pickColor = (image: string) => {
+    const i = images.indexOf(image);
+    if (i >= 0) setActive(i);
+  };
 
   return (
-    <main className="detail">
+    <main className="detail" id="conteudo">
       <Link href="/#catalogo" className="detail-back"><ArrowLeft size={16} /> Voltar ao catálogo</Link>
       <div className="detail-grid">
         <section className="detail-media" aria-label={`Fotos de ${model.name}`}>
-          <div className="detail-stage">
-            {images[active]
-              ? <img src={images[active]} alt={`${model.name}${colorName ? ` — ${colorName}` : ''}`} referrerPolicy="no-referrer" />
+          <div className="detail-stage" tabIndex={images.length > 1 ? 0 : undefined}
+            role={images.length > 1 ? 'group' : undefined}
+            aria-label={images.length > 1 ? `Galeria de ${model.name}. Use as setas do teclado para trocar de foto.` : undefined}
+            onKeyDown={(e) => {
+              if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+              if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+            }}>
+            {images[current]
+              ? <img key={images[current]} src={images[current]}
+                  alt={`${model.name}${colorName ? ` — ${colorName}` : ''}`}
+                  decoding="async" referrerPolicy="no-referrer"
+                  onError={() => setBroken((prev) => new Set(prev).add(images[current]))} />
               : <div className="detail-no-photo">{model.cc ? `${model.cc}cc` : model.category}</div>}
             {images.length > 1 && <>
               <button type="button" className="detail-nav prev" onClick={() => go(-1)} aria-label="Foto anterior"><ChevronLeft size={20} /></button>
               <button type="button" className="detail-nav next" onClick={() => go(1)} aria-label="Próxima foto"><ChevronRight size={20} /></button>
-              <span className="detail-counter">{active + 1} / {images.length}</span>
+              <span className="detail-counter" aria-live="polite">{current + 1} / {images.length}</span>
             </>}
           </div>
-          <ColorDots model={model} active={images[active]} onPick={pickColor} />
+          <ColorDots model={model} active={images[current] ?? ''} onPick={pickColor} />
           {colorName && <p className="detail-color-name">Cor: <strong>{colorName}</strong></p>}
           {images.length > 1 && (
             <div className="media-thumbs">
-              {images.map((src, i) => (
-                <button key={src} type="button" className={`media-thumb${i === active ? ' is-active' : ''}`}
-                  onClick={() => setActive(i)} aria-label={`Ver foto ${i + 1}`}>
-                  <img src={src} alt="" loading="lazy" referrerPolicy="no-referrer" />
-                </button>
-              ))}
+              {images.map((src, i) => {
+                const thumbColor = model.colors.find((c) => c.image === src)?.name;
+                return (
+                  <button key={src} type="button" className={`media-thumb${i === current ? ' is-active' : ''}`}
+                    onClick={() => setActive(i)} aria-pressed={i === current}
+                    aria-label={`Ver foto ${i + 1}${thumbColor ? ` (${thumbColor})` : ''}`}>
+                    <img src={src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer"
+                      onError={() => setBroken((prev) => new Set(prev).add(src))} />
+                  </button>
+                );
+              })}
             </div>
           )}
-          {model.video && <video className="detail-video" src={model.video} poster={model.poster} controls preload="none" playsInline />}
+          {model.video && (
+            <video className="detail-video" src={model.video} poster={model.poster}
+              controls preload="none" playsInline aria-label={`Vídeo de ${model.name}`} />
+          )}
         </section>
 
         <section className="detail-info">
@@ -91,7 +144,7 @@ export function ModelDetail({ model, onInquiry }: { model: CatalogModel; onInqui
           <button type="button" className="inquiry-link detail-cta" onClick={() => onInquiry(model.name)}>
             <MessageCircle size={17} /><span>Consultar este modelo no WhatsApp</span>
           </button>
-          <a className="detail-official-link" href={model.page} target="_blank" rel="noreferrer">
+          <a className="detail-official-link" href={model.page} target="_blank" rel="noopener noreferrer">
             Ver no site oficial da Shineray <ExternalLink size={14} />
           </a>
 

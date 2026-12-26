@@ -51,7 +51,10 @@ export function HeroBackground() {
   const idxRef = useRef(idx);
   idxRef.current = idx;
 
+  const errorCount = useRef(0);
   useEffect(() => {
+    // Quem pediu menos movimento fica numa foto só.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let fadeTimer: number | undefined;
     // Quando o tempo da foto vence: escurece por completo e só então troca.
     // Se a aba ficou oculta e várias fotos venceram, pula direto pra da vez
@@ -104,7 +107,15 @@ export function HeroBackground() {
       <img key={`cur-${idx}`}
         className={`hero-bg-photo ${phase === 'in' ? 'is-visible' : ''} ${current.fit === 'contain' ? 'is-contain' : ''}`}
         src={current.src} alt="" referrerPolicy="no-referrer" draggable={false}
-        loading="eager" />
+        loading="eager" fetchPriority="high" decoding="async"
+        onError={() => {
+          // Foto fora do ar: pula para a próxima em vez de mostrar fundo vazio.
+          if (errorCount.current >= heroPhotos.length) return;
+          errorCount.current += 1;
+          shownSince.current = Date.now();
+          setPhase('in');
+          setIdx(takeNext());
+        }} />
       <div className="hero-bg-overlay" />
       <span className={`hero-bg-name ${phase === 'in' ? 'is-visible' : ''}`}>{current.name}</span>
     </div>
