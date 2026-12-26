@@ -865,3 +865,13 @@ img,video{max-width:100%}
 .video-label{position:absolute;left:14px;bottom:12px;color:#fff;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.7)}
 .video-link{display:inline-flex;align-items:center;gap:6px}
 .install-app{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid currentColor;border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit;color:inherit}
+
+/* --- Sem zoom + foto preenchendo + swipe (pedido do dono 2026-12-26) --- */
+html{touch-action:manipulation;-webkit-text-size-adjust:100%}
+body{touch-action:manipulation}
+/* nenhum input dá zoom ao focar: fonte mínima de 16px em todas as telas */
+input,select,textarea{font-size:16px!important}
+.detail-stage{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.detail-stage:active{cursor:grabbing}
+.detail-stage img{object-fit:cover;object-position:center;padding:0;pointer-events:none;-webkit-user-drag:none}
+@media (max-width:680px){.detail-stage img{padding:0}}

@@ -5,6 +5,11 @@ import { ErrorBoundary } from '@/components/error-boundary';
 
 import './index.css';
 
+// Dono pediu site sem zoom em todas as plataformas: sem pinça (iOS ignora
+// user-scalable=no, mas respeita o cancelamento do gesturestart).
+document.addEventListener('gesturestart', (e) => e.preventDefault());
+document.addEventListener('gesturechange', (e) => e.preventDefault());
+
 createRoot(document.getElementById('root')!, {
   // Keeps caught errors off reportError(), which would raise the dev overlay.
   onCaughtError: (error, errorInfo) => {

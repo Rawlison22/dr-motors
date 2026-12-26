@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'wouter';
 import { ArrowLeft, ChevronLeft, ChevronRight, ExternalLink, MessageCircle } from 'lucide-react';
 import type { CatalogModel } from '@/lib/catalog';
@@ -91,6 +91,18 @@ export function ModelDetail({ model, onInquiry }: { model: CatalogModel; onInqui
     if (images.length < 2) return;
     setActive((prev) => (Math.min(prev, images.length - 1) + d + images.length) % images.length);
   };
+  // Deslizar pra direita/esquerda troca de foto (toque e arrastar com o mouse), sem zoom.
+  const swipe = useRef<{ x: number; y: number; id: number } | null>(null);
+  const onSwipeStart = (e: React.PointerEvent) => {
+    if ((e.target as HTMLElement).closest('button')) return;
+    swipe.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
+  };
+  const onSwipeEnd = (e: React.PointerEvent) => {
+    const s = swipe.current; swipe.current = null;
+    if (!s || s.id !== e.pointerId) return;
+    const dx = e.clientX - s.x, dy = e.clientY - s.y;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) go(dx < 0 ? 1 : -1);
+  };
   const pickColor = (image: string) => {
     const i = images.indexOf(image);
     if (i >= 0) setActive(i);
@@ -103,7 +115,8 @@ export function ModelDetail({ model, onInquiry }: { model: CatalogModel; onInqui
         <section className="detail-media" aria-label={`Fotos de ${model.name}`}>
           <div className="detail-stage" tabIndex={images.length > 1 ? 0 : undefined}
             role={images.length > 1 ? 'group' : undefined}
-            aria-label={images.length > 1 ? `Galeria de ${model.name}. Use as setas do teclado para trocar de foto.` : undefined}
+            aria-label={images.length > 1 ? `Galeria de ${model.name}. Deslize ou use as setas para trocar de foto.` : undefined}
+            onPointerDown={onSwipeStart} onPointerUp={onSwipeEnd} onPointerCancel={() => { swipe.current = null; }}
             onKeyDown={(e) => {
               if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
               if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
