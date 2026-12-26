@@ -8,11 +8,11 @@ import { heroPhotos } from '@/lib/hero-photos';
 // limite os timers em aba oculta, na volta ele pula direto pra foto da vez.
 // Leve: só UMA foto fica no DOM e só a próxima é pré-carregada.
 //
-// Transição SEQUENCIAL, sem crossfade: a foto atual escurece por completo
-// sobre o fundo sólido do hero e só depois a próxima entra. Crossfade
-// mostrava duas motos sobrepostas quando a foto era sem fundo/transparente.
+// Crossfade rápido entre cenários: a foto anterior fica visível embaixo e a
+// nova entra desvanecendo por cima — sem momento de tela preta. Como o hero
+// só tem foto inteira com cenário, não há sobreposição de moto sem fundo.
 const SHOW_MS = 5000;
-const FADE_MS = 650;
+const FADE_MS = 600;
 
 // Embaralha os índices das fotos. Se `avoidFirst` for passado, a primeira da
 // nova ordem nunca é essa foto — assim a mesma foto não repete em seguida,
@@ -46,8 +46,8 @@ export function HeroBackground() {
   };
 
   const [idx, setIdx] = useState<number>(() => takeNext());
-  // 'in' = foto visível; 'out' = escurecendo até sumir (fundo sólido atrás).
-  const [phase, setPhase] = useState<'in' | 'out'>('in');
+  // Foto anterior, mantida visível embaixo durante o crossfade.
+  const [prevIdx, setPrevIdx] = useState<number | null>(null);
   const idxRef = useRef(idx);
   idxRef.current = idx;
 
@@ -64,13 +64,13 @@ export function HeroBackground() {
       const steps = Math.floor((Date.now() - shownSince.current) / SHOW_MS);
       if (steps < 1) return;
       transitioning.current = true;
-      setPhase('out');
+      let next = idxRef.current;
+      for (let s = 0; s < steps; s++) next = takeNext();
+      setPrevIdx(idxRef.current);
+      setIdx(next);
+      shownSince.current = Date.now();
       fadeTimer = window.setTimeout(() => {
-        let next = idxRef.current;
-        for (let s = 0; s < steps; s++) next = takeNext();
-        setIdx(next);
-        setPhase('in');
-        shownSince.current = Date.now();
+        setPrevIdx(null);
         transitioning.current = false;
       }, FADE_MS);
     };
@@ -102,10 +102,16 @@ export function HeroBackground() {
   }, [idx]);
 
   const current = heroPhotos[idx];
+  const previous = prevIdx !== null ? heroPhotos[prevIdx] : null;
   return (
     <div className="hero-bg" aria-hidden="true">
+      {previous && (
+        <img key={`prev-${prevIdx}`}
+          className={`hero-bg-photo is-visible is-under ${previous.fit === 'contain' ? 'is-contain' : ''}`}
+          src={previous.src} alt="" referrerPolicy="no-referrer" draggable={false} />
+      )}
       <img key={`cur-${idx}`}
-        className={`hero-bg-photo ${phase === 'in' ? 'is-visible' : ''} ${current.fit === 'contain' ? 'is-contain' : ''}`}
+        className={`hero-bg-photo is-visible ${current.fit === 'contain' ? 'is-contain' : ''}`}
         src={current.src} alt="" referrerPolicy="no-referrer" draggable={false}
         loading="eager" fetchPriority="high" decoding="async"
         onError={() => {
@@ -113,11 +119,11 @@ export function HeroBackground() {
           if (errorCount.current >= heroPhotos.length) return;
           errorCount.current += 1;
           shownSince.current = Date.now();
-          setPhase('in');
+          setPrevIdx(null);
           setIdx(takeNext());
         }} />
       <div className="hero-bg-overlay" />
-      <span className={`hero-bg-name ${phase === 'in' ? 'is-visible' : ''}`}>{current.name}</span>
+      <span className="hero-bg-name is-visible">{current.name}</span>
     </div>
   );
 }

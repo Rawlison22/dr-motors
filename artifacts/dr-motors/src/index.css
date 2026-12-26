@@ -822,8 +822,9 @@ img,video{max-width:100%}
 /* hero com foto de cenário de fundo (sem card) */
 .hero{overflow:hidden}
 .hero-bg{position:absolute;inset:0;z-index:0;background:#121316;overflow:hidden}
-.hero-bg-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;opacity:0;transition:opacity .65s ease;transform:scale(1.05)}
-.hero-bg-photo.is-visible{opacity:1;animation:heroBgIn .65s ease both,heroBgDrift 7s ease-in-out both}
+.hero-bg-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;opacity:0;transition:opacity .6s ease;transform:scale(1.05)}
+.hero-bg-photo.is-under{animation:none!important}
+.hero-bg-photo.is-visible{opacity:1;animation:heroBgIn .6s ease both,heroBgDrift 7s ease-in-out both}
 @keyframes heroBgIn{from{opacity:0}to{opacity:1}}
 .hero-bg-photo.is-contain{object-fit:contain;object-position:76% center;box-sizing:border-box;padding:56px 24px 84px}
 @keyframes heroBgDrift{from{transform:scale(1.08)}to{transform:scale(1.02)}}
