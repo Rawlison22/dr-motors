@@ -21,7 +21,7 @@ const ccRanges = [
   { id: 'eletrica', label: 'Elétricas' },
 ];
 const inRange = (m: CatalogModel, r: string) =>
-  r === 'all' ? true : r === 'eletrica' ? m.cc == null
+  r === 'all' ? true : r === 'eletrica' ? m.category === 'Elétrica'
   : m.cc != null && (r === '50' ? m.cc <= 60 : r === '125' ? m.cc > 60 && m.cc <= 130
     : r === '150' ? m.cc > 130 && m.cc <= 210 : r === '250' ? m.cc > 210 && m.cc <= 320 : m.cc > 320);
 const highlights = (m: CatalogModel) => {
@@ -44,7 +44,7 @@ function Card({ m, index, total, onInquiry }: { m: CatalogModel; index: number; 
         ) : (
           <div className="visual-graphic" aria-hidden="true">
             <span className="graphic-ring ring-large" /><span className="graphic-ring ring-small" />
-            <span className="graphic-axis" /><span className="graphic-label">{m.cc ?? '⚡'}{m.cc ? <i>cc</i> : null}</span>
+            <span className="graphic-axis" /><span className="graphic-label">{m.cc ?? (m.category === 'Elétrica' ? '⚡' : '—')}{m.cc ? <i>cc</i> : null}</span>
             <span className="graphic-micro">SHINERAY · DR MOTORS</span>
           </div>
         )}

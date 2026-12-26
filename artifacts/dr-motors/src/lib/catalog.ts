@@ -177,9 +177,42 @@ export const catalog: CatalogModel[] = [
    [
     "Acessórios",
     "Porta USB 5V, gancho para bolsa, protetor de escapamento, cavalete central e descanso lateral"
+   ],
+   [
+    "Guarda-volumes",
+    "Espaço para itens essenciais e capacete"
    ]
   ],
-  "colors": [],
+  "colors": [
+   {
+    "name": "",
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/02/Cor-JET-125-1.webp"
+   },
+   {
+    "name": "",
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/02/Cor-JET-125-2.webp"
+   },
+   {
+    "name": "",
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/02/Cor-JET-125-3.webp"
+   },
+   {
+    "name": "",
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/02/Cor-JET-125-4.webp"
+   },
+   {
+    "name": "",
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/02/Cor-JET-125-5.webp"
+   },
+   {
+    "name": "",
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/02/Cor-JET-125-6.webp"
+   },
+   {
+    "name": "",
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/02/Cor-JET-125-7.webp"
+   }
+  ],
   "colorNames": [],
   "cover": "https://www.shineray.com.br/wp-content/uploads/2026/02/NEW-JET-1.webp",
   "gallery": [
@@ -192,11 +225,7 @@ export const catalog: CatalogModel[] = [
    "https://www.shineray.com.br/wp-content/uploads/2026/02/07-scaled.webp",
    "https://www.shineray.com.br/wp-content/uploads/2026/02/08-scaled.webp",
    "https://www.shineray.com.br/wp-content/uploads/2026/02/09-scaled.webp",
-   "https://www.shineray.com.br/wp-content/uploads/2026/02/10-scaled.webp",
-   "https://www.shineray.com.br/wp-content/uploads/2026/02/Cor-JET-125-1.webp",
-   "https://www.shineray.com.br/wp-content/uploads/2026/02/Cor-JET-125-2.webp",
-   "https://www.shineray.com.br/wp-content/uploads/2026/02/Cor-JET-125-3.webp",
-   "https://www.shineray.com.br/wp-content/uploads/2026/02/Cor-JET-125-4.webp"
+   "https://www.shineray.com.br/wp-content/uploads/2026/02/10-scaled.webp"
   ],
   "officialName": "JET 125"
  },
@@ -209,6 +238,10 @@ export const catalog: CatalogModel[] = [
   "tagline": "Equilíbrio entre desempenho e economia inteligente, graças à injeção eletrônica.",
   "description": "Cub com injeção eletrônica, painel digital, rodas de liga leve aro 17 na dianteira e 14 na traseira, freio dianteiro a disco e guarda-volumes. Acessórios: porta USB 5V, gancho para bolsa e protetor de escapamento.",
   "specs": [
+   [
+    "Cilindrada",
+    "125 cc (nominal)"
+   ],
    [
     "Alimentação",
     "Injeção eletrônica (EFI)"
@@ -228,9 +261,42 @@ export const catalog: CatalogModel[] = [
    [
     "Acessórios",
     "Porta USB 5V, gancho para bolsa e protetor de escapamento"
+   ],
+   [
+    "Guarda-volumes",
+    "Espaço para itens essenciais e capacete"
    ]
   ],
-  "colors": [],
+  "colors": [
+   {
+    "name": "",
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/02/Cor-JET-125-1.webp"
+   },
+   {
+    "name": "",
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/02/Cor-JET-125-2.webp"
+   },
+   {
+    "name": "",
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/02/Cor-JET-125-3.webp"
+   },
+   {
+    "name": "",
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/02/Cor-JET-125-4.webp"
+   },
+   {
+    "name": "",
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/02/Cor-JET-125-5.webp"
+   },
+   {
+    "name": "",
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/02/Cor-JET-125-6.webp"
+   },
+   {
+    "name": "",
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/02/Cor-JET-125-7.webp"
+   }
+  ],
   "colorNames": [],
   "cover": "https://www.shineray.com.br/wp-content/uploads/2026/08/360-JET-125-EFI-1.webp",
   "gallery": [
@@ -243,11 +309,7 @@ export const catalog: CatalogModel[] = [
    "https://www.shineray.com.br/wp-content/uploads/2023/08/Galeria-JET-125-EFI-8-scaled.webp",
    "https://www.shineray.com.br/wp-content/uploads/2023/08/Galeria-JET-125-EFI-9-scaled.webp",
    "https://www.shineray.com.br/wp-content/uploads/2023/08/Galeria-JET-125-EFI-10-scaled.webp",
-   "https://www.shineray.com.br/wp-content/uploads/2023/08/Galeria-JET-125-EFI-1-scaled.webp",
-   "https://www.shineray.com.br/wp-content/uploads/2026/02/Cor-JET-125-1.webp",
-   "https://www.shineray.com.br/wp-content/uploads/2026/02/Cor-JET-125-2.webp",
-   "https://www.shineray.com.br/wp-content/uploads/2026/02/Cor-JET-125-3.webp",
-   "https://www.shineray.com.br/wp-content/uploads/2026/02/Cor-JET-125-4.webp"
+   "https://www.shineray.com.br/wp-content/uploads/2023/08/Galeria-JET-125-EFI-1-scaled.webp"
   ],
   "officialName": "JET 125 EFI"
  },
@@ -392,6 +454,10 @@ export const catalog: CatalogModel[] = [
   "description": "Street com design moderno, painel digital, farol em LED, rodas de liga leve aro 17, freio dianteiro a disco, garfo telescópico na dianteira e balança monoamortecedora (monoshock) na traseira. Acessórios: protetor de escapamento, porta USB, cavalete central e descanso lateral.",
   "specs": [
    [
+    "Cilindrada",
+    "150 cc (nominal)"
+   ],
+   [
     "Painel",
     "Digital"
    ],
@@ -420,7 +486,28 @@ export const catalog: CatalogModel[] = [
     "Protetor de escapamento, porta USB, cavalete central e descanso lateral"
    ]
   ],
-  "colors": [],
+  "colors": [
+   {
+    "name": "",
+    "image": "https://www.shineray.com.br/wp-content/uploads/2023/08/Cor-JEF-150.png"
+   },
+   {
+    "name": "",
+    "image": "https://www.shineray.com.br/wp-content/uploads/2023/08/Cor-JEF-150-1.webp"
+   },
+   {
+    "name": "",
+    "image": "https://www.shineray.com.br/wp-content/uploads/2023/08/Cor-JEF-150-2.webp"
+   },
+   {
+    "name": "",
+    "image": "https://www.shineray.com.br/wp-content/uploads/2023/08/Cor-JEF-150-3.webp"
+   },
+   {
+    "name": "",
+    "image": "https://www.shineray.com.br/wp-content/uploads/2023/08/Cor-JEF-150-05.webp"
+   }
+  ],
   "colorNames": [],
   "cover": "https://www.shineray.com.br/wp-content/uploads/2026/03/360-JEF-150-1-scaled.webp",
   "gallery": [
@@ -433,11 +520,7 @@ export const catalog: CatalogModel[] = [
    "https://www.shineray.com.br/wp-content/uploads/2023/08/GALERIA-JEF-150-8-scaled.webp",
    "https://www.shineray.com.br/wp-content/uploads/2023/08/Galeria-JEF-150-3-1-scaled.webp",
    "https://www.shineray.com.br/wp-content/uploads/2023/08/GALERIA-JEF-150-10-scaled.webp",
-   "https://www.shineray.com.br/wp-content/uploads/2023/08/Galeria-JEF-150-4-1-scaled.webp",
-   "https://www.shineray.com.br/wp-content/uploads/2023/08/Cor-JEF-150.png",
-   "https://www.shineray.com.br/wp-content/uploads/2023/08/Cor-JEF-150-1.webp",
-   "https://www.shineray.com.br/wp-content/uploads/2023/08/Cor-JEF-150-2.webp",
-   "https://www.shineray.com.br/wp-content/uploads/2023/08/Cor-JEF-150-3.webp"
+   "https://www.shineray.com.br/wp-content/uploads/2023/08/Galeria-JEF-150-4-1-scaled.webp"
   ],
   "officialName": "JEF 150"
  },
@@ -592,6 +675,26 @@ export const catalog: CatalogModel[] = [
    [
     "Freios",
     "Disco / Disco"
+   ],
+   [
+    "Painel",
+    "Digital"
+   ],
+   [
+    "Rodas",
+    "Raiadas, aro 19\" dianteira e 17\" traseira"
+   ],
+   [
+    "Suspensão dianteira",
+    "Garfo telescópico"
+   ],
+   [
+    "Iluminação",
+    "Full LED com DRL"
+   ],
+   [
+    "Acessórios",
+    "Protetor de escapamento, porta USB e USB-C, descanso lateral, controlador de mídia no punho, alarme antifurto e partida remota"
    ]
   ],
   "colors": [
@@ -636,7 +739,44 @@ export const catalog: CatalogModel[] = [
   "cc": 175,
   "tagline": "Um modelo Trail projetado para levá-lo tanto pelas ruas urbanas quanto pelas estradas rurais. Potência e elegância combinadas, agora acessíveis com injeção eletrônica.",
   "description": "Conheça a SHI 175s EFI: um modelo Trail projetado para levá-lo tanto pelas ruas urbanas quanto pelas estradas rurais. Potência e elegância combinadas, agora acessíveis com injeção eletrônica. O painel é 100% digital e exibe indicador de combustível, velocidade, marcha, neutro, conta giros, pisca alerta e lampejador de farol. Rodas raiadas, aro 19'' na dianteira e 17'' na traseira; freios dianteiro e traseiro à disco. Suspensão dianteira com garfo telescópico e traseira monoshock. Iluminação Full LED combinada com luz DRL. Acessórios: Protetor de escapamento, porta USB e USB C, descanso lateral, controlador de mídia no punho, alarme anti furto e partida remota.",
-  "specs": [],
+  "specs": [
+   [
+    "Cilindrada",
+    "175 cc (nominal)"
+   ],
+   [
+    "Alimentação",
+    "Injeção eletrônica (EFI)"
+   ],
+   [
+    "Painel",
+    "100% digital (combustível, velocidade, marcha, neutro, conta-giros, pisca alerta e lampejador de farol)"
+   ],
+   [
+    "Rodas",
+    "Raiadas, aro 19\" dianteira e 17\" traseira"
+   ],
+   [
+    "Freios",
+    "Disco dianteiro e traseiro"
+   ],
+   [
+    "Suspensão dianteira",
+    "Garfo telescópico"
+   ],
+   [
+    "Suspensão traseira",
+    "Monoshock"
+   ],
+   [
+    "Iluminação",
+    "Full LED com luz DRL"
+   ],
+   [
+    "Acessórios",
+    "Protetor de escapamento, porta USB e USB-C, descanso lateral, controlador de mídia no punho, alarme antifurto e partida remota"
+   ]
+  ],
   "colors": [
    {
     "name": "",
@@ -703,6 +843,34 @@ export const catalog: CatalogModel[] = [
    [
     "Tanque",
     "14,5 L"
+   ],
+   [
+    "Painel",
+    "100% digital (combustível, velocidade, marcha, neutro, conta-giros, pisca alerta e lampejador de farol)"
+   ],
+   [
+    "Rodas",
+    "Raiadas, aro 19\" dianteira e 17\" traseira"
+   ],
+   [
+    "Freios",
+    "Disco dianteiro e traseiro"
+   ],
+   [
+    "Suspensão dianteira",
+    "Garfo telescópico"
+   ],
+   [
+    "Suspensão traseira",
+    "Monoshock"
+   ],
+   [
+    "Iluminação",
+    "Full LED com luz DRL"
+   ],
+   [
+    "Acessórios",
+    "Protetor de escapamento, porta USB e USB-C, descanso lateral, controlador de mídia no punho, alarme antifurto e partida remota"
    ]
   ],
   "colors": [
@@ -741,7 +909,7 @@ export const catalog: CatalogModel[] = [
    "https://www.shineray.com.br/wp-content/uploads/2026/09/Galeria-SHI-175ss-9.webp",
    "https://www.shineray.com.br/wp-content/uploads/2026/09/Galeria-SHI-175ss-10.webp"
   ],
-  "officialName": "SHI 175ss"
+  "officialName": "SHI 175ss EFI"
  },
  {
   "name": "Flash 250 EFI",
@@ -775,6 +943,34 @@ export const catalog: CatalogModel[] = [
    [
     "Freios",
     "ABS 2 canais"
+   ],
+   [
+    "Alimentação",
+    "Injeção eletrônica (EFI)"
+   ],
+   [
+    "Painel",
+    "100% digital (combustível, velocidade, marcha, neutro, conta-giros e odômetro)"
+   ],
+   [
+    "Rodas",
+    "Liga leve"
+   ],
+   [
+    "Suspensão dianteira",
+    "Garfo telescópico invertido"
+   ],
+   [
+    "Suspensão traseira",
+    "Balança monoamortecedora (monoshock)"
+   ],
+   [
+    "Iluminação",
+    "Full LED com luz DRL"
+   ],
+   [
+    "Acessórios",
+    "Protetor de escapamento, porta USB, banco bipartido e descanso lateral com sensor"
    ]
   ],
   "colors": [
@@ -817,6 +1013,10 @@ export const catalog: CatalogModel[] = [
   "description": "Ciclomotor com painel digital, rodas de liga leve aro 17 na dianteira e 14 na traseira, freio dianteiro a disco, farol full LED, setas em LED e guarda-volumes. Acessórios: porta USB 5V, gancho para bolsa, protetor de escapamento, cavalete central e descanso lateral.",
   "specs": [
    [
+    "Cilindrada",
+    "50 cc (nominal)"
+   ],
+   [
     "Painel",
     "Digital (gasolina, marcha, farol alto, velocidade e odômetro)"
    ],
@@ -835,9 +1035,42 @@ export const catalog: CatalogModel[] = [
    [
     "Acessórios",
     "Porta USB 5V, gancho para bolsa, protetor de escapamento, cavalete central e descanso lateral"
+   ],
+   [
+    "Guarda-volumes",
+    "Espaço para itens essenciais e capacete"
    ]
   ],
-  "colors": [],
+  "colors": [
+   {
+    "name": "",
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/03/Cor-JET-50.webp"
+   },
+   {
+    "name": "",
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/03/COR-JET-50-1.webp"
+   },
+   {
+    "name": "",
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/03/COR-JET-50-2.webp"
+   },
+   {
+    "name": "",
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/03/COR-JET-50-3.webp"
+   },
+   {
+    "name": "",
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/03/COR-JET-50-4.webp"
+   },
+   {
+    "name": "",
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/03/COR-JET-50-6.webp"
+   },
+   {
+    "name": "",
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/03/COR-JET-50-7.webp"
+   }
+  ],
   "colorNames": [],
   "cover": "https://www.shineray.com.br/wp-content/uploads/2026/03/JET-50-01-1.png",
   "gallery": [
@@ -850,11 +1083,7 @@ export const catalog: CatalogModel[] = [
    "https://www.shineray.com.br/wp-content/uploads/2026/03/JET-50-7.webp",
    "https://www.shineray.com.br/wp-content/uploads/2026/03/JET-50-8.webp",
    "https://www.shineray.com.br/wp-content/uploads/2026/03/02-scaled.webp",
-   "https://www.shineray.com.br/wp-content/uploads/2026/03/JET-50-10.webp",
-   "https://www.shineray.com.br/wp-content/uploads/2026/03/Cor-JET-50.webp",
-   "https://www.shineray.com.br/wp-content/uploads/2026/03/COR-JET-50-1.webp",
-   "https://www.shineray.com.br/wp-content/uploads/2026/03/COR-JET-50-2.webp",
-   "https://www.shineray.com.br/wp-content/uploads/2026/03/COR-JET-50-3.webp"
+   "https://www.shineray.com.br/wp-content/uploads/2026/03/JET-50-10.webp"
   ],
   "officialName": "JET 50"
  },
@@ -867,6 +1096,10 @@ export const catalog: CatalogModel[] = [
   "tagline": "O revolucionário ciclomotor que inaugura a era da injeção eletrônica.",
   "description": "Ciclomotor com injeção eletrônica, desempenho e eficiência econômica, iluminação Full LED, garfo telescópico na dianteira e suspensão bi-shock na traseira. Partida elétrica.",
   "specs": [
+   [
+    "Cilindrada",
+    "50 cc (nominal)"
+   ],
    [
     "Alimentação",
     "Injeção eletrônica (EFI)"
@@ -1024,6 +1257,10 @@ export const catalog: CatalogModel[] = [
   "description": "Scooter com painel reformulado com espelhamento de celular, sistema Start/Stop, rodas 14 na frente e 13 atrás com pneus de uso misto, freio ABS de dois canais, iluminação Full LED com DRL e para-brisa ajustável.",
   "specs": [
    [
+    "Cilindrada",
+    "150 cc (nominal)"
+   ],
+   [
     "Painel",
     "Digital com espelhamento da tela do celular (relógio, combustível, velocímetro, hodômetro total/parcial, conta-giros e tensão da bateria)"
    ],
@@ -1046,6 +1283,10 @@ export const catalog: CatalogModel[] = [
    [
     "Para-brisa",
     "Ajustável"
+   ],
+   [
+    "Alimentação",
+    "Injeção eletrônica (EFI)"
    ]
   ],
   "colors": [
@@ -1222,6 +1463,10 @@ export const catalog: CatalogModel[] = [
   "description": "Street com injeção eletrônica, painel digital, rodas de liga leve aro 17, freio dianteiro a disco, garfo telescópico na dianteira e balança monoamortecedora (monoshock) na traseira. Lanternas full led e farol halógeno.",
   "specs": [
    [
+    "Cilindrada",
+    "150 cc (nominal)"
+   ],
+   [
     "Alimentação",
     "Injeção eletrônica (EFI)"
    ],
@@ -1254,7 +1499,16 @@ export const catalog: CatalogModel[] = [
     "Protetor de escapamento, porta USB, cavalete central e descanso lateral"
    ]
   ],
-  "colors": [],
+  "colors": [
+   {
+    "name": "",
+    "image": "https://www.shineray.com.br/wp-content/uploads/2024/02/JEF-150s-EFI-1.webp"
+   },
+   {
+    "name": "",
+    "image": "https://www.shineray.com.br/wp-content/uploads/2024/02/JEF-150s-EFI-2.webp"
+   }
+  ],
   "colorNames": [],
   "cover": "https://www.shineray.com.br/wp-content/uploads/2024/02/JEF-150.webp",
   "gallery": [
@@ -1265,9 +1519,7 @@ export const catalog: CatalogModel[] = [
    "https://www.shineray.com.br/wp-content/uploads/2024/02/Galeria-JEF-150s-EFI-6.webp",
    "https://www.shineray.com.br/wp-content/uploads/2024/02/Galeria-JEF-150s-EFI-7.webp",
    "https://www.shineray.com.br/wp-content/uploads/2024/02/Galeria-JEF-150s-EFI-8.webp",
-   "https://www.shineray.com.br/wp-content/uploads/2024/02/07.webp",
-   "https://www.shineray.com.br/wp-content/uploads/2024/02/JEF-150s-EFI-1.webp",
-   "https://www.shineray.com.br/wp-content/uploads/2024/02/JEF-150s-EFI-2.webp"
+   "https://www.shineray.com.br/wp-content/uploads/2024/02/07.webp"
   ],
   "officialName": "JEF 150s EFI"
  },
@@ -1529,22 +1781,6 @@ export const catalog: CatalogModel[] = [
    {
     "name": "",
     "image": "https://www.shineray.com.br/wp-content/uploads/2024/08/Storm-200-Cor-5.webp"
-   },
-   {
-    "name": "Cor 4",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2024/08/Storm-200-Cor-4.webp"
-   },
-   {
-    "name": "Cor 7",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2024/08/Storm-200-Cor-7.webp"
-   },
-   {
-    "name": "Cor 6",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2024/08/Storm-200-Cor-6.webp"
-   },
-   {
-    "name": "Cor 5",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2024/08/Storm-200-Cor-5.webp"
    }
   ],
   "colorNames": [],
@@ -1559,11 +1795,7 @@ export const catalog: CatalogModel[] = [
    "https://www.shineray.com.br/wp-content/uploads/2024/08/Galeria-STORM-3-1.webp",
    "https://www.shineray.com.br/wp-content/uploads/2024/08/04.webp",
    "https://www.shineray.com.br/wp-content/uploads/2024/08/Galeria-STORM-6-1.webp",
-   "https://www.shineray.com.br/wp-content/uploads/2024/08/03.webp",
-   "https://www.shineray.com.br/wp-content/uploads/2024/08/Storm-200-Cor-4.webp",
-   "https://www.shineray.com.br/wp-content/uploads/2024/08/Storm-200-Cor-7.webp",
-   "https://www.shineray.com.br/wp-content/uploads/2024/08/Storm-200-Cor-6.webp",
-   "https://www.shineray.com.br/wp-content/uploads/2024/08/Storm-200-Cor-5.webp"
+   "https://www.shineray.com.br/wp-content/uploads/2024/08/03.webp"
   ],
   "officialName": "STORM 200 EFI"
  },
@@ -1814,7 +2046,7 @@ export const catalog: CatalogModel[] = [
    "Prata",
    "Preto"
   ],
-  "cover": "",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2024/12/Principal-Denver.webp",
   "gallery": [],
   "officialName": "DENVER"
  },
@@ -2206,22 +2438,12 @@ export const catalog: CatalogModel[] = [
    {
     "name": "Preto/prata",
     "image": "https://www.shineray.com.br/wp-content/uploads/2026/08/preto-prata.png"
-   },
-   {
-    "name": "Preto-Dourado",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2026/08/preto-dourado.png"
-   },
-   {
-    "name": "Preto-Prata",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2026/08/preto-prata.png"
    }
   ],
   "colorNames": [
    "Preto/dourado",
    "Preto",
-   "Preto/prata",
-   "Preto-Dourado",
-   "Preto-Prata"
+   "Preto/prata"
   ],
   "cover": "https://www.shineray.com.br/wp-content/uploads/2026/08/preto-dourado.png",
   "gallery": [
@@ -3224,7 +3446,7 @@ export const catalog: CatalogModel[] = [
    "Vermelha",
    "Preta"
   ],
-  "cover": "",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/07/SBM-400rr-500x500-1.webp",
   "gallery": [],
   "officialName": "SBM 400rr"
  },
@@ -4614,7 +4836,7 @@ export const catalog: CatalogModel[] = [
    ],
    [
     "Potência",
-    "2000"
+    "2000W"
    ],
    [
     "Bateria",
@@ -5613,6 +5835,10 @@ export const catalog: CatalogModel[] = [
    [
     "Acessórios",
     "Duas portas USB de 5V"
+   ],
+   [
+    "Alimentação",
+    "Injeção eletrônica (EFI)"
    ]
   ],
   "colors": [
