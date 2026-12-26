@@ -6,8 +6,13 @@ import { heroPhotos } from '@/lib/hero-photos';
 // a aba oculta ou o hero fora da tela. Ao voltar, já está em outra foto:
 // o avanço é calculado pelo tempo decorrido, então mesmo que o navegador
 // limite os timers em aba oculta, na volta ele pula direto pra foto da vez.
-// Leve: só a foto atual e a anterior ficam no DOM e só a próxima é pré-carregada.
+// Leve: só UMA foto fica no DOM e só a próxima é pré-carregada.
+//
+// Transição SEQUENCIAL, sem crossfade: a foto atual escurece por completo
+// sobre o fundo sólido do hero e só depois a próxima entra. Crossfade
+// mostrava duas motos sobrepostas quando a foto era sem fundo/transparente.
 const SHOW_MS = 5000;
+const FADE_MS = 650;
 
 // Embaralha os índices das fotos. Se `avoidFirst` for passado, a primeira da
 // nova ordem nunca é essa foto — assim a mesma foto não repete em seguida,
@@ -28,7 +33,8 @@ export function HeroBackground() {
   // Fila aleatória: consome foto a foto; quando esvazia, embaralha de novo.
   const queue = useRef<number[]>([]);
   const lastShown = useRef<number | null>(null);
-  const lastAdvance = useRef(Date.now());
+  const shownSince = useRef(Date.now());
+  const transitioning = useRef(false);
 
   const takeNext = (): number => {
     if (queue.current.length === 0) {
@@ -40,29 +46,39 @@ export function HeroBackground() {
   };
 
   const [idx, setIdx] = useState<number>(() => takeNext());
-  const [prev, setPrev] = useState<number | null>(null);
+  // 'in' = foto visível; 'out' = escurecendo até sumir (fundo sólido atrás).
+  const [phase, setPhase] = useState<'in' | 'out'>('in');
   const idxRef = useRef(idx);
   idxRef.current = idx;
 
   useEffect(() => {
-    // Avança quantas fotos o tempo decorrido mandar (1 no uso normal;
-    // várias de uma vez se a aba ficou oculta e o timer foi limitado).
+    let fadeTimer: number | undefined;
+    // Quando o tempo da foto vence: escurece por completo e só então troca.
+    // Se a aba ficou oculta e várias fotos venceram, pula direto pra da vez
+    // numa troca só — sem piscar foto por foto na volta.
     const sync = () => {
-      const steps = Math.floor((Date.now() - lastAdvance.current) / SHOW_MS);
+      if (transitioning.current) return;
+      const steps = Math.floor((Date.now() - shownSince.current) / SHOW_MS);
       if (steps < 1) return;
-      lastAdvance.current += steps * SHOW_MS;
-      let next = idxRef.current;
-      for (let s = 0; s < steps; s++) next = takeNext();
-      setPrev(idxRef.current);
-      setIdx(next);
+      transitioning.current = true;
+      setPhase('out');
+      fadeTimer = window.setTimeout(() => {
+        let next = idxRef.current;
+        for (let s = 0; s < steps; s++) next = takeNext();
+        setIdx(next);
+        setPhase('in');
+        shownSince.current = Date.now();
+        transitioning.current = false;
+      }, FADE_MS);
     };
-    const timer = window.setInterval(sync, 1000);
+    const timer = window.setInterval(sync, 500);
     // Voltou pra aba/janela: sincroniza na hora, já em outra foto.
     document.addEventListener('visibilitychange', sync);
     window.addEventListener('focus', sync);
     window.addEventListener('pageshow', sync);
     return () => {
       window.clearInterval(timer);
+      if (fadeTimer !== undefined) window.clearTimeout(fadeTimer);
       document.removeEventListener('visibilitychange', sync);
       window.removeEventListener('focus', sync);
       window.removeEventListener('pageshow', sync);
@@ -85,15 +101,12 @@ export function HeroBackground() {
   const current = heroPhotos[idx];
   return (
     <div className="hero-bg" aria-hidden="true">
-      {prev !== null && prev !== idx && (
-        <img key={`prev-${prev}`} className={`hero-bg-photo is-active ${heroPhotos[prev].fit === 'contain' ? 'is-contain' : ''}`}
-          src={heroPhotos[prev].src} alt="" referrerPolicy="no-referrer" draggable={false} />
-      )}
-      <img key={`cur-${idx}`} className={`hero-bg-photo is-active hero-bg-photo-in ${current.fit === 'contain' ? 'is-contain' : ''}`}
+      <img key={`cur-${idx}`}
+        className={`hero-bg-photo ${phase === 'in' ? 'is-visible' : ''} ${current.fit === 'contain' ? 'is-contain' : ''}`}
         src={current.src} alt="" referrerPolicy="no-referrer" draggable={false}
         loading="eager" />
       <div className="hero-bg-overlay" />
-      <span className="hero-bg-name">{current.name}</span>
+      <span className={`hero-bg-name ${phase === 'in' ? 'is-visible' : ''}`}>{current.name}</span>
     </div>
   );
 }
