@@ -856,3 +856,12 @@ img,video{max-width:100%}
   /* 16px evita o zoom automático do iOS ao focar a busca */
   .catalog-search input{font-size:16px}
 }
+.video-player{width:100%;aspect-ratio:16/9;background:#000;margin-top:14px;border-radius:10px;overflow:hidden;position:relative}
+.video-player iframe,.video-player video{width:100%;height:100%;border:0;display:block}
+.video-thumb{all:unset;cursor:pointer;display:block;width:100%;height:100%;position:relative}
+.video-thumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
+.video-play{position:absolute;inset:0;margin:auto;width:68px;height:68px;border-radius:50%;background:rgba(192,39,45,.95);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+.video-thumb:hover .video-play{transform:scale(1.06)}
+.video-label{position:absolute;left:14px;bottom:12px;color:#fff;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.video-link{display:inline-flex;align-items:center;gap:6px}
+.install-app{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid currentColor;border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit;color:inherit}

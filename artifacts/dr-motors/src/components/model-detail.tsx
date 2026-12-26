@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'wouter';
 import { ArrowLeft, ChevronLeft, ChevronRight, ExternalLink, MessageCircle } from 'lucide-react';
 import type { CatalogModel } from '@/lib/catalog';
+import { VideoPlayer } from '@/components/video-player';
 
 const colorHex: Record<string, string> = {
   preto: '#1c1c1e', preta: '#1c1c1e', branco: '#f4f4f2', branca: '#f4f4f2',
@@ -67,6 +68,10 @@ export function ModelDetail({ model, onInquiry }: { model: CatalogModel; onInqui
 
   useEffect(() => { setActive(0); setBroken(new Set()); }, [model.slug]);
   useEffect(() => {
+    if (window.location.hash === '#video')
+      document.getElementById('video')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, [model.slug]);
+  useEffect(() => {
     const previous = document.title;
     document.title = `${model.name} | DR Motors`;
     return () => { document.title = previous; };
@@ -128,10 +133,7 @@ export function ModelDetail({ model, onInquiry }: { model: CatalogModel; onInqui
               })}
             </div>
           )}
-          {model.video && (
-            <video className="detail-video" src={model.video} poster={model.poster}
-              controls preload="none" playsInline aria-label={`Vídeo de ${model.name}`} />
-          )}
+          <VideoPlayer model={model} />
         </section>
 
         <section className="detail-info">

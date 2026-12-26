@@ -2,9 +2,10 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } 
 import { ErrorBoundary } from '@/components/error-boundary';
 import { LocationPopover } from '@/components/location-popover';
 import NotFound from '@/pages/not-found';
-import { ArrowDown, ArrowUpRight, MessageCircle, MoveRight, Search } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, MessageCircle, Play, MoveRight, Search } from 'lucide-react';
 import { HeroBackground } from '@/components/hero-showcase';
 import { ColorDots, ModelDetail } from '@/components/model-detail';
+import { InstallApp } from '@/components/install-app';
 import { catalog, categories, type CatalogModel } from '@/lib/catalog';
 import drMotorsLogo from '@assets/dr-motors-logo-transparente_1794323280971.png';
 import { Link, Route, Switch, useLocation, useParams, Router as WouterRouter } from 'wouter';
@@ -132,6 +133,9 @@ function Card({ m, index, total, onInquiry }: { m: CatalogModel; index: number; 
           {highlights(m).map(([k, v]) => <div className="spec-row" key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
         </dl>
         <Link href={`/moto/${m.slug}`} className="gallery-link">Ver ficha técnica completa e fotos</Link>
+        {(m.youtubeId || m.video) && (
+          <Link href={`/moto/${m.slug}#video`} className="gallery-link video-link"><Play size={15} /> Assistir ao vídeo</Link>
+        )}
         <button className="inquiry-link" type="button" onClick={() => onInquiry(m.name)}>
           <MessageCircle size={17} /><span>Consultar este modelo</span><MoveRight size={17} />
         </button>
@@ -165,7 +169,7 @@ function Shell({ children, onInquiry }: { children: ReactNode; onInquiry: (n?: s
         <div className="footer-details">
           <p><strong>DR Motors — A sua melhor escolha</strong><span>Concessionária autorizada Shineray • João Pessoa / PB</span></p>
           <LocationPopover variant="footer" />
-          <span className="footer-legal">© DR Motors · Shineray</span>
+          <InstallApp /><span className="footer-legal">© DR Motors · Shineray</span>
         </div>
       </footer>
     </div>
