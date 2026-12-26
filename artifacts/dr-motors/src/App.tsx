@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
@@ -33,13 +33,23 @@ const highlights = (m: CatalogModel) => {
 function Card({ m, index, total, onInquiry }: { m: CatalogModel; index: number; total: number; onInquiry: (n: string) => void }) {
   const [photo, setPhoto] = useState(m.cover);
   const [colorName, setColorName] = useState('');
+  const [hoverIdx, setHoverIdx] = useState(-1);
+  const timer = useRef<number | null>(null);
+  const slides = useMemo(() => [photo, ...m.gallery.filter((g) => g !== photo)], [photo, m.gallery]);
+  const stopHover = () => { if (timer.current) window.clearInterval(timer.current); timer.current = null; setHoverIdx(-1); };
+  const startHover = () => {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches || slides.length < 2) return;
+    stopHover(); let i = 0; setHoverIdx(0);
+    timer.current = window.setInterval(() => { i = (i + 1) % slides.length; setHoverIdx(i); }, 1600);
+  };
+  useEffect(() => stopHover, []);
   return (
     <article className="motorcycle-card" data-testid={`card-model-${m.slug}`}>
       <div className={`card-visual${photo ? ' has-photo' : ''}`}>
         <div className="visual-head"><span>{m.category}</span><span className="visual-index">{String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span></div>
         {photo ? (
-          <Link href={`/moto/${m.slug}`} className="visual-photo" aria-label={`Ver detalhes de ${m.name}`}>
-            <img key={photo} src={photo} alt={m.name} loading="lazy" referrerPolicy="no-referrer" draggable={false} className="photo-layer is-contain is-in" />
+          <Link href={`/moto/${m.slug}`} className="visual-photo" aria-label={`Ver detalhes de ${m.name}`} onMouseEnter={startHover} onMouseLeave={stopHover}>
+            <img key={hoverIdx >= 0 ? slides[hoverIdx] : photo} src={hoverIdx >= 0 ? slides[hoverIdx] : photo} alt={m.name} loading="lazy" referrerPolicy="no-referrer" draggable={false} className="photo-layer is-contain is-in" />
           </Link>
         ) : (
           <div className="visual-graphic" aria-hidden="true">
