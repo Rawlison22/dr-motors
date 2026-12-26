@@ -374,7 +374,7 @@ export const catalog: CatalogModel[] = [
  ],
  "colors": [
   {
-   "name": "Cinza",
+   "name": "Cinza-azulado",
    "image": "https://www.shineray.com.br/wp-content/uploads/2026/02/Cor-JET-125-1.webp"
   },
   {
@@ -403,7 +403,7 @@ export const catalog: CatalogModel[] = [
   }
  ],
  "colorNames": [
-  "Cinza",
+  "Cinza-azulado",
   "Branco-Rosa",
   "Marrom-Preto",
   "Branco-Marrom",
@@ -550,7 +550,7 @@ export const catalog: CatalogModel[] = [
  ],
  "colors": [
   {
-   "name": "Cinza",
+   "name": "Cinza-azulado",
    "image": "https://www.shineray.com.br/wp-content/uploads/2026/02/Cor-JET-125-1.webp"
   },
   {
@@ -579,7 +579,7 @@ export const catalog: CatalogModel[] = [
   }
  ],
  "colorNames": [
-  "Cinza",
+  "Cinza-azulado",
   "Branco-Rosa",
   "Marrom-Preto",
   "Branco-Marrom",
@@ -730,7 +730,7 @@ export const catalog: CatalogModel[] = [
    "image": "https://www.shineray.com.br/wp-content/uploads/2023/12/Cor-RIO-125-EFI-03.webp"
   },
   {
-   "name": "Cinza",
+   "name": "Cinza-azulado",
    "image": "https://www.shineray.com.br/wp-content/uploads/2023/12/Cor-RIO-125-EFI-04.webp"
   },
   {
@@ -741,7 +741,7 @@ export const catalog: CatalogModel[] = [
  "colorNames": [
   "Branco-Marrom",
   "Branco-Azul",
-  "Cinza",
+  "Cinza-azulado",
   "Preto"
  ],
  "cover": "https://www.shineray.com.br/wp-content/uploads/2023/12/Cor-RIO-125-EFI.webp",
@@ -1251,7 +1251,7 @@ export const catalog: CatalogModel[] = [
    "image": "https://www.shineray.com.br/wp-content/uploads/2026/04/Cores-SHI-175-2.webp"
   },
   {
-   "name": "Bege",
+   "name": "Preto-Bege",
    "image": "https://www.shineray.com.br/wp-content/uploads/2026/04/Cores-SHI-175-3.webp"
   },
   {
@@ -1262,7 +1262,7 @@ export const catalog: CatalogModel[] = [
  "colorNames": [
   "Preto",
   "Vermelho",
-  "Bege",
+  "Preto-Bege",
   "Branco"
  ],
  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/04/500x500-SHI-175.webp",
@@ -1448,7 +1448,7 @@ export const catalog: CatalogModel[] = [
    "image": "https://www.shineray.com.br/wp-content/uploads/2024/05/Cores-SHI-175s-1.webp"
   },
   {
-   "name": "Bege",
+   "name": "Preto-Bege",
    "image": "https://www.shineray.com.br/wp-content/uploads/2024/05/Cores-SHI-175s-2.webp"
   }
  ],
@@ -1456,7 +1456,7 @@ export const catalog: CatalogModel[] = [
   "Branco",
   "Preto",
   "Vermelho",
-  "Bege"
+  "Preto-Bege"
  ],
  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/04/Cores-SHI-175-4.webp",
  "gallery": [
@@ -1645,7 +1645,7 @@ export const catalog: CatalogModel[] = [
    "image": "https://www.shineray.com.br/wp-content/uploads/2026/09/SHI-175ss-Cores-3.webp"
   },
   {
-   "name": "Cinza",
+   "name": "Branco-Cinza",
    "image": "https://www.shineray.com.br/wp-content/uploads/2026/09/SHI-175ss-Cores-4.webp"
   },
   {
@@ -1660,7 +1660,7 @@ export const catalog: CatalogModel[] = [
  "colorNames": [
   "Vermelho",
   "Azul",
-  "Cinza",
+  "Branco-Cinza",
   "Bege",
   "Preto"
  ],
@@ -2011,15 +2011,15 @@ export const catalog: CatalogModel[] = [
    "image": "https://www.shineray.com.br/wp-content/uploads/2026/03/COR-JET-50-1.webp"
   },
   {
-   "name": "Marrom",
+   "name": "Marrom-Preto",
    "image": "https://www.shineray.com.br/wp-content/uploads/2026/03/COR-JET-50-2.webp"
   },
   {
-   "name": "Cinza",
+   "name": "Cinza-azulado",
    "image": "https://www.shineray.com.br/wp-content/uploads/2026/03/COR-JET-50-3.webp"
   },
   {
-   "name": "Rosa",
+   "name": "Rosa-Preto",
    "image": "https://www.shineray.com.br/wp-content/uploads/2026/03/COR-JET-50-4.webp"
   },
   {
@@ -2034,9 +2034,9 @@ export const catalog: CatalogModel[] = [
  "colorNames": [
   "Vermelho",
   "Branco-Rosa",
-  "Marrom",
-  "Cinza",
-  "Rosa",
+  "Marrom-Preto",
+  "Cinza-azulado",
+  "Rosa-Preto",
   "Branco-Marrom",
   "Bege"
  ],
@@ -2167,7 +2167,7 @@ export const catalog: CatalogModel[] = [
  ],
  "colors": [
   {
-   "name": "Cinza",
+   "name": "Cinza-azulado",
    "image": "https://www.shineray.com.br/wp-content/uploads/2023/08/Phoenix-S-EFI-Cor-3.webp"
   },
   {
@@ -2175,19 +2175,19 @@ export const catalog: CatalogModel[] = [
    "image": "https://www.shineray.com.br/wp-content/uploads/2023/08/Phoenix-S-EFI-Cor-1.webp"
   },
   {
-   "name": "Preto",
+   "name": "Preto-azulado",
    "image": "https://www.shineray.com.br/wp-content/uploads/2023/08/Phoenix-S-EFI-Cor-2.webp"
   },
   {
-   "name": "Rosa",
+   "name": "Rosa-Preto",
    "image": "https://www.shineray.com.br/wp-content/uploads/2023/08/PHOENIX-S-EFI-COR-04.webp"
   }
  ],
  "colorNames": [
-  "Cinza",
+  "Cinza-azulado",
   "Vermelho",
-  "Preto",
-  "Rosa"
+  "Preto-azulado",
+  "Rosa-Preto"
  ],
  "cover": "https://www.shineray.com.br/wp-content/uploads/2023/08/Phoenix-S-EFI.webp",
  "gallery": [
@@ -2328,7 +2328,7 @@ export const catalog: CatalogModel[] = [
  ],
  "colors": [
   {
-   "name": "Cinza",
+   "name": "Cinza-azulado",
    "image": "https://www.shineray.com.br/wp-content/uploads/2026/04/COR-URBAN-LITE-2.webp"
   },
   {
@@ -2337,7 +2337,7 @@ export const catalog: CatalogModel[] = [
   }
  ],
  "colorNames": [
-  "Cinza",
+  "Cinza-azulado",
   "Preto"
  ],
  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/04/COR-URBAN-LITE-1.webp",
@@ -2495,7 +2495,7 @@ export const catalog: CatalogModel[] = [
    "image": "https://www.shineray.com.br/wp-content/uploads/2025/01/URBAN-150-PRETA.png"
   },
   {
-   "name": "Azul",
+   "name": "Azul-turquesa",
    "image": "https://www.shineray.com.br/wp-content/uploads/2025/01/URBAN-150-AZUL.png"
   },
   {
@@ -2506,7 +2506,7 @@ export const catalog: CatalogModel[] = [
  "colorNames": [
   "Vermelha",
   "Preta",
-  "Azul",
+  "Azul-turquesa",
   "Roxa"
  ],
  "cover": "https://www.shineray.com.br/wp-content/uploads/2025/01/URBAN-150-VERMELHA.png",
@@ -2955,17 +2955,17 @@ export const catalog: CatalogModel[] = [
  ],
  "colors": [
   {
-   "name": "Vermelho",
+   "name": "Preto-Vermelho",
    "image": "https://www.shineray.com.br/wp-content/uploads/2026/04/COR-SHI-170-2.webp"
   },
   {
-   "name": "Verde",
+   "name": "Preto-Verde",
    "image": "https://www.shineray.com.br/wp-content/uploads/2026/04/COR-SHI-170-3.webp"
   }
  ],
  "colorNames": [
-  "Vermelho",
-  "Verde"
+  "Preto-Vermelho",
+  "Preto-Verde"
  ],
  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/04/Cor-SHI-170.webp",
  "gallery": [
@@ -3271,7 +3271,7 @@ export const catalog: CatalogModel[] = [
  ],
  "colors": [
   {
-   "name": "Amarelo",
+   "name": "Preto-Amarelo",
    "image": "https://www.shineray.com.br/wp-content/uploads/2025/04/SHI-COR-1.webp"
   },
   {
@@ -3284,7 +3284,7 @@ export const catalog: CatalogModel[] = [
   }
  ],
  "colorNames": [
-  "Amarelo",
+  "Preto-Amarelo",
   "Vermelho",
   "Preto"
  ],
@@ -3415,7 +3415,7 @@ export const catalog: CatalogModel[] = [
  ],
  "colors": [
   {
-   "name": "Prata",
+   "name": "Cinza-azulado",
    "image": "https://www.shineray.com.br/wp-content/uploads/2024/12/Denver-Cor-2-1.webp"
   },
   {
@@ -3424,7 +3424,7 @@ export const catalog: CatalogModel[] = [
   }
  ],
  "colorNames": [
-  "Prata",
+  "Cinza-azulado",
   "Branco"
  ],
  "cover": "https://www.shineray.com.br/wp-content/uploads/2024/12/Principal-Denver.webp",
@@ -3562,7 +3562,7 @@ export const catalog: CatalogModel[] = [
    "image": "https://www.shineray.com.br/wp-content/uploads/2025/01/Cor-IRON-3.webp"
   },
   {
-   "name": "Branco",
+   "name": "Branco-Marrom",
    "image": "https://www.shineray.com.br/wp-content/uploads/2025/01/Cor-IRON-1.webp"
   },
   {
@@ -3572,7 +3572,7 @@ export const catalog: CatalogModel[] = [
  ],
  "colorNames": [
   "Vermelho",
-  "Branco",
+  "Branco-Marrom",
   "Preto"
  ],
  "cover": "https://www.shineray.com.br/wp-content/uploads/2025/01/Iron.webp",
@@ -4446,7 +4446,7 @@ export const catalog: CatalogModel[] = [
  ],
  "colors": [
   {
-   "name": "Vermelho e Cinza",
+   "name": "Vermelho-Branco",
    "image": "https://www.shineray.com.br/wp-content/uploads/2025/10/SBM-250s-Vermelha-Cinza.webp"
   },
   {
@@ -4463,7 +4463,7 @@ export const catalog: CatalogModel[] = [
   }
  ],
  "colorNames": [
-  "Vermelho e Cinza",
+  "Vermelho-Branco",
   "Vermelho",
   "Preto",
   "Branco-Amarelo"
@@ -5276,7 +5276,7 @@ export const catalog: CatalogModel[] = [
  ],
  "colors": [
   {
-   "name": "Cinza-Verde",
+   "name": "Branco-Verde",
    "image": "https://www.shineray.com.br/wp-content/uploads/2025/10/Cor-SBM-400s-3.webp"
   },
   {
@@ -5284,14 +5284,14 @@ export const catalog: CatalogModel[] = [
    "image": "https://www.shineray.com.br/wp-content/uploads/2025/10/Cor-SBM-400s-4.webp"
   },
   {
-   "name": "Vermelho",
+   "name": "Vermelho-Branco",
    "image": "https://www.shineray.com.br/wp-content/uploads/2025/10/Cor-SBM-400s-5.webp"
   }
  ],
  "colorNames": [
-  "Cinza-Verde",
+  "Branco-Verde",
   "Preto-Vermelho",
-  "Vermelho"
+  "Vermelho-Branco"
  ],
  "cover": "https://www.shineray.com.br/wp-content/uploads/2025/10/Cor-SBM-400s-3.webp",
  "gallery": [
@@ -5705,7 +5705,7 @@ export const catalog: CatalogModel[] = [
  ],
  "colors": [
   {
-   "name": "Azul",
+   "name": "Azul-turquesa",
    "image": "https://www.shineray.com.br/wp-content/uploads/2025/10/Cores-SBM-600-TRAIL-1.webp"
   },
   {
@@ -5722,7 +5722,7 @@ export const catalog: CatalogModel[] = [
   }
  ],
  "colorNames": [
-  "Azul",
+  "Azul-turquesa",
   "Cinza",
   "Preto",
   "Vermelho"
@@ -6073,13 +6073,13 @@ export const catalog: CatalogModel[] = [
    "image": "https://www.shineray.com.br/wp-content/uploads/2025/12/SBM-600v-Cores-1.webp"
   },
   {
-   "name": "Preto",
+   "name": "Cinza-Preto",
    "image": "https://www.shineray.com.br/wp-content/uploads/2025/12/SBM-600v-Cores-2.webp"
   }
  ],
  "colorNames": [
   "Cinza",
-  "Preto"
+  "Cinza-Preto"
  ],
  "cover": "https://www.shineray.com.br/wp-content/uploads/2025/12/SBM-600v-Cores-1.webp",
  "gallery": [
@@ -6248,13 +6248,13 @@ export const catalog: CatalogModel[] = [
    "image": "https://www.shineray.com.br/wp-content/uploads/2026/01/Cores-SBM-600R-2.webp"
   },
   {
-   "name": "Vermelho e Cinza",
+   "name": "Vermelho-Branco",
    "image": "https://www.shineray.com.br/wp-content/uploads/2026/01/Cores-SBM-600R-1.webp"
   }
  ],
  "colorNames": [
   "Preto",
-  "Vermelho e Cinza"
+  "Vermelho-Branco"
  ],
  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/01/Cores-SBM-600R-2.webp",
  "gallery": [
@@ -6633,22 +6633,22 @@ export const catalog: CatalogModel[] = [
  ],
  "colors": [
   {
-   "name": "Azul",
+   "name": "Azul-Laranja",
    "image": "https://www.shineray.com.br/wp-content/uploads/2025/01/COR-PT1s.webp"
   },
   {
-   "name": "Vermelho",
+   "name": "Vermelho-Laranja",
    "image": "https://www.shineray.com.br/wp-content/uploads/2025/01/Cor-PT1s-1.webp"
   },
   {
-   "name": "Cinza",
+   "name": "Preto-Laranja",
    "image": "https://www.shineray.com.br/wp-content/uploads/2025/01/Cor-PT1s-1-preto.webp"
   }
  ],
  "colorNames": [
-  "Azul",
-  "Vermelho",
-  "Cinza"
+  "Azul-Laranja",
+  "Vermelho-Laranja",
+  "Preto-Laranja"
  ],
  "cover": "https://www.shineray.com.br/wp-content/uploads/2025/01/COR-PT1s.webp",
  "gallery": [
@@ -6769,7 +6769,7 @@ export const catalog: CatalogModel[] = [
    "image": "https://www.shineray.com.br/wp-content/uploads/2023/06/COR-PT2-2.webp"
   },
   {
-   "name": "Amarelo",
+   "name": "Verde-Amarelo",
    "image": "https://www.shineray.com.br/wp-content/uploads/2023/06/COR-PT2-3.webp"
   },
   {
@@ -6792,7 +6792,7 @@ export const catalog: CatalogModel[] = [
  "colorNames": [
   "Laranja",
   "Azul",
-  "Amarelo",
+  "Verde-Amarelo",
   "Preto",
   "Preto-Marrom",
   "Vermelho",
@@ -6937,12 +6937,12 @@ export const catalog: CatalogModel[] = [
  ],
  "colors": [
   {
-   "name": "Preto",
+   "name": "Preto-Marrom",
    "image": "https://www.shineray.com.br/wp-content/uploads/2026/09/Cor-PT2N.webp"
   }
  ],
  "colorNames": [
-  "Preto"
+  "Preto-Marrom"
  ],
  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/09/Cor-PT2N.webp",
  "gallery": [
@@ -7083,11 +7083,11 @@ export const catalog: CatalogModel[] = [
  ],
  "colors": [
   {
-   "name": "Laranja",
+   "name": "Preto-Laranja",
    "image": "https://www.shineray.com.br/wp-content/uploads/2024/09/COR-PT2XS-1.webp"
   },
   {
-   "name": "Cinza",
+   "name": "Preto-Cinza",
    "image": "https://www.shineray.com.br/wp-content/uploads/2024/09/COR-PT2XS-2.webp"
   },
   {
@@ -7095,15 +7095,15 @@ export const catalog: CatalogModel[] = [
    "image": "https://www.shineray.com.br/wp-content/uploads/2024/09/COR-PT2XS-3.webp"
   },
   {
-   "name": "Vermelho",
+   "name": "Preto-Vermelho",
    "image": "https://www.shineray.com.br/wp-content/uploads/2024/09/COR-PT2XS-4.webp"
   }
  ],
  "colorNames": [
-  "Laranja",
-  "Cinza",
+  "Preto-Laranja",
+  "Preto-Cinza",
   "Preto",
-  "Vermelho"
+  "Preto-Vermelho"
  ],
  "cover": "https://www.shineray.com.br/wp-content/uploads/2024/09/COR-PT2XS-1.webp",
  "gallery": [
@@ -7224,7 +7224,7 @@ export const catalog: CatalogModel[] = [
    "image": "https://www.shineray.com.br/wp-content/uploads/2023/06/COR-PT3-1.webp"
   },
   {
-   "name": "Azul",
+   "name": "Azul-turquesa",
    "image": "https://www.shineray.com.br/wp-content/uploads/2023/06/COR-PT3-2.webp"
   },
   {
@@ -7240,16 +7240,17 @@ export const catalog: CatalogModel[] = [
    "image": "https://www.shineray.com.br/wp-content/uploads/2023/06/COR-PT3-5.webp"
   },
   {
-   "name": "Azul",
+   "name": "Azul-Vermelho",
    "image": "https://www.shineray.com.br/wp-content/uploads/2023/06/COR-PT3-6.webp"
   }
  ],
  "colorNames": [
   "Vermelho",
-  "Azul",
+  "Azul-turquesa",
   "Verde",
   "Amarelo",
-  "Laranja"
+  "Laranja",
+  "Azul-Vermelho"
  ],
  "cover": "https://www.shineray.com.br/wp-content/uploads/2023/06/COR-PT3-1.webp",
  "gallery": [
@@ -7520,7 +7521,7 @@ export const catalog: CatalogModel[] = [
    "image": "https://www.shineray.com.br/wp-content/uploads/2023/06/COR-PT3s-1.webp"
   },
   {
-   "name": "Azul",
+   "name": "Azul-Vermelho",
    "image": "https://www.shineray.com.br/wp-content/uploads/2023/06/COR-PT3s-2.webp"
   },
   {
@@ -7546,6 +7547,7 @@ export const catalog: CatalogModel[] = [
  ],
  "colorNames": [
   "Azul",
+  "Azul-Vermelho",
   "Laranja",
   "Preto",
   "Preto-Marrom",
@@ -7673,7 +7675,7 @@ export const catalog: CatalogModel[] = [
    "image": "https://www.shineray.com.br/wp-content/uploads/2023/06/COR-PT4-PRO-4.webp"
   },
   {
-   "name": "Cinza",
+   "name": "Preto-Cinza",
    "image": "https://www.shineray.com.br/wp-content/uploads/2023/06/COR-PT4-PRO-5.webp"
   },
   {
@@ -7686,7 +7688,7 @@ export const catalog: CatalogModel[] = [
   "Amarelo",
   "Laranja",
   "Vermelho",
-  "Cinza",
+  "Preto-Cinza",
   "Preto-Vermelho"
  ],
  "cover": "https://www.shineray.com.br/wp-content/uploads/2023/06/COR-PT4-PRO-1.webp",
@@ -7925,11 +7927,11 @@ export const catalog: CatalogModel[] = [
  ],
  "colors": [
   {
-   "name": "Azul",
+   "name": "Preto-Azul",
    "image": "https://www.shineray.com.br/wp-content/uploads/2023/06/COR-PTXR-1.webp"
   },
   {
-   "name": "Azul",
+   "name": "Preto-Azul",
    "image": "https://www.shineray.com.br/wp-content/uploads/2023/06/COR-PTXR-2.webp"
   },
   {
@@ -7942,7 +7944,7 @@ export const catalog: CatalogModel[] = [
   }
  ],
  "colorNames": [
-  "Azul",
+  "Preto-Azul",
   "Amarelo",
   "Preto"
  ],
@@ -8029,12 +8031,12 @@ export const catalog: CatalogModel[] = [
  ],
  "colors": [
   {
-   "name": "Cinza",
+   "name": "Cinza-azulado",
    "image": "https://www.shineray.com.br/wp-content/uploads/2024/03/PTXS-Cores.webp"
   }
  ],
  "colorNames": [
-  "Cinza"
+  "Cinza-azulado"
  ],
  "cover": "https://www.shineray.com.br/wp-content/uploads/2024/03/PTXS-Cores.webp",
  "gallery": [
@@ -8135,15 +8137,15 @@ export const catalog: CatalogModel[] = [
  ],
  "colors": [
   {
-   "name": "Cinza",
+   "name": "Cinza-Roxo",
    "image": "https://www.shineray.com.br/wp-content/uploads/2025/02/Cores-SE1-1.webp"
   },
   {
-   "name": "Branco",
+   "name": "Branco-Marrom",
    "image": "https://www.shineray.com.br/wp-content/uploads/2025/02/Cores-SE1-2.webp"
   },
   {
-   "name": "Azul",
+   "name": "Azul-turquesa",
    "image": "https://www.shineray.com.br/wp-content/uploads/2025/02/Cores-SE1-3.webp"
   },
   {
@@ -8159,14 +8161,16 @@ export const catalog: CatalogModel[] = [
    "image": "https://www.shineray.com.br/wp-content/uploads/2023/06/Cor-SE1-02.webp"
   },
   {
-   "name": "Azul",
+   "name": "Azul-turquesa",
    "image": "https://www.shineray.com.br/wp-content/uploads/2023/06/Cor-SE1-03.webp"
   }
  ],
  "colorNames": [
-  "Cinza",
+  "Cinza-Roxo",
+  "Branco-Marrom",
+  "Azul-turquesa",
   "Branco",
-  "Azul"
+  "Cinza"
  ],
  "cover": "https://www.shineray.com.br/wp-content/uploads/2025/02/Cores-SE1-1.webp",
  "gallery": [
@@ -8327,7 +8331,7 @@ export const catalog: CatalogModel[] = [
    "image": "https://www.shineray.com.br/wp-content/uploads/2023/06/Cores-SE2-4.webp"
   },
   {
-   "name": "Azul",
+   "name": "Azul-violeta",
    "image": "https://www.shineray.com.br/wp-content/uploads/2023/06/SE2-Cor-3.webp"
   },
   {
@@ -8335,7 +8339,7 @@ export const catalog: CatalogModel[] = [
    "image": "https://www.shineray.com.br/wp-content/uploads/2023/06/SE2-Cor.webp"
   },
   {
-   "name": "Rosa",
+   "name": "Rosa-Bege",
    "image": "https://www.shineray.com.br/wp-content/uploads/2023/06/SE2-Cor-2.webp"
   }
  ],
@@ -8344,8 +8348,9 @@ export const catalog: CatalogModel[] = [
   "Branco",
   "Verde",
   "Azul",
+  "Azul-violeta",
   "Preto",
-  "Rosa"
+  "Rosa-Bege"
  ],
  "cover": "https://www.shineray.com.br/wp-content/uploads/2023/06/Cores-SE2-2.webp",
  "gallery": [
@@ -8454,7 +8459,7 @@ export const catalog: CatalogModel[] = [
  ],
  "colors": [
   {
-   "name": "Preto",
+   "name": "Preto-Marrom",
    "image": "https://www.shineray.com.br/wp-content/uploads/2025/02/Cores-SHE-S-1.webp"
   },
   {
@@ -8462,7 +8467,7 @@ export const catalog: CatalogModel[] = [
    "image": "https://www.shineray.com.br/wp-content/uploads/2025/02/Cores-SHE-S-2.webp"
   },
   {
-   "name": "Branco",
+   "name": "Branco-Marrom",
    "image": "https://www.shineray.com.br/wp-content/uploads/2025/02/Cores-SHE-S-3.webp"
   },
   {
@@ -8486,7 +8491,7 @@ export const catalog: CatalogModel[] = [
    "image": "https://www.shineray.com.br/wp-content/uploads/2025/02/Cores-SHE-S-8.webp"
   },
   {
-   "name": "Azul",
+   "name": "Azul-turquesa",
    "image": "https://www.shineray.com.br/wp-content/uploads/2025/02/Cores-SHE-S-10.webp"
   },
   {
@@ -8495,13 +8500,16 @@ export const catalog: CatalogModel[] = [
   }
  ],
  "colorNames": [
-  "Preto",
+  "Preto-Marrom",
   "Vermelho",
-  "Branco",
+  "Branco-Marrom",
   "Azul",
   "Verde",
+  "Preto",
   "Cinza",
-  "Laranja"
+  "Laranja",
+  "Azul-turquesa",
+  "Branco"
  ],
  "cover": "https://www.shineray.com.br/wp-content/uploads/2025/02/Cores-SHE-S-2.webp",
  "gallery": [
@@ -8654,23 +8662,23 @@ export const catalog: CatalogModel[] = [
    "image": "https://www.shineray.com.br/wp-content/uploads/2024/12/Cores-ATV-125-EFI-1.webp"
   },
   {
-   "name": "Verde",
+   "name": "Branco-Verde",
    "image": "https://www.shineray.com.br/wp-content/uploads/2024/12/Cores-ATV-125-EFI-2.webp"
   },
   {
-   "name": "Azul",
+   "name": "Azul-Laranja",
    "image": "https://www.shineray.com.br/wp-content/uploads/2024/12/Cores-ATV-125-EFI-3.webp"
   },
   {
-   "name": "Preto",
+   "name": "Preto-Vermelho",
    "image": "https://www.shineray.com.br/wp-content/uploads/2024/12/Cores-ATV-125-EFI-4.webp"
   }
  ],
  "colorNames": [
   "Branco-Vermelho",
-  "Verde",
-  "Azul",
-  "Preto"
+  "Branco-Verde",
+  "Azul-Laranja",
+  "Preto-Vermelho"
  ],
  "cover": "https://www.shineray.com.br/wp-content/uploads/2024/12/Cores-ATV-125-EFI-1.webp",
  "gallery": [
@@ -8787,12 +8795,12 @@ export const catalog: CatalogModel[] = [
  ],
  "colors": [
   {
-   "name": "Preto",
+   "name": "Preto-Vermelho",
    "image": "https://www.shineray.com.br/wp-content/uploads/2024/07/ATV-125-COR.webp"
   }
  ],
  "colorNames": [
-  "Preto"
+  "Preto-Vermelho"
  ],
  "cover": "https://www.shineray.com.br/wp-content/uploads/2024/07/ATV-125-COR.webp",
  "gallery": [
@@ -8925,17 +8933,17 @@ export const catalog: CatalogModel[] = [
    "image": "https://www.shineray.com.br/wp-content/uploads/2023/06/ATV-200-COR-1-1.webp"
   },
   {
-   "name": "Preto",
+   "name": "Verde-camuflado",
    "image": "https://www.shineray.com.br/wp-content/uploads/2023/06/ATV-200-COR-2.webp"
   },
   {
-   "name": "Preto",
+   "name": "Verde-camuflado",
    "image": "https://www.shineray.com.br/wp-content/uploads/2023/06/ATV-200-COR-2-1.webp"
   }
  ],
  "colorNames": [
   "Azul",
-  "Preto"
+  "Verde-camuflado"
  ],
  "cover": "https://www.shineray.com.br/wp-content/uploads/2023/06/ATV-200-COR-1-1.webp",
  "gallery": [
@@ -9060,12 +9068,12 @@ export const catalog: CatalogModel[] = [
  ],
  "colors": [
   {
-   "name": "Preto",
+   "name": "Cinza-Preto",
    "image": "https://www.shineray.com.br/wp-content/uploads/2026/03/Cor-ATV-200-EFI.webp"
   }
  ],
  "colorNames": [
-  "Preto"
+  "Cinza-Preto"
  ],
  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/03/Cor-ATV-200-EFI.webp",
  "gallery": [
@@ -9348,13 +9356,13 @@ export const catalog: CatalogModel[] = [
    "image": "https://www.shineray.com.br/wp-content/uploads/2026/04/Cor-ATV-300-1.webp"
   },
   {
-   "name": "Preto",
+   "name": "Cinza-azulado",
    "image": "https://www.shineray.com.br/wp-content/uploads/2026/04/Cor-ATV-300-2.webp"
   }
  ],
  "colorNames": [
   "Vermelho",
-  "Preto"
+  "Cinza-azulado"
  ],
  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/04/Cor-ATV-300-1.webp",
  "gallery": [
@@ -9613,12 +9621,12 @@ export const catalog: CatalogModel[] = [
  ],
  "colors": [
   {
-   "name": "Amarelo",
+   "name": "Branco-Amarelo",
    "image": "https://www.shineray.com.br/wp-content/uploads/2024/09/KART-125-Cores.webp"
   }
  ],
  "colorNames": [
-  "Amarelo"
+  "Branco-Amarelo"
  ],
  "cover": "https://www.shineray.com.br/wp-content/uploads/2024/09/KART-125.webp",
  "gallery": [
@@ -9854,12 +9862,12 @@ export const catalog: CatalogModel[] = [
  ],
  "colors": [
   {
-   "name": "Laranja",
+   "name": "Branco-Laranja",
    "image": "https://www.shineray.com.br/wp-content/uploads/2024/09/KART-200s-Cores.webp"
   }
  ],
  "colorNames": [
-  "Laranja"
+  "Branco-Laranja"
  ],
  "cover": "https://www.shineray.com.br/wp-content/uploads/2024/09/KART-200s-Cores.webp",
  "gallery": [
@@ -10124,7 +10132,7 @@ export const catalog: CatalogModel[] = [
    "image": "https://www.shineray.com.br/wp-content/uploads/2025/01/Cores-CGE-Nomad-1.webp"
   },
   {
-   "name": "Laranja",
+   "name": "Laranja-Vermelho",
    "image": "https://www.shineray.com.br/wp-content/uploads/2025/01/Cores-CGE-Nomad-2.webp"
   },
   {
@@ -10138,7 +10146,7 @@ export const catalog: CatalogModel[] = [
  ],
  "colorNames": [
   "Preto",
-  "Laranja",
+  "Laranja-Vermelho",
   "Branco",
   "Azul"
  ],
@@ -10546,12 +10554,12 @@ export const catalog: CatalogModel[] = [
  ],
  "colors": [
   {
-   "name": "Verde",
+   "name": "Verde-água",
    "image": "https://www.shineray.com.br/wp-content/uploads/2025/06/CGE-6-Rover-Cor.webp"
   }
  ],
  "colorNames": [
-  "Verde"
+  "Verde-água"
  ],
  "cover": "https://www.shineray.com.br/wp-content/uploads/2025/06/CGE-6-Rover.webp",
  "gallery": [
@@ -11019,11 +11027,11 @@ export const catalog: CatalogModel[] = [
  ],
  "colors": [
   {
-   "name": "Azul",
+   "name": "Azul-turquesa",
    "image": "https://www.shineray.com.br/wp-content/uploads/2023/06/AnyConv.com__PT3-Triciclo-Cores01.webp"
   },
   {
-   "name": "Azul",
+   "name": "Azul-turquesa",
    "image": "https://www.shineray.com.br/wp-content/uploads/2023/06/COR-PT3-TRICICLO-2.webp"
   },
   {
@@ -11052,12 +11060,13 @@ export const catalog: CatalogModel[] = [
   }
  ],
  "colorNames": [
-  "Azul",
+  "Azul-turquesa",
   "Branco",
   "Amarelo",
   "Laranja",
   "Preto",
-  "Vermelho"
+  "Vermelho",
+  "Azul"
  ],
  "cover": "https://www.shineray.com.br/wp-content/uploads/2023/06/COR-PT3-TRICICLO-2.webp",
  "gallery": [

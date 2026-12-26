@@ -9,6 +9,8 @@ const colorHex: Record<string, string> = {
   cinza: '#8a8d91', prata: '#c9ccd1', dourado: '#c9a227', amarelo: '#e6c619',
   laranja: '#e07b24', roxa: '#6d3fa0', roxo: '#6d3fa0',
   rosa: '#e75480', marrom: '#8a5a3b', bege: '#d9c49a',
+  turquesa: '#17a9bd', azulado: '#7f97a8', violeta: '#5b3fa8',
+  'água': '#4fae9b', agua: '#4fae9b', camuflado: '#4a6b5d',
 };
 export function dotStyle(name: string, image: string): React.CSSProperties {
   // Bolinha é cor sólida (ou meio a meio nas bicolores, ex.: Cinza-Verde);
