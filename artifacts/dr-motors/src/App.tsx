@@ -35,7 +35,7 @@ function Card({ m, index, total, onInquiry }: { m: CatalogModel; index: number; 
   const [colorName, setColorName] = useState('');
   const [hoverIdx, setHoverIdx] = useState(-1);
   const timer = useRef<number | null>(null);
-  const slides = useMemo(() => [photo, ...m.gallery.filter((g) => g !== photo)], [photo, m.gallery]);
+  const slides = useMemo(() => m.gallery.filter((g) => g !== photo), [photo, m.gallery]);
   const stopHover = () => { if (timer.current) window.clearInterval(timer.current); timer.current = null; setHoverIdx(-1); };
   const startHover = () => {
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches || slides.length < 2) return;
@@ -49,7 +49,7 @@ function Card({ m, index, total, onInquiry }: { m: CatalogModel; index: number; 
         <div className="visual-head"><span>{m.category}</span><span className="visual-index">{String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span></div>
         {photo ? (
           <Link href={`/moto/${m.slug}`} className="visual-photo" aria-label={`Ver detalhes de ${m.name}`} onMouseEnter={startHover} onMouseLeave={stopHover}>
-            <img key={hoverIdx >= 0 ? slides[hoverIdx] : photo} src={hoverIdx >= 0 ? slides[hoverIdx] : photo} alt={m.name} loading="lazy" referrerPolicy="no-referrer" draggable={false} className="photo-layer is-contain is-in" />
+            <img key={hoverIdx >= 0 ? slides[hoverIdx] : photo} src={hoverIdx >= 0 ? slides[hoverIdx] : photo} alt={m.name} loading="lazy" referrerPolicy="no-referrer" draggable={false} className={`photo-layer ${hoverIdx >= 0 ? 'is-fill' : 'is-contain'} is-in`} />
           </Link>
         ) : (
           <div className="visual-graphic" aria-hidden="true">

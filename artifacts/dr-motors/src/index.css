@@ -695,7 +695,7 @@ a { color: inherit; }
 .visual-photo { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; overflow: hidden; cursor: pointer; }
 .photo-layer { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; }
 .photo-layer.is-contain { box-sizing: border-box; padding: 34px 12px 30px; object-fit: contain; transform: scale(var(--zoom, 1)); transition: transform .6s ease; }
-.photo-layer.is-fill { object-fit: cover; }
+.photo-layer.is-fill { box-sizing: border-box; padding: 0; object-fit: cover; object-position: center; }
 .photo-layer.is-in { animation: photoFade .45s ease both; }
 .photo-layer.is-in.is-drift { animation: photoFade .45s ease both, photoDrift 7s ease-out both; }
 .photo-layer.is-out { animation: photoOut .4s ease both; pointer-events: none; }
