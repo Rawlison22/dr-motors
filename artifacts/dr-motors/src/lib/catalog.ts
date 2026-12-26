@@ -214,7 +214,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/02/NEW-JET-1.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/02/03-scaled.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2026/02/01-scaled.webp",
    "https://www.shineray.com.br/wp-content/uploads/2026/02/02-scaled.webp",
@@ -298,7 +298,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/08/360-JET-125-EFI-1.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/02/Cor-JET-125-1.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2023/08/Galeria-JET-125-EFI-2-scaled.webp",
    "https://www.shineray.com.br/wp-content/uploads/2023/08/Galeria-JET-125-EFI-3-scaled.webp",
@@ -509,7 +509,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/03/360-JEF-150-1-scaled.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2023/08/GALERIA-JEF-150-3-scaled.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2023/08/Galeria-JEF-150-5-1-scaled.webp",
    "https://www.shineray.com.br/wp-content/uploads/2023/08/GALERIA-JEF-150-3-scaled.webp",
@@ -796,7 +796,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2024/05/SHI-175s-EFI-500x500-1.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/04/Cores-SHI-175-4.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2024/05/Galeria-SHI-175s-1.webp",
    "https://www.shineray.com.br/wp-content/uploads/2024/05/Galeria-SHI-175s-2.webp",
@@ -896,7 +896,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/09/SHI-175ss-Home.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/09/SHI-175ss-Cores-1.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2026/09/Galeria-SHI-175ss-1.webp",
    "https://www.shineray.com.br/wp-content/uploads/2026/09/Galeria-SHI-175ss-2.webp",
@@ -1072,7 +1072,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/03/JET-50-01-1.png",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/03/Cor-JET-50.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2026/03/01-scaled.webp",
    "https://www.shineray.com.br/wp-content/uploads/2026/03/JET-50-3.webp",
@@ -1313,7 +1313,7 @@ export const catalog: CatalogModel[] = [
    "Azul",
    "Roxa"
   ],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/04/URBAN-150_01.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2025/01/URBAN-150-VERMELHA.png",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2025/01/GALERIA-URBAN-4.webp",
    "https://www.shineray.com.br/wp-content/uploads/2025/01/GALERIA-URBAN-5.webp",
@@ -1510,7 +1510,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2024/02/JEF-150.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2024/02/Galeria-JEF-150s-EFI-1.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2024/02/Galeria-JEF-150s-EFI-1.webp",
    "https://www.shineray.com.br/wp-content/uploads/2024/02/Galeria-JEF-150s-EFI-3.webp",
@@ -1784,7 +1784,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/05/360-Storm-01.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2024/08/Storm-200-Cor-4.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2024/08/Galeria-STORM-10-1.webp",
    "https://www.shineray.com.br/wp-content/uploads/2024/08/06.webp",
@@ -2755,7 +2755,7 @@ export const catalog: CatalogModel[] = [
    "Vermelho",
    "Preto"
   ],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2025/10/SBM-150-360-01-1.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2025/10/Cor-SBM-150-Cor-2.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2025/10/Galeria-SBM-150-1.webp",
    "https://www.shineray.com.br/wp-content/uploads/2025/10/Galeria-SBM-150-2.webp",
@@ -2937,7 +2937,7 @@ export const catalog: CatalogModel[] = [
    "Preto",
    "Amarelo"
   ],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/03/SBM-250s-Novo-360-1.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2025/10/Galeria-SBM-250s-2.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2025/10/Galeria-SBM-250s-2.webp",
    "https://www.shineray.com.br/wp-content/uploads/2025/10/Galeria-SBM-250s-1-1.webp",
@@ -3117,7 +3117,7 @@ export const catalog: CatalogModel[] = [
    "Vermelha",
    "Cinza-Preto"
   ],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/05/360-SBM-250T-1.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/04/01.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2026/04/01.webp",
    "https://www.shineray.com.br/wp-content/uploads/2026/04/07.webp",
@@ -3292,7 +3292,7 @@ export const catalog: CatalogModel[] = [
    "Branco com Verde",
    "Preto com Vermelho"
   ],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/03/360-SBM-400ss-01-1.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/01/Galeria-SBM-400ss-1-1.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2026/01/Galeria-SBM-400ss-10.webp",
    "https://www.shineray.com.br/wp-content/uploads/2026/01/Galeria-SBM-400ss-1-1.webp",
@@ -3615,7 +3615,7 @@ export const catalog: CatalogModel[] = [
    "Preto-Vermelho",
    "Cinza-Verde"
   ],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/04/360-SBM-400s-01-1.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2025/10/Cor-SBM-400s-3.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2025/10/Galeria-SBM-400s-7.webp",
    "https://www.shineray.com.br/wp-content/uploads/2025/10/Galeria-SBM-400-2.webp",
@@ -3800,7 +3800,7 @@ export const catalog: CatalogModel[] = [
    "Cinza",
    "Branca"
   ],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2025/11/360-SBM-600C-01.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2025/11/Cores-SBM-600C-1.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2025/11/04.webp",
    "https://www.shineray.com.br/wp-content/uploads/2025/11/06.webp",
@@ -3985,7 +3985,7 @@ export const catalog: CatalogModel[] = [
    "Branco",
    "Azul e branco"
   ],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2025/11/SBM-600-360-TRAIL-01.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2025/10/Cores-SBM-600-TRAIL-1.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2025/10/Galeria-SBM-600-Trail-1.webp",
    "https://www.shineray.com.br/wp-content/uploads/2025/10/Galeria-SBM-600-Trail-10.webp",
@@ -4132,7 +4132,7 @@ export const catalog: CatalogModel[] = [
    "Preto",
    "Vermelha"
   ],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/08/360-SBM-600rc_01.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/08/Cor-SBM-600rc-v2.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2026/08/Galeria-SBM-600rc-v2-1.webp",
    "https://www.shineray.com.br/wp-content/uploads/2026/08/Galeria-SBM-600rc-v2-10.webp",
@@ -4307,7 +4307,7 @@ export const catalog: CatalogModel[] = [
    "Cinza",
    "Preto"
   ],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2025/12/360-SBM-600v-1.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2025/12/SBM-600v-Cores-1.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2025/12/02.webp",
    "https://www.shineray.com.br/wp-content/uploads/2025/12/03.webp",
@@ -4482,7 +4482,7 @@ export const catalog: CatalogModel[] = [
    "Preto",
    "Vermelho e Cinza"
   ],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/01/360-SBM-600R-1.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/01/Galeria-SBM-600R-1-scaled.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2026/01/Galeria-SBM-600R-1-scaled.webp",
    "https://www.shineray.com.br/wp-content/uploads/2026/01/Galeria-SBM-600R-2-scaled.webp",
@@ -4538,7 +4538,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2023/10/PT-STAND.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2023/10/AnyConv.com__PT-STAND-CORES.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2023/10/AnyConv.com__Galeria-PT-STAND-5-scaled.webp"
   ],
@@ -4634,7 +4634,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2025/01/500x500-PT1s.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2025/01/COR-PT1s.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2025/01/GALERIA-PT1S-1-scaled.webp",
    "https://www.shineray.com.br/wp-content/uploads/2025/01/GALERIA-PT1S-2-scaled.webp",
@@ -4702,7 +4702,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2023/06/PT2.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2023/06/COR-PT2-1.webp",
   "gallery": [],
   "officialName": "PT2"
  },
@@ -4739,7 +4739,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/09/PT2N-Home.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/09/Galeria-PT2N-1-scaled.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2026/09/Galeria-PT2N-1-scaled.webp",
    "https://www.shineray.com.br/wp-content/uploads/2026/09/Galeria-PT2N-2-scaled.webp",
@@ -4811,7 +4811,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2024/09/500x500-PT2XS.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2024/09/COR-PT2XS-1.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2024/09/Galeria-PT2XS-1-scaled.webp",
    "https://www.shineray.com.br/wp-content/uploads/2024/09/Galeria-PT2XS-2-scaled.webp",
@@ -4899,7 +4899,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2023/06/PT3.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2023/06/COR-PT3-1.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2023/06/Galeria-PT3-1-1.webp",
    "https://www.shineray.com.br/wp-content/uploads/2023/06/Galeria-PT3-2-1.webp",
@@ -4973,7 +4973,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/09/PT3-M1-Home.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/02/Galeria-PT3-M1-4-scaled.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2026/09/Galeria-PT3-M1-01-scaled.webp",
    "https://www.shineray.com.br/wp-content/uploads/2026/02/Galeria-PT3-M1-2-scaled.webp",
@@ -5103,7 +5103,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2023/06/PT3S.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2023/06/COR-PT3s-1.webp",
   "gallery": [],
   "officialName": "PT3S"
  },
@@ -5152,7 +5152,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2023/06/500x500-Vers2.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2023/06/Galeria-PT4-PRO-3.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2023/06/Galeria-PT4-PRO-1.webp",
    "https://www.shineray.com.br/wp-content/uploads/2023/06/Galeria-PT4-PRO-2.webp",
@@ -5205,7 +5205,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2024/09/PT4-PRO-S.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2024/09/Galeria-PT4-PRO-S-2.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2024/09/Galeria-PT4-PRO-S-1.webp",
    "https://www.shineray.com.br/wp-content/uploads/2024/09/Galeria-PT4-PRO-S-2.webp",
@@ -5307,7 +5307,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2023/06/PTXR.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2023/06/COR-PTXR-1.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2023/06/GALERIA-PTXR-1-scaled.webp",
    "https://www.shineray.com.br/wp-content/uploads/2023/06/GALERIA-PTXR-2-scaled.webp",
@@ -5390,7 +5390,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2024/03/PTXS-1.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2024/03/PTXS-Cores.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2024/03/Galeria-PTXS-1-scaled.webp",
    "https://www.shineray.com.br/wp-content/uploads/2024/03/Galeria-PTXS-2-scaled.webp",
@@ -5446,7 +5446,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2023/06/SE1.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2025/02/Cores-SE1-1.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2025/02/Galeria-SE1-1.webp",
    "https://www.shineray.com.br/wp-content/uploads/2025/02/Galeria-SE1-2.webp",
@@ -5506,7 +5506,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2023/06/Principal-SE2.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2023/06/Cores-SE2-2.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2023/06/Galeria-SE2-1-1-scaled.webp",
    "https://www.shineray.com.br/wp-content/uploads/2023/06/Galeria-SE2-2.webp",
@@ -5582,7 +5582,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2023/06/SHE-S.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2025/02/Cores-SHE-S-2.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2025/02/Galeria-SHE-S-1.webp",
    "https://www.shineray.com.br/wp-content/uploads/2025/02/Galeria-SHE-S-2.webp",
@@ -5662,7 +5662,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2024/12/ATV-125-EFI-1.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2024/12/Cores-ATV-125-EFI-1.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2024/12/Galeria-ATV-125-EFI-1.webp",
    "https://www.shineray.com.br/wp-content/uploads/2024/12/Galeria-ATV-125-EFI-2.webp",
@@ -5726,7 +5726,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2024/07/ATV-125.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2024/07/ATV-125-COR.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2024/07/Galeria-ATV-125-1.webp",
    "https://www.shineray.com.br/wp-content/uploads/2024/07/Galeria-ATV-125-2.webp",
@@ -5802,7 +5802,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2023/06/ATV-200.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2023/06/ATV-200-COR-1-1.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2023/06/Galeria-ATV-200-1-1.webp",
    "https://www.shineray.com.br/wp-content/uploads/2023/06/Galeria-ATV-200-2-scaled.webp",
@@ -5853,7 +5853,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/03/ATV-200-EFI-500x500-Principal.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/03/Cor-ATV-200-EFI.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2025/06/Galeria-ATV-200-EFI-1.webp",
    "https://www.shineray.com.br/wp-content/uploads/2025/06/Galeria-ATV-200-EFI-2.webp",
@@ -5921,7 +5921,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2024/05/ATV-250.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2024/05/ATV-250-COR.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2024/05/AnyConv.com__galeria-atv-250-1-scaled.webp",
    "https://www.shineray.com.br/wp-content/uploads/2024/05/AnyConv.com__galeria-atv-250-2-scaled.webp",
@@ -5977,7 +5977,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/04/500x500-ATV-300.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/04/Cor-ATV-300-1.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2026/04/Galeria-ATV-300-1.webp",
    "https://www.shineray.com.br/wp-content/uploads/2026/04/Galeria-ATV-300-2.webp",
@@ -6025,7 +6025,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/04/500x500-ATV-1000.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/04/Cor-ATV-1000.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2026/04/Galeria-ATV-1000-1.webp",
    "https://www.shineray.com.br/wp-content/uploads/2026/04/Galeria-ATV-1000-2.webp",
@@ -6223,7 +6223,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2024/09/KART-200s.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2024/09/KART-200s-Cores.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2024/09/Galeria-KART-200s-1-1.webp",
    "https://www.shineray.com.br/wp-content/uploads/2024/09/Galeria-KART-200s-2.webp",
@@ -6428,7 +6428,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/10/Home-CGE4-Nomad-Golf.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/10/Galeria-CGE4-Nomad-Golf-2-scaled.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2026/10/Galeria-CGE4-Nomad-Golf-1-scaled.webp",
    "https://www.shineray.com.br/wp-content/uploads/2026/10/Galeria-CGE4-Nomad-Golf-2-scaled.webp",
@@ -6638,7 +6638,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/10/Home-CGE6s.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/10/Cor-CGE6s.webp",
   "gallery": [],
   "officialName": "CGE6s"
  },
@@ -6711,7 +6711,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/06/500x500-DTRUCK-Principal.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/06/Cor-DTRUCK.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2026/06/Galeria-de-Foto-DTRUCK-1-scaled.webp",
    "https://www.shineray.com.br/wp-content/uploads/2026/06/Galeria-de-Foto-DTRUCK-2-scaled.webp",
@@ -6827,7 +6827,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2023/06/PT3-Triciclo.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2023/06/COR-PT3-TRICICLO-2.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2023/06/Galeria-pt3-triciclo-1.webp",
    "https://www.shineray.com.br/wp-content/uploads/2023/06/Galeria-pt3-triciclo-2.webp",
@@ -6948,7 +6948,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2025/02/SH3.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2025/02/SH3-Cor.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2025/02/Galeria-SH3-1.webp",
    "https://www.shineray.com.br/wp-content/uploads/2025/02/Galeria-SH3-2.webp",
@@ -7072,7 +7072,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2025/03/SH4.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2025/02/Cor-SH4.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2025/03/Galeria-SH4-1.webp",
    "https://www.shineray.com.br/wp-content/uploads/2025/03/Galeria-SH4-2.webp",
@@ -7116,7 +7116,7 @@ export const catalog: CatalogModel[] = [
    }
   ],
   "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2025/01/TLUX-Novo.webp",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2025/01/TLUX-COR.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2024/09/Galeria-TLUX-1-1.webp",
    "https://www.shineray.com.br/wp-content/uploads/2024/09/Galeria-TLUX-2-1.webp",
