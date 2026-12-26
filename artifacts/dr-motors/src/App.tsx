@@ -7,7 +7,7 @@ import { InquiryDialog } from '@/components/inquiry-dialog';
 import { LocationPopover } from '@/components/location-popover';
 import NotFound from '@/pages/not-found';
 import { ArrowDown, ArrowUpRight, MessageCircle, MoveRight, Search } from 'lucide-react';
-import { HeroShowcase } from '@/components/hero-showcase';
+import { HeroBackground } from '@/components/hero-showcase';
 import { ColorDots, ModelDetail } from '@/components/model-detail';
 import { catalog, categories, type CatalogModel } from '@/lib/catalog';
 import drMotorsLogo from '@assets/dr-motors-logo-transparente_1794323280971.png';
@@ -124,20 +124,13 @@ function Home({ onInquiry }: { onInquiry: (n?: string) => void }) {
   return (
     <main id="inicio">
       <section className="hero">
+        <HeroBackground />
         <div className="hero-inner">
           <div className="hero-copy">
             <p className="eyebrow"><span className="eyebrow-line" /> Concessionária autorizada Shineray</p>
             <h1>Seu próximo<br /><span>caminho começa</span><br />aqui.</h1>
             <p className="hero-description">Linha completa Shineray e SBM: {catalog.length} modelos, do ciclomotor à 600, elétricas e quadriciclos. Toque num modelo e veja fotos, cores e a ficha técnica completa.</p>
             <a className="hero-cta" href="#catalogo">Explorar modelos <ArrowDown size={17} /></a>
-          </div>
-          <div className="hero-art" aria-label="Motos Shineray em destaque" role="img">
-            <div className="hero-art-top"><span>DR MOTORS / SHINERAY</span><span>PB · BRASIL</span></div>
-            <div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="orbit orbit-three" />
-            <HeroShowcase />
-            <div className="hero-art-vertical">CATÁLOGO 2026</div>
-            <div className="hero-art-bottom"><span>{catalog.length} MODELOS</span><span>LINHA COMPLETA</span></div>
-            <span className="art-cross cross-a" /><span className="art-cross cross-b" />
           </div>
         </div>
         <div className="hero-bottom"><span>CATÁLOGO SHINERAY</span><span>Da cidade à estrada, no seu tempo.</span><span>ROLE PARA DESCOBRIR <ArrowDown size={13} /></span></div>

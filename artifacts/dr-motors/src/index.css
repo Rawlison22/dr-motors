@@ -819,3 +819,24 @@ img,video{max-width:100%}
  .inquiry-input{font-size:16px}
  .filter-button{min-height:40px}
 }
+
+/* hero com foto de cenário de fundo (sem card) */
+.hero{overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;opacity:0;transition:opacity 1.6s ease;transform:scale(1.05)}
+.hero-bg-photo.is-active{opacity:1;animation:heroBgDrift 7s ease-in-out both}
+@keyframes heroBgDrift{from{transform:scale(1.08)}to{transform:scale(1.02)}}
+.hero-bg-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,19,22,.88) 0%,rgba(18,19,22,.72) 45%,rgba(18,19,22,.38) 100%),linear-gradient(0deg,rgba(18,19,22,.75),transparent 45%)}
+.hero-bg-name{position:absolute;right:22px;bottom:64px;z-index:1;color:rgba(244,240,232,.75);font-size:9px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase}
+.hero-bg-name::before{content:'';display:inline-block;width:18px;height:2px;margin:0 8px 3px 0;background:var(--red);vertical-align:middle}
+.hero-inner{grid-template-columns:minmax(0,640px);z-index:1}
+.hero-copy{text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.hero-description{color:#d8d3c9}
+.hero-bottom{position:relative;z-index:1;background:rgba(18,19,22,.55);backdrop-filter:blur(4px)}
+@media (max-width:680px){
+  .hero-bg-overlay{background:linear-gradient(0deg,rgba(18,19,22,.9) 0%,rgba(18,19,22,.62) 60%,rgba(18,19,22,.45) 100%)}
+  .hero-bg-photo{object-position:center}
+  .hero-bg-name{display:none}
+  .hero-inner{min-height:480px;justify-content:flex-end}
+}
+@media (prefers-reduced-motion:reduce){.hero-bg-photo{animation:none!important;transition:none}}
