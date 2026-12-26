@@ -278,7 +278,7 @@ function Home({ onInquiry }: { onInquiry: (n?: string) => void }) {
               <button type="button" onClick={clear}>Limpar filtros e ver todos</button></div>
           )}
         </div>
-        <p className="catalog-note">Fotos e especificações do site oficial da Shineray do Brasil, como referência. Consulte a equipe DR Motors para condições e disponibilidade.</p>
+        <p className="catalog-note">Fotos e especificações como referência. Consulte a equipe DR Motors para condições e disponibilidade.</p>
       </section>
     </main>
   );

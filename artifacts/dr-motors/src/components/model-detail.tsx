@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'wouter';
-import { ArrowLeft, ChevronLeft, ChevronRight, ExternalLink, MessageCircle } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight, MessageCircle } from 'lucide-react';
 import type { CatalogModel } from '@/lib/catalog';
 import { VideoPlayer } from '@/components/video-player';
 
@@ -156,16 +156,13 @@ export function ModelDetail({ model, onInquiry }: { model: CatalogModel; onInqui
         <section className="detail-info">
           <p className="card-overline">SHINERAY / {model.category.toUpperCase()}{model.cc ? ` / ${model.cc}CC` : ''}</p>
           <h1>{model.name}</h1>
-          {model.officialName !== model.name && <p className="detail-official">Nome no site oficial: {model.officialName}</p>}
+          {model.officialName !== model.name && <p className="detail-official">Também conhecido como: {model.officialName}</p>}
           {model.tagline && <p className="detail-tagline">{model.tagline}</p>}
           {model.description && <p className="detail-desc">{model.description}</p>}
           {model.colorNames.length > 0 && <p className="detail-desc"><strong>Cores:</strong> {model.colorNames.join(' · ')}</p>}
           <button type="button" className="inquiry-link detail-cta" onClick={() => onInquiry(model.name)}>
             <MessageCircle size={17} /><span>Consultar este modelo no WhatsApp</span>
           </button>
-          <a className="detail-official-link" href={model.page} target="_blank" rel="noopener noreferrer">
-            Ver no site oficial da Shineray <ExternalLink size={14} />
-          </a>
 
           <h2>Ficha técnica completa</h2>
           {model.specs.length > 0 ? (
@@ -173,9 +170,9 @@ export function ModelDetail({ model, onInquiry }: { model: CatalogModel; onInqui
               {model.specs.map(([k, v]) => <div className="spec-row" key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
             </dl>
           ) : (
-            <p className="detail-desc">A ficha técnica detalhada deste modelo está na página oficial da Shineray (link acima). Fale com a equipe DR Motors para todas as informações.</p>
+            <p className="detail-desc">Fale com a equipe DR Motors para todas as informações deste modelo.</p>
           )}
-          <p className="catalog-note">Especificações e fotos do site oficial da Shineray do Brasil, como referência. Consulte a equipe DR Motors para condições e disponibilidade.</p>
+          <p className="catalog-note">Especificações e fotos como referência. Consulte a equipe DR Motors para condições e disponibilidade.</p>
         </section>
       </div>
     </main>
