@@ -10,6 +10,12 @@ const colorHex: Record<string, string> = {
   laranja: '#e07b24', roxa: '#6d3fa0', roxo: '#6d3fa0',
 };
 export function dotStyle(name: string, image: string): React.CSSProperties {
+  // Bolinha é cor sólida (ou meio a meio nas bicolores, ex.: Cinza-Verde);
+  // a foto da moto na cor só aparece no card/detalhe, nunca na bolinha.
+  const parts = name.toLowerCase().split(/[/\-]|\s+e\s+|\s+com\s+/).map((p) => p.trim());
+  const hexes = [...new Set(parts.map((p) => colorHex[p]).filter(Boolean))];
+  if (hexes.length >= 2) return { background: `linear-gradient(180deg, ${hexes[0]} 50%, ${hexes[1]} 50%)` };
+  if (hexes.length === 1) return { background: hexes[0] };
   const key = Object.keys(colorHex).find((k) => name.toLowerCase().includes(k));
   return key
     ? { background: colorHex[key] }

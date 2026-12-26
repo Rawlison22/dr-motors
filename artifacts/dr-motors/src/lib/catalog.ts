@@ -2429,15 +2429,15 @@ export const catalog: CatalogModel[] = [
   "colors": [
    {
     "name": "Preto/dourado",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2026/08/preto-dourado.png"
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/08/Cor-Denver-400.webp"
    },
    {
     "name": "Preto",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2026/08/preto.png"
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/08/Cor-Denver-400@1x_1.png"
    },
    {
     "name": "Preto/prata",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2026/08/preto-prata.png"
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/08/Cromado-Denver-400.webp"
    }
   ],
   "colorNames": [
@@ -2445,7 +2445,7 @@ export const catalog: CatalogModel[] = [
    "Preto",
    "Preto/prata"
   ],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/08/preto-dourado.png",
+  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/08/Cor-Denver-400.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2026/08/01.webp",
    "https://www.shineray.com.br/wp-content/uploads/2026/08/02.webp",
@@ -2744,11 +2744,11 @@ export const catalog: CatalogModel[] = [
   "colors": [
    {
     "name": "Vermelho",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2025/10/SBM-150-Vermelho.webp"
+    "image": "https://www.shineray.com.br/wp-content/uploads/2025/10/Cor-SBM-150-1.webp"
    },
    {
     "name": "Preto",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2025/10/SBM-150-Preto.webp"
+    "image": "https://www.shineray.com.br/wp-content/uploads/2025/10/Cor-SBM-150-Cor-2.webp"
    }
   ],
   "colorNames": [
@@ -2916,19 +2916,19 @@ export const catalog: CatalogModel[] = [
   "colors": [
    {
     "name": "Vermelho e Cinza",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2025/10/SBM-250s-Vermelho-e-Cinza.webp"
+    "image": "https://www.shineray.com.br/wp-content/uploads/2025/10/SBM-250s-Vermelha-Cinza.webp"
    },
    {
     "name": "Vermelho",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2025/10/SBM-250s-Vermelho.webp"
+    "image": "https://www.shineray.com.br/wp-content/uploads/2025/10/Vermelha-250s-2.webp"
    },
    {
     "name": "Preto",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2025/10/SBM-250s-Preto.webp"
+    "image": "https://www.shineray.com.br/wp-content/uploads/2025/10/SBM-250s-Preta-1.webp"
    },
    {
     "name": "Amarelo",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2025/10/SBM-250s-Amarelo.webp"
+    "image": "https://www.shineray.com.br/wp-content/uploads/2025/10/Cor-SBM-250s-Amarela.webp"
    }
   ],
   "colorNames": [
@@ -3101,15 +3101,15 @@ export const catalog: CatalogModel[] = [
   "colors": [
    {
     "name": "Azul",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2026/04/Cor-Azul.webp"
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/04/Cor-SBM-200T-Azul.webp"
    },
    {
     "name": "Vermelha",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2026/04/Cor-Vermelha.webp"
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/04/Cor-SBM-200T-Vermelha.webp"
    },
    {
     "name": "Cinza-Preto",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2026/04/Cor-Cinza-Preto.webp"
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/04/Cor-SBM-200T-Cinza-Preta.webp"
    }
   ],
   "colorNames": [
@@ -3281,11 +3281,11 @@ export const catalog: CatalogModel[] = [
   "colors": [
    {
     "name": "Branco com Verde",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2026/01/SBM-400ss-Branco-com-Verde.webp"
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/01/Cor-SBM-400ss.webp"
    },
    {
     "name": "Preto com Vermelho",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2026/01/SBM-400ssPreto-com-Vermelho.webp"
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/01/Cor-SBM-400ss-2.webp"
    }
   ],
   "colorNames": [
@@ -3599,15 +3599,15 @@ export const catalog: CatalogModel[] = [
   "colors": [
    {
     "name": "Vermelho",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2025/10/SBM-400-Vermelho.webp"
+    "image": "https://www.shineray.com.br/wp-content/uploads/2025/10/Cor-SBM-400s-3.webp"
    },
    {
     "name": "Preto-Vermelho",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2025/10/Preto-Vermelho-SBM-400s.webp"
+    "image": "https://www.shineray.com.br/wp-content/uploads/2025/10/Cor-SBM-400s-4.webp"
    },
    {
     "name": "Cinza-Verde",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2025/10/Cinza-Verde-SBM-400s.webp"
+    "image": "https://www.shineray.com.br/wp-content/uploads/2025/10/Cor-SBM-400s-5.webp"
    }
   ],
   "colorNames": [
@@ -3779,19 +3779,19 @@ export const catalog: CatalogModel[] = [
   "colors": [
    {
     "name": "Preto",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2025/11/Preto.webp"
+    "image": "https://www.shineray.com.br/wp-content/uploads/2025/11/Cores-SBM-600C-1.webp"
    },
    {
     "name": "Laranja",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2025/11/Laranja.webp"
+    "image": "https://www.shineray.com.br/wp-content/uploads/2025/11/Cores-SBM-600C-2.webp"
    },
    {
     "name": "Cinza",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2025/11/Cinza.webp"
+    "image": "https://www.shineray.com.br/wp-content/uploads/2025/11/Cores-SBM-600C-3.webp"
    },
    {
     "name": "Branca",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2025/11/Branca.webp"
+    "image": "https://www.shineray.com.br/wp-content/uploads/2025/11/Cores-SBM-600C-4.webp"
    }
   ],
   "colorNames": [
@@ -3963,23 +3963,28 @@ export const catalog: CatalogModel[] = [
   ],
   "colors": [
    {
-    "name": "Cor 1",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2025/10/Cores-SBM-600-Trail-1.webp"
+    "name": "Vermelho",
+    "image": "https://www.shineray.com.br/wp-content/uploads/2025/10/Cores-SBM-600-TRAIL-1.webp"
    },
    {
-    "name": "Cor 2",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2025/10/Cores-SBM-600-Trail-2.webp"
+    "name": "Preto",
+    "image": "https://www.shineray.com.br/wp-content/uploads/2025/10/Cores-SBM-600-TRAIL-2.webp"
    },
    {
-    "name": "Cor 3",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2025/10/Cores-SBM-600-Trail-3.webp"
+    "name": "Branco",
+    "image": "https://www.shineray.com.br/wp-content/uploads/2025/10/Cores-SBM-600-TRAIL-3.webp"
    },
    {
-    "name": "Cor 4",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2025/10/Cores-SBM-600-Trail-4.webp"
+    "name": "Azul e branco",
+    "image": "https://www.shineray.com.br/wp-content/uploads/2025/10/Cores-SBM-600-TRAIL-4.webp"
    }
   ],
-  "colorNames": [],
+  "colorNames": [
+   "Vermelho",
+   "Preto",
+   "Branco",
+   "Azul e branco"
+  ],
   "cover": "https://www.shineray.com.br/wp-content/uploads/2025/11/SBM-600-360-TRAIL-01.webp",
   "gallery": [
    "https://www.shineray.com.br/wp-content/uploads/2025/10/Galeria-SBM-600-Trail-1.webp",
@@ -4116,11 +4121,11 @@ export const catalog: CatalogModel[] = [
   "colors": [
    {
     "name": "Preto",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2026/01/SBM-600R-Preto.webp"
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/08/Cor-SBM-600rc-v2.webp"
    },
    {
     "name": "Vermelha",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2026/04/Cor-Vermelha.webp"
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/08/Cor-SBM-600rc2-v2.webp"
    }
   ],
   "colorNames": [
@@ -4291,11 +4296,11 @@ export const catalog: CatalogModel[] = [
   "colors": [
    {
     "name": "Cinza",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2025/11/Cinza.webp"
+    "image": "https://www.shineray.com.br/wp-content/uploads/2025/12/SBM-600v-Cores-1.webp"
    },
    {
     "name": "Preto",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2025/11/Preto.webp"
+    "image": "https://www.shineray.com.br/wp-content/uploads/2025/12/SBM-600v-Cores-2.webp"
    }
   ],
   "colorNames": [
@@ -4466,11 +4471,11 @@ export const catalog: CatalogModel[] = [
   "colors": [
    {
     "name": "Preto",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2026/01/SBM-600R-Preto.webp"
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/01/Cores-SBM-600R-2.webp"
    },
    {
     "name": "Vermelho e Cinza",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2026/01/SBM-600R-Vermelho-e-Cinza.webp"
+    "image": "https://www.shineray.com.br/wp-content/uploads/2026/01/Cores-SBM-600R-1.webp"
    }
   ],
   "colorNames": [
@@ -6226,127 +6231,6 @@ export const catalog: CatalogModel[] = [
    "https://www.shineray.com.br/wp-content/uploads/2024/09/Galeria-KART-200s-4.webp"
   ],
   "officialName": "KART 200s"
- },
- {
-  "name": "TLUX CARGO",
-  "slug": "tlux-cargo",
-  "page": "https://www.shineray.com.br/produto/tlux-cargo/",
-  "category": "Outros",
-  "cc": 1597,
-  "tagline": "Potência e utilitário que te leva além!",
-  "description": "Conheça o TLUX CARGO: Potência e utilitário que te leva além!",
-  "specs": [
-   [
-    "Tipo do motor",
-    "SWJ16"
-   ],
-   [
-    "Cilindradas",
-    "1597cm³"
-   ],
-   [
-    "Potência máxima",
-    "122,03cv"
-   ],
-   [
-    "Farol alto e baixo",
-    "Halôgeno"
-   ],
-   [
-    "Luz de neblina",
-    "Halôgeno"
-   ],
-   [
-    "Sinaleiras dianteira e traseira",
-    "Halôgeno, repetidor na lateral"
-   ],
-   [
-    "Luz de freio",
-    "Halôgeno"
-   ],
-   [
-    "Luz de posição",
-    "Halôgeno"
-   ],
-   [
-    "Luz de placa",
-    "Halôgeno"
-   ],
-   [
-    "Comprimento total",
-    "5115mm"
-   ],
-   [
-    "Largura total",
-    "1735mm"
-   ],
-   [
-    "Altura total",
-    "2550mm"
-   ],
-   [
-    "Distância entre eixos",
-    "3250mm"
-   ],
-   [
-    "Distância do solo",
-    "220mm"
-   ],
-   [
-    "Suspensão dianteira",
-    "MacPherson"
-   ],
-   [
-    "Suspensão traseira",
-    "Mola de laminas, 6 laminas, superposição"
-   ],
-   [
-    "Peso em ordem de marcha",
-    "1440kg"
-   ],
-   [
-    "Peso bruto total “PBT” (kg)",
-    "2900kg"
-   ],
-   [
-    "Capacidade Máxima de tração “CMT” (kg)",
-    "3276kg"
-   ],
-   [
-    "Tanque de combustível",
-    "54 litros"
-   ],
-   [
-    "Dimensão interna do baú – CxLxA (mm)",
-    "3040x1650x1700"
-   ],
-   [
-    "Roda dianteira / Aro",
-    "175R14LT 8PR"
-   ],
-   [
-    "Roda traseira / Aro",
-    "175R14LT 8PR"
-   ],
-   [
-    "Freio dianteiro ABS",
-    "Disco."
-   ],
-   [
-    "Freio traseiro ABS",
-    "Tambor."
-   ]
-  ],
-  "colors": [
-   {
-    "name": "",
-    "image": "https://www.shineray.com.br/wp-content/uploads/2026/06/Cor-TLUX-CARGO.webp"
-   }
-  ],
-  "colorNames": [],
-  "cover": "https://www.shineray.com.br/wp-content/uploads/2026/06/TLUX-CARGO-Principal.webp",
-  "gallery": [],
-  "officialName": "TLUX CARGO"
  },
  {
   "name": "CGE2 Scout",
