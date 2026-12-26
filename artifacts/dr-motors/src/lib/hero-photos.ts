@@ -22,15 +22,15 @@ export const heroPhotos: HeroPhoto[] = [
   { name: "SHI 175 SS EFI", src: "https://www.shineray.com.br/wp-content/uploads/2026/09/SHI-175ss-Cores-1.webp", fit: "contain" }, // inteira-sem-fundo
   { name: "Flash 250 EFI", src: "https://www.shineray.com.br/wp-content/uploads/2024/12/250F-COR-1-1.webp", fit: "contain" }, // inteira-sem-fundo
   { name: "PHOENIX 50 EFI", src: "https://www.shineray.com.br/wp-content/uploads/2023/08/Phoenix-S-EFI.webp", fit: "contain" }, // inteira-sem-fundo
-  { name: "URBAN LITE", src: "https://www.shineray.com.br/wp-content/uploads/2026/04/COR-URBAN-LITE-1.webp", fit: "contain" }, // inteira-sem-fundo
+  { name: "URBAN LITE 150", src: "https://www.shineray.com.br/wp-content/uploads/2026/04/COR-URBAN-LITE-1.webp", fit: "contain" }, // inteira-sem-fundo
   { name: "URBAN 150", src: "https://www.shineray.com.br/wp-content/uploads/2025/01/URBAN-150-VERMELHA.png", fit: "contain" }, // inteira-sem-fundo
   { name: "FREE 150", src: "https://www.shineray.com.br/wp-content/uploads/2024/05/COR-FREE-150-1.webp", fit: "contain" }, // inteira-sem-fundo
   { name: "JEF 150s EFI", src: "https://www.shineray.com.br/wp-content/uploads/2024/02/Galeria-JEF-150s-EFI-1.webp", fit: "cover" }, // cenario-inteira
   { name: "SHI 170 CS", src: "https://www.shineray.com.br/wp-content/uploads/2026/04/Cor-SHI-170.webp", fit: "contain" }, // inteira-sem-fundo
   { name: "SHI 250", src: "https://www.shineray.com.br/wp-content/uploads/2025/04/SHI-250-COR-02.webp", fit: "contain" }, // inteira-sem-fundo
-  { name: "DENVER", src: "https://www.shineray.com.br/wp-content/uploads/2024/12/Principal-Denver.webp", fit: "contain" }, // inteira-sem-fundo
-  { name: "IRON", src: "https://www.shineray.com.br/wp-content/uploads/2025/01/Iron.webp", fit: "contain" }, // inteira-sem-fundo
-  { name: "TITANIUM", src: "https://www.shineray.com.br/wp-content/uploads/2024/12/TITANIUM-COR-1-1.webp", fit: "contain" }, // inteira-sem-fundo
+  { name: "DENVER 250", src: "https://www.shineray.com.br/wp-content/uploads/2024/12/Principal-Denver.webp", fit: "contain" }, // inteira-sem-fundo
+  { name: "IRON 250", src: "https://www.shineray.com.br/wp-content/uploads/2025/01/Iron.webp", fit: "contain" }, // inteira-sem-fundo
+  { name: "TITANIUM 250", src: "https://www.shineray.com.br/wp-content/uploads/2024/12/TITANIUM-COR-1-1.webp", fit: "contain" }, // inteira-sem-fundo
   { name: "SHI 400sc", src: "https://www.shineray.com.br/wp-content/uploads/2026/04/Cor-SHI-400sc.webp", fit: "contain" }, // inteira-sem-fundo
   { name: "SBM 150s", src: "https://www.shineray.com.br/wp-content/uploads/2025/10/Galeria-SBM-150-2.webp", fit: "cover" }, // cenario-inteira
   { name: "SBM 250s", src: "https://www.shineray.com.br/wp-content/uploads/2025/10/Galeria-SBM-250s-2.webp", fit: "cover" }, // cenario-inteira
