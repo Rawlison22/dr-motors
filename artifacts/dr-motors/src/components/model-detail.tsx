@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { Link } from 'wouter';
 import { ArrowLeft, ChevronLeft, ChevronRight, ExternalLink, MessageCircle } from 'lucide-react';
 import type { CatalogModel } from '@/lib/catalog';
@@ -67,9 +67,13 @@ export function ModelDetail({ model, onInquiry }: { model: CatalogModel; onInqui
   const colorName = model.colors.find((c) => c.image === images[current])?.name ?? '';
 
   useEffect(() => { setActive(0); setBroken(new Set()); }, [model.slug]);
-  useEffect(() => {
+  useLayoutEffect(() => {
+    // Detalhe abre no início da página; só o link "Assistir ao vídeo"
+    // (#video) rola até o player.
     if (window.location.hash === '#video')
       document.getElementById('video')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    else
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
   }, [model.slug]);
   useEffect(() => {
     const previous = document.title;

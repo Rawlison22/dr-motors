@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { LocationPopover } from '@/components/location-popover';
 import NotFound from '@/pages/not-found';
@@ -328,15 +328,21 @@ function RoutedErrorBoundary({ children }: { children: ReactNode }) {
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
-  useEffect(() => {
-    // Navegação por clique: âncora rola até a seção (ex.: voltar ao catálogo),
-    // senão começa do topo. Botão voltar do navegador mantém a restauração
-    // de rolagem dele; o primeiro carregamento também.
+  useLayoutEffect(() => {
+    // Navegação por clique: âncora rola até a seção (ex.: voltar ao catálogo,
+    // assistir ao vídeo), senão a página nova começa do topo — na hora, antes
+    // da pintura e sem animação, senão a rolagem suave + o crescimento da
+    // página ao carregar as fotos jogava o detalhe pro final. Botão voltar
+    // do navegador mantém a restauração de rolagem dele; o 1º carregamento
+    // também.
     const hash = window.location.hash;
     if (hash) {
       document.querySelector(hash)?.scrollIntoView();
     } else if (!firstRender.current && !fromPopState.current) {
-      window.scrollTo({ top: 0 });
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+      // Reforço no quadro seguinte, caso o layout ainda esteja assentando.
+      requestAnimationFrame(() =>
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior }));
     }
     firstRender.current = false;
     fromPopState.current = false;
