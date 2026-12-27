@@ -888,3 +888,33 @@ input,textarea,select,[contenteditable="true"]{
   -webkit-user-select:text;-moz-user-select:text;user-select:text;
   -webkit-touch-callout:default;
 }
+
+/* --- Tela cheia instalada iPhone/Android: safe-area (2026-12-27) ---
+   viewport-fit=cover + status bar translúcida fazem o conteúdo ir até as
+   bordas físicas; sem env(safe-area-inset-*) o cabeçalho fica embaixo do
+   notch/barra de status e o rodapé embaixo do indicador de início/gestos. */
+:root{
+  --sat:env(safe-area-inset-top,0px);
+  --sab:env(safe-area-inset-bottom,0px);
+  --sal:env(safe-area-inset-left,0px);
+  --sar:env(safe-area-inset-right,0px);
+}
+html{scroll-padding-top:calc(82px + var(--sat))}
+.site-shell{min-height:100svh;min-height:100dvh}
+.site-header{height:calc(76px + var(--sat));padding-top:var(--sat);box-sizing:border-box}
+.header-inner{padding-left:max(48px,var(--sal));padding-right:max(48px,var(--sar));box-sizing:border-box}
+.footer-details{padding-bottom:calc(15px + var(--sab))}
+.contact-dialog{max-height:90dvh!important}
+.media-dialog{max-height:92dvh}
+.media-stage{max-height:60dvh}
+@media (max-width:680px){
+  html{scroll-padding-top:calc(65px + var(--sat))}
+  .site-header{height:calc(65px + var(--sat))}
+  .header-inner{padding-left:max(17px,var(--sal));padding-right:max(17px,var(--sar))}
+  .footer-details{padding-bottom:calc(22px + var(--sab))}
+  .hero-inner{padding-left:max(21px,var(--sal));padding-right:max(21px,var(--sar))}
+  .catalog-section{padding-left:max(18px,var(--sal));padding-right:max(18px,var(--sar))}
+}
+@media (display-mode:fullscreen),(display-mode:standalone){
+  body{overscroll-behavior-y:none}
+}
