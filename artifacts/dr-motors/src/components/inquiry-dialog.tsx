@@ -101,15 +101,23 @@ const inquirySchema = z
       });
     }
 
-    if (!values.birthDate) {
+    const birth = values.birthDate ? new Date(`${values.birthDate}T00:00:00`) : null;
+    if (!birth || Number.isNaN(birth.getTime())) {
       context.addIssue({
         code: 'custom',
         path: ['birthDate'],
         message: 'Informe sua data de nascimento.',
       });
+    } else if (birth > new Date() || birth.getFullYear() < new Date().getFullYear() - 120) {
+      context.addIssue({
+        code: 'custom',
+        path: ['birthDate'],
+        message: 'Confira a data de nascimento.',
+      });
     }
 
-    if (values.phone.replace(/\D/g, '').length < 10) {
+    const phoneDigits = values.phone.replace(/\D/g, '').length;
+    if (phoneDigits < 10 || phoneDigits > 11) {
       context.addIssue({
         code: 'custom',
         path: ['phone'],
@@ -200,7 +208,9 @@ export function InquiryDialog({
         message = `Olá! Vi no catálogo da DR Motors e tenho interesse na ${model}. Gostaria de consultar as condições para pagamento à vista.`;
       } else {
         // talk_to_store
-        message = `Olá! Gostaria de falar diretamente com a loja DR Motors.`;
+        message = model
+          ? `Olá! Vi no catálogo da DR Motors e tenho interesse na ${model}. Gostaria de falar diretamente com a loja.`
+          : `Olá! Gostaria de falar diretamente com a loja DR Motors.`;
       }
 
       const targetPhone = WHATSAPP_PHONES[store];
@@ -246,10 +256,7 @@ export function InquiryDialog({
         <Form {...form}>
           <form
             className="inquiry-form"
-            onSubmit={(event) => {
-              event.preventDefault();
-              handleSendToStore('oitizeiro');
-            }}
+            onSubmit={(event) => event.preventDefault()}
             noValidate
             data-testid="form-whatsapp-inquiry"
           >
@@ -387,6 +394,7 @@ export function InquiryDialog({
                             className="inquiry-input"
                             type="date"
                             autoComplete="bday"
+                            max={new Date().toISOString().slice(0, 10)}
                             {...field}
                             data-testid="input-financing-birth-date"
                           />
@@ -508,10 +516,15 @@ export function InquiryDialog({
 
 function parseIncome(value: string) {
   const normalized = value.trim().replace(/\s/g, '').replace(/^R\$\s?/, '');
-  const amount = normalized.includes(',')
-    ? normalized.replace(/\./g, '').replace(',', '.')
-    : normalized;
-  return Number(amount);
+  if (normalized.includes(',')) {
+    return Number(normalized.replace(/\./g, '').replace(',', '.'));
+  }
+  // Sem vírgula, ponto em grupo de milhar ("2.500", "1.250.000") é milhar;
+  // ponto decimal solto ("2500.50") continua decimal.
+  if (/^\d{1,3}(\.\d{3})+$/.test(normalized)) {
+    return Number(normalized.replace(/\./g, ''));
+  }
+  return Number(normalized);
 }
 
 function formatIncome(value: number) {

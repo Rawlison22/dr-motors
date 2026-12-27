@@ -1,72 +1,129 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { heroPhotos } from '@/lib/media';
+import { useEffect, useRef, useState } from 'react';
+import { heroPhotos } from '@/lib/hero-photos';
 
-const SHOW_MS = 5200; // tempo com a foto aparecendo
-const OUT_MS = 900;   // tempo da foto sumindo
-const GAP_MS = 350;   // pausa com o banner vazio antes da próxima entrar
+// Fundo do hero: carrossel com uma foto da moto inteira de cada um dos 74 modelos (cenário quando o oficial tem; senão sem fundo),
+// atrás do texto inicial, em ordem ALEATÓRIA e rodando sem parar — mesmo com
+// a aba oculta ou o hero fora da tela. Ao voltar, já está em outra foto:
+// o avanço é calculado pelo tempo decorrido, então mesmo que o navegador
+// limite os timers em aba oculta, na volta ele pula direto pra foto da vez.
+// Leve: só UMA foto fica no DOM e só a próxima é pré-carregada.
+//
+// Crossfade rápido entre cenários: a foto anterior fica visível embaixo e a
+// nova entra desvanecendo por cima — sem momento de tela preta. Como o hero
+// só tem foto inteira com cenário, não há sobreposição de moto sem fundo.
+const SHOW_MS = 5000;
+const FADE_MS = 600;
 
-function shuffle<T>(list: T[]) {
-  const a = [...list];
-  for (let i = a.length - 1; i > 0; i--) {
+// Embaralha os índices das fotos. Se `avoidFirst` for passado, a primeira da
+// nova ordem nunca é essa foto — assim a mesma foto não repete em seguida,
+// nem na virada de um ciclo pro outro.
+function shuffledOrder(avoidFirst?: number): number[] {
+  const order = heroPhotos.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
+    [order[i], order[j]] = [order[j], order[i]];
   }
-  return a;
+  if (avoidFirst !== undefined && order.length > 1 && order[0] === avoidFirst) {
+    [order[0], order[1]] = [order[1], order[0]];
+  }
+  return order;
 }
 
-// Banner da home: UMA foto por vez (só moto inteira), em ordem aleatória,
-// sumindo antes da próxima entrar, com zoom in / zoom out alternando.
-export function HeroShowcase() {
-  const total = heroPhotos.length;
-  const bag = useRef<number[]>([]);
-  const last = useRef(-1);
+export function HeroBackground() {
+  // Fila aleatória: consome foto a foto; quando esvazia, embaralha de novo.
+  const queue = useRef<number[]>([]);
+  const lastShown = useRef<number | null>(null);
+  const shownSince = useRef(Date.now());
+  const transitioning = useRef(false);
 
-  const nextIndex = () => {
-    if (bag.current.length === 0) {
-      let fresh = shuffle(Array.from({ length: total }, (_, i) => i));
-      if (fresh[0] === last.current && total > 1) fresh = [...fresh.slice(1), fresh[0]];
-      bag.current = fresh;
+  const takeNext = (): number => {
+    if (queue.current.length === 0) {
+      queue.current = shuffledOrder(lastShown.current ?? undefined);
     }
-    const n = bag.current.shift() as number;
-    last.current = n;
-    return n;
+    const next = queue.current.shift() as number;
+    lastShown.current = next;
+    return next;
   };
 
-  const [slide, setSlide] = useState(() => ({ idx: nextIndex(), n: 0 }));
-  const [leaving, setLeaving] = useState(false);
-  const photos = useMemo(() => heroPhotos, []);
+  const [idx, setIdx] = useState<number>(() => takeNext());
+  // Foto anterior, mantida visível embaixo durante o crossfade.
+  const [prevIdx, setPrevIdx] = useState<number | null>(null);
+  const idxRef = useRef(idx);
+  idxRef.current = idx;
 
+  const errorCount = useRef(0);
   useEffect(() => {
-    photos.forEach((p) => {
-      const img = new Image();
-      img.referrerPolicy = 'no-referrer';
-      img.src = p.src;
-    });
-  }, [photos]);
-
-  useEffect(() => {
-    if (total < 2) return;
-    const t1 = window.setTimeout(() => setLeaving(true), SHOW_MS);
-    const t2 = window.setTimeout(() => {
-      setSlide((s) => ({ idx: nextIndex(), n: s.n + 1 }));
-      setLeaving(false);
-    }, SHOW_MS + OUT_MS + GAP_MS);
-    return () => {
-      window.clearTimeout(t1);
-      window.clearTimeout(t2);
+    // Quem pediu menos movimento fica numa foto só.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let fadeTimer: number | undefined;
+    // Quando o tempo da foto vence: escurece por completo e só então troca.
+    // Se a aba ficou oculta e várias fotos venceram, pula direto pra da vez
+    // numa troca só — sem piscar foto por foto na volta.
+    const sync = () => {
+      if (transitioning.current) return;
+      const steps = Math.floor((Date.now() - shownSince.current) / SHOW_MS);
+      if (steps < 1) return;
+      transitioning.current = true;
+      let next = idxRef.current;
+      for (let s = 0; s < steps; s++) next = takeNext();
+      setPrevIdx(idxRef.current);
+      setIdx(next);
+      shownSince.current = Date.now();
+      fadeTimer = window.setTimeout(() => {
+        setPrevIdx(null);
+        transitioning.current = false;
+      }, FADE_MS);
     };
-  }, [slide.n, total]);
+    const timer = window.setInterval(sync, 500);
+    // Voltou pra aba/janela: sincroniza na hora, já em outra foto.
+    document.addEventListener('visibilitychange', sync);
+    window.addEventListener('focus', sync);
+    window.addEventListener('pageshow', sync);
+    return () => {
+      window.clearInterval(timer);
+      if (fadeTimer !== undefined) window.clearTimeout(fadeTimer);
+      document.removeEventListener('visibilitychange', sync);
+      window.removeEventListener('focus', sync);
+      window.removeEventListener('pageshow', sync);
+    };
+    // takeNext só mexe em refs; roda uma vez.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-  if (total === 0) return null;
-  const photo = photos[slide.idx];
-  const zoomClass = slide.n % 2 === 0 ? 'zoom-in' : 'zoom-out';
+  // Pré-carrega só a próxima foto da fila aleatória.
+  useEffect(() => {
+    if (queue.current.length === 0) {
+      queue.current = shuffledOrder(lastShown.current ?? undefined);
+    }
+    const upcoming = queue.current[0];
+    const next = new Image();
+    next.referrerPolicy = 'no-referrer';
+    next.src = heroPhotos[upcoming].src;
+  }, [idx]);
 
+  const current = heroPhotos[idx];
+  const previous = prevIdx !== null ? heroPhotos[prevIdx] : null;
   return (
-    <div className="hero-showcase">
-      <div key={slide.n} className={`hero-slide ${leaving ? 'is-leaving' : 'is-entering'}`}>
-        <img className={`hero-photo ${zoomClass}`} src={photo.src} alt={`Shineray ${photo.name}`} referrerPolicy="no-referrer" draggable={false} />
-        <span className="hero-photo-name">{photo.name}</span>
-      </div>
+    <div className="hero-bg" aria-hidden="true">
+      {previous && (
+        <img key={`prev-${prevIdx}`}
+          className={`hero-bg-photo is-visible is-under ${previous.fit === 'contain' ? 'is-contain' : ''}`}
+          src={previous.src} alt="" referrerPolicy="no-referrer" draggable={false} />
+      )}
+      <img key={`cur-${idx}`}
+        className={`hero-bg-photo is-visible ${current.fit === 'contain' ? 'is-contain' : ''}`}
+        src={current.src} alt="" referrerPolicy="no-referrer" draggable={false}
+        loading="eager" fetchPriority="high" decoding="async"
+        onError={() => {
+          // Foto fora do ar: pula para a próxima em vez de mostrar fundo vazio.
+          if (errorCount.current >= heroPhotos.length) return;
+          errorCount.current += 1;
+          shownSince.current = Date.now();
+          setPrevIdx(null);
+          setIdx(takeNext());
+        }} />
+      <div className="hero-bg-overlay" />
+      <span className="hero-bg-name is-visible">{current.name}</span>
     </div>
   );
 }

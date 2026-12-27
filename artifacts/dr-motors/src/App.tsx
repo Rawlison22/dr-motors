@@ -1,213 +1,360 @@
-import { useMemo, useState, type ReactNode } from 'react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ErrorBoundary } from '@/components/error-boundary';
-import { Toaster } from '@/components/ui/toaster';
-import { TooltipProvider } from '@/components/ui/tooltip';
-import { InquiryDialog } from '@/components/inquiry-dialog';
 import { LocationPopover } from '@/components/location-popover';
 import NotFound from '@/pages/not-found';
-import { ArrowDown, ArrowUpRight, Images, MessageCircle, MoveRight } from 'lucide-react';
-import { MediaGallery } from '@/components/media-gallery';
-import { MotorcycleCardMedia } from '@/components/motorcycle-card-media';
-import { HeroShowcase } from '@/components/hero-showcase';
-import { modelMedia } from '@/lib/media';
+import { ArrowDown, ArrowUpRight, MessageCircle, Play, MoveRight, Search } from 'lucide-react';
+import { HeroBackground } from '@/components/hero-showcase';
+import { ColorDots, ModelDetail } from '@/components/model-detail';
+import { InstallApp } from '@/components/install-app';
+import { catalog, categories, type CatalogModel } from '@/lib/catalog';
 import drMotorsLogo from '@assets/dr-motors-logo-transparente_1794323280971.png';
-import {
-  Route,
-  Switch,
-  useLocation,
-  Router as WouterRouter,
-} from 'wouter';
+import { Link, Route, Switch, useLocation, useParams, Router as WouterRouter } from 'wouter';
 
-const queryClient = new QueryClient();
+// O diálogo de consulta (form + validação) só carrega no primeiro clique.
+const InquiryDialog = lazy(() =>
+  import('@/components/inquiry-dialog').then((m) => ({ default: m.InquiryDialog })),
+);
 
-function Home() {
-  const [filter, setFilter] = useState('all');
-  const [inquiryOpen, setInquiryOpen] = useState(false);
-  const [inquiryModel, setInquiryModel] = useState<string | undefined>();
-  const [galleryModel, setGalleryModel] = useState<string | null>(null);
-  const filters = [
-    { id: 'all', label: 'Todas' },
-    { id: '50', label: '50cc' },
-    { id: '125', label: '125cc' },
-    { id: '150', label: '150–170cc' },
-    { id: '175', label: '175cc' },
-    { id: '250', label: '250cc' },
-  ];
-  const motorcycles = [
-    { name: 'Phoenix 50C', category: 'Ciclomotor', segment: '50', engine: '49,4 cc', specs: [['Potência', '2,7 – 3,6 cv'], ['Câmbio', '4 marchas'], ['Alimentação', 'Carburador'], ['Tanque', '3,5 L'], ['Freios', 'Disco / Tambor']] },
-    { name: 'Jet 125C', category: 'Carburada', segment: '125', type: 'Cub', engine: '123,67 cc', specs: [['Potência', '8,15 cv'], ['Câmbio', '4 marchas'], ['Alimentação', 'Carburador'], ['Tanque', '3 L'], ['Freios', 'Disco / Tambor']] },
-    { name: 'New Jet 125C', category: 'Linha 2026', segment: '125', type: 'Cub', engine: '123,67 cc', specs: [['Potência', '8,15 cv'], ['Câmbio', '4 marchas'], ['Alimentação', 'Carburador'], ['Tanque', '3 L'], ['Destaque', 'Painel digital']] },
-    { name: 'Rio 125', category: 'Carburada', segment: '125', type: 'Cub', engine: '123,67 cc', specs: [['Potência', '± 8 cv'], ['Câmbio', '4 marchas'], ['Alimentação', 'Carburador'], ['Tanque', '3 L'], ['Destaque', 'Visual robusto']] },
-    { name: 'New JEF 150', category: 'Carburada', segment: '150', type: 'Street', engine: '± 150 cc', specs: [['Potência', '± 10,5–12 cv'], ['Câmbio', '5 marchas'], ['Alimentação', 'Carburador'], ['Uso', 'Urbano + estrada'], ['Partida', 'Elétrica + pedal']] },
-    { name: 'New JEF 170', category: 'Carburada', segment: '150', type: 'Street', engine: '± 170 cc', specs: [['Potência', '± 13,5 cv'], ['Câmbio', '5 marchas'], ['Alimentação', 'Carburador'], ['Uso', 'Mais potência'], ['Partida', 'Elétrica + pedal']] },
-    { name: 'New SHI 175 S', category: 'Carburada', segment: '175', type: 'Trail', engine: '± 175 cc', specs: [['Potência', '± 14–15,6 cv'], ['Câmbio', '5 marchas'], ['Alimentação', 'Carburador'], ['Suspensão', 'Monoshock'], ['Freios', 'Disco / Disco']] },
-    { name: 'SHI 175 EFI', category: 'Injeção eletrônica', segment: '175', type: 'Trail EFI', engine: '175,11 cc', specs: [['Potência', '15,63 cv'], ['Torque', '14 Nm'], ['Câmbio', '5 marchas'], ['Alimentação', 'Injeção EFI'], ['Tanque', '14,5 L']] },
-    { name: 'Flash 250 EFI', category: 'Injeção + ABS', segment: '250', type: 'Street 250', engine: '248,92 cc DOHC', specs: [['Potência', '27,9 cv'], ['Torque', '22,5 Nm'], ['Câmbio', '6 marchas'], ['Refrigeração', 'Líquida'], ['Freios', 'ABS 2 canais']] },
-  ];
-  const visibleMotorcycles = useMemo(
-    () => filter === 'all' ? motorcycles : motorcycles.filter((motorcycle) => motorcycle.segment === filter),
-    [filter],
+const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const compact = (s: string) => norm(s).replace(/[^a-z0-9]/g, '');
+// Termos que o cliente usa e que não estão no nome/categoria do modelo.
+const categoryAliases: Record<string, string> = {
+  ATV: 'quadriciclo quadri',
+  Ciclomotor: 'cinquentinha 50cc',
+  'Elétrica': 'eletrica bike bicicleta eletrica scooter eletrica',
+  Cub: 'cub biz',
+};
+const matchesQuery = (m: CatalogModel, query: string) => {
+  const haystack = norm(
+    `${m.name} ${m.officialName} ${m.category} ${m.cc ?? ''} ${m.colorNames.join(' ')} ${categoryAliases[m.category] ?? ''}`,
   );
-  const openInquiry = (model?: string) => {
-    setInquiryModel(model);
-    setInquiryOpen(true);
-  };
-  const modelNames = motorcycles.map((motorcycle) => motorcycle.name);
+  const compactHaystack = compact(haystack);
+  // Cada palavra precisa casar (em qualquer ordem); sem espaço também casa
+  // ("shi175", "jet125"), comparando a forma compacta.
+  return norm(query).trim().split(/\s+/).filter(Boolean).every((token) => {
+    // Sem a última letra casa plural/gênero: "vermelha" acha "Vermelho",
+    // "elétricas" acha "Elétrica", "quadriciclos" acha "quadriciclo".
+    const stem = token.length >= 5 ? token.slice(0, -1) : token;
+    return haystack.includes(token) || haystack.includes(stem)
+      || compactHaystack.includes(compact(token));
+  });
+};
+const ccRanges = [
+  { id: 'all', label: 'Todas' }, { id: '50', label: 'Até 50cc' }, { id: '125', label: '125cc' },
+  { id: '150', label: '150–200cc' }, { id: '250', label: '250cc' }, { id: '400', label: '400cc+' },
+  { id: 'eletrica', label: 'Elétricas' },
+];
+const inRange = (m: CatalogModel, r: string) =>
+  r === 'all' ? true : r === 'eletrica' ? m.category === 'Elétrica'
+  : m.cc != null && (r === '50' ? m.cc <= 60 : r === '125' ? m.cc > 60 && m.cc <= 130
+    : r === '150' ? m.cc > 130 && m.cc <= 210 : r === '250' ? m.cc > 210 && m.cc <= 320 : m.cc > 320);
+const highlights = (m: CatalogModel) => {
+  const pick = ['Potência', 'Câmbio', 'Alimentação', 'Freios', 'Tanque', 'Motor', 'Bateria', 'Autonomia'];
+  const found = pick.map((k) => m.specs.find(([a]) => norm(a).includes(norm(k)))).filter(Boolean) as [string, string][];
+  // Uma mesma ficha pode casar com duas palavras-chave; não repetir a linha.
+  const unique = [...new Map(found.map((spec) => [spec[0], spec])).values()];
+  return (unique.length ? unique : m.specs).slice(0, 5);
+};
 
+function Card({ m, index, total, onInquiry }: { m: CatalogModel; index: number; total: number; onInquiry: (n: string) => void }) {
+  const [photo, setPhoto] = useState(m.cover);
+  const [hoverIdx, setHoverIdx] = useState(-1);
+  const [broken, setBroken] = useState<ReadonlySet<string>>(new Set());
+  const timer = useRef<number | null>(null);
+  // O nome da cor sai da foto exibida: capa que é foto de cor já mostra o
+  // nome, e trocar a foto nunca deixa nome de outra cor na tela.
+  const colorName = m.colors.find((c) => c.image === photo)?.name ?? '';
+  const slides = useMemo(
+    () => m.gallery.filter((g) => g !== photo && !broken.has(g)),
+    [photo, m.gallery, broken],
+  );
+  const stopHover = () => {
+    if (timer.current) window.clearInterval(timer.current);
+    timer.current = null;
+    setHoverIdx(-1);
+  };
+  const startHover = () => {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches
+      || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      || slides.length < 2) return;
+    stopHover();
+    let i = 0;
+    const preload = (n: number) => {
+      const img = new Image();
+      img.referrerPolicy = 'no-referrer';
+      img.src = slides[n % slides.length];
+    };
+    preload(0); preload(1);
+    setHoverIdx(0);
+    timer.current = window.setInterval(() => {
+      i = (i + 1) % slides.length;
+      setHoverIdx(i);
+      preload(i + 1);
+    }, 1600);
+  };
+  useEffect(() => () => { if (timer.current) window.clearInterval(timer.current); }, []);
+  const shown = hoverIdx >= 0 && slides[hoverIdx] ? slides[hoverIdx] : photo;
+  const onImgError = () => {
+    // Foto fora do ar (hotlink trocado): sai do carrossel; se era a foto
+    // principal, volta para a capa e, sem capa, para o gráfico.
+    setBroken((prev) => new Set(prev).add(shown));
+    if (shown === photo) setPhoto(photo !== m.cover && !broken.has(m.cover) ? m.cover : '');
+    else stopHover();
+  };
+  return (
+    <article className="motorcycle-card" data-testid={`card-model-${m.slug}`}>
+      <div className={`card-visual${photo ? ' has-photo' : ''}`}>
+        <div className="visual-head"><span>{m.category}</span><span className="visual-index">{String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span></div>
+        {photo ? (
+          <Link href={`/moto/${m.slug}`} className="visual-photo" aria-label={`Ver detalhes de ${m.name}`}
+            onMouseEnter={startHover} onMouseLeave={stopHover} onFocus={startHover} onBlur={stopHover}>
+            <img key={shown} src={shown} alt={`${m.name}${colorName && shown === photo ? ` — ${colorName}` : ''}`}
+              loading="lazy" decoding="async" referrerPolicy="no-referrer" draggable={false} onError={onImgError}
+              className={`photo-layer ${hoverIdx >= 0 && slides[hoverIdx] ? 'is-fill' : 'is-contain'} is-in`} />
+          </Link>
+        ) : (
+          <Link href={`/moto/${m.slug}`} className="visual-graphic" aria-label={`Ver detalhes de ${m.name}`}>
+            <span className="graphic-ring ring-large" /><span className="graphic-ring ring-small" />
+            <span className="graphic-axis" /><span className="graphic-label">{m.cc ?? (m.category === 'Elétrica' ? '⚡' : '—')}{m.cc ? <i>cc</i> : null}</span>
+            <span className="graphic-micro">SHINERAY · DR MOTORS</span>
+          </Link>
+        )}
+        <span className="card-category-tag">{m.category}{m.cc ? ` · ${m.cc}cc` : ''}</span>
+      </div>
+      <div className="card-content">
+        <div className="card-title-row">
+          <div><p className="card-overline">SHINERAY / {m.category.toUpperCase()}</p>
+            <h3><Link href={`/moto/${m.slug}`}>{m.name}</Link></h3></div>
+          <Link href={`/moto/${m.slug}`} className="card-arrow" aria-label={`Abrir ${m.name}`}><ArrowUpRight size={18} /></Link>
+        </div>
+        <ColorDots model={m} active={photo} onPick={(img) => { stopHover(); setPhoto(img); }} />
+        {colorName && <p className="card-color-name">{colorName}</p>}
+        <dl className="spec-list">
+          {highlights(m).map(([k, v]) => <div className="spec-row" key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+        <Link href={`/moto/${m.slug}`} className="gallery-link">Ver ficha técnica completa e fotos</Link>
+        {(m.youtubeId || m.video) && (
+          <Link href={`/moto/${m.slug}#video`} className="gallery-link video-link"><Play size={15} /> Assistir ao vídeo</Link>
+        )}
+        <button className="inquiry-link" type="button" onClick={() => onInquiry(m.name)}>
+          <MessageCircle size={17} /><span>Consultar este modelo</span><MoveRight size={17} />
+        </button>
+      </div>
+    </article>
+  );
+}
+
+function Shell({ children, onInquiry }: { children: ReactNode; onInquiry: (n?: string) => void }) {
   return (
     <div className="site-shell">
+      <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
       <header className="site-header">
         <div className="header-inner">
-          <a className="brand" href="#inicio" aria-label="DR Motors, início">
+          <Link className="brand" href="/" aria-label="DR Motors, início">
             <img className="brand-logo" src={drMotorsLogo} alt="DR Motors — A sua melhor escolha" />
-          </a>
+          </Link>
           <LocationPopover variant="header" />
-          <button className="header-contact" type="button" onClick={() => openInquiry()} data-testid="button-whatsapp-header">
+          <button className="header-contact" type="button" onClick={() => onInquiry()}>
             <MessageCircle size={17} /> <span>Fale com a loja</span><ArrowUpRight size={15} />
           </button>
         </div>
       </header>
-
-      <main id="inicio">
-        <section className="hero">
-          <div className="hero-inner">
-            <div className="hero-copy">
-              <p className="eyebrow"><span className="eyebrow-line" /> Concessionária autorizada Shineray</p>
-              <h1>Seu próximo<br /><span>caminho começa</span><br />aqui.</h1>
-              <p className="hero-description">Conheça nossa linha completa de motos Shineray. Compare os modelos e encontre o que combina com o seu ritmo.</p>
-              <a className="hero-cta" href="#catalogo">Explorar modelos <ArrowDown size={17} /></a>
-            </div>
-            <div className="hero-art" aria-label="Motos Shineray em destaque" role="img">
-              <div className="hero-art-top"><span>DR MOTORS / SHINERAY</span><span>PB · BRASIL</span></div>
-              <div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="orbit orbit-three" />
-              <HeroShowcase />
-              <div className="hero-art-vertical">CATÁLOGO 2026</div>
-              <div className="hero-art-bottom"><span>01 — 09</span><span>LINHA COMPLETA</span></div>
-              <span className="art-cross cross-a" /><span className="art-cross cross-b" />
-            </div>
-            <div className="hero-index" aria-hidden="true">01 / 09</div>
-          </div>
-          <div className="hero-bottom"><span>CATÁLOGO SHINERAY</span><span>Da cidade à estrada, no seu tempo.</span><span>ROLE PARA DESCOBRIR <ArrowDown size={13} /></span></div>
-        </section>
-
-        <section className="catalog-section" id="catalogo">
-          <div className="catalog-heading">
-            <div>
-              <p className="eyebrow dark-eyebrow"><span className="eyebrow-line" /> Linha Shineray</p>
-              <h2>Encontre seu<br /><span>próximo destino.</span></h2>
-            </div>
-            <p className="catalog-intro">Do primeiro giro à próxima aventura. Compare as especificações e fale com a nossa equipe para saber mais.</p>
-          </div>
-
-          <div className="filter-row">
-            <div className="filter-label"><span>Filtrar por cilindrada</span><span className="filter-label-mark">↘</span></div>
-            <div className="filters" role="group" aria-label="Filtrar modelos por cilindrada">
-              {filters.map((item) => (
-                <button key={item.id} type="button" className={`filter-button${filter === item.id ? ' is-active' : ''}`} onClick={() => setFilter(item.id)} aria-pressed={filter === item.id} data-testid={`filter-${item.id}`}>
-                  {item.label}
-                </button>
-              ))}
-            </div>
-            <p className="results-count" aria-live="polite" data-testid="text-model-count"><strong>{String(visibleMotorcycles.length).padStart(2, '0')}</strong> modelos</p>
-          </div>
-
-          <div className="motorcycle-grid" aria-live="polite">
-            {visibleMotorcycles.map((motorcycle, index) => (
-              <article className="motorcycle-card" key={motorcycle.name} data-testid={`card-model-${motorcycle.name.toLowerCase().replaceAll(' ', '-')}`}>
-                <div className={`card-visual${modelMedia[motorcycle.name] ? ' has-photo' : ''}`}>
-                  <div className="visual-head"><span>{motorcycle.type ?? 'Ciclomotor'}</span><span className="visual-index">{String(index + 1).padStart(2, '0')} / {String(visibleMotorcycles.length).padStart(2, '0')}</span></div>
-                  {modelMedia[motorcycle.name] ? (
-                    <MotorcycleCardMedia
-                      coverUrl={modelMedia[motorcycle.name].cover}
-                      images={modelMedia[motorcycle.name].gallery}
-                      name={motorcycle.name}
-                      fit={modelMedia[motorcycle.name].fit}
-                      position={modelMedia[motorcycle.name].position}
-                      zoom={modelMedia[motorcycle.name].zoom}
-                      onClickGallery={() => setGalleryModel(motorcycle.name)}
-                    />
-                  ) : (
-                    <div className="visual-graphic" aria-hidden="true">
-                      <span className="graphic-ring ring-large" /><span className="graphic-ring ring-small" />
-                      <span className="graphic-axis" /><span className="graphic-label">{motorcycle.segment}<i>cc</i></span>
-                      <span className="graphic-micro">SHINERAY · DR MOTORS</span>
-                    </div>
-                  )}
-                  <span className="card-category-tag">{motorcycle.category}</span>
-                </div>
-                <div className="card-content">
-                  <div className="card-title-row"><div><p className="card-overline">SHINERAY / {motorcycle.segment}CC</p><h3>{motorcycle.name}</h3></div><span className="card-arrow" aria-hidden="true"><ArrowUpRight size={18} /></span></div>
-                  <div className="engine-line"><span>Motor</span><strong>{motorcycle.engine}</strong></div>
-                  <dl className="spec-list">
-                    {motorcycle.specs.map(([label, value]) => <div className="spec-row" key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
-                  </dl>
-                  {modelMedia[motorcycle.name] && (
-                    <button className="gallery-link" type="button" onClick={() => setGalleryModel(motorcycle.name)} data-testid={`button-gallery-${motorcycle.name.toLowerCase().replaceAll(' ', '-')}`}>
-                      <Images size={16} /><span>Ver fotos e vídeo</span>
-                    </button>
-                  )}
-                  <button className="inquiry-link" type="button" onClick={() => openInquiry(motorcycle.name)} data-testid={`button-inquire-${motorcycle.name.toLowerCase().replaceAll(' ', '-')}`}>
-                    <MessageCircle size={17} /><span>Consultar este modelo</span><MoveRight size={17} />
-                  </button>
-                </div>
-              </article>
-            ))}
-            {visibleMotorcycles.length === 0 && <div className="empty-results"><p>Nenhum modelo encontrado nesta categoria.</p><button type="button" onClick={() => setFilter('all')}>Ver todos os modelos</button></div>}
-          </div>
-          <p className="catalog-note">Especificações apresentadas como referência. Consulte a equipe DR Motors para informações sobre condições e disponibilidade.</p>
-        </section>
-      </main>
-
+      {children}
       <footer className="site-footer">
         <div className="footer-main">
           <div className="footer-brand"><img className="footer-brand-logo" src={drMotorsLogo} alt="DR Motors — A sua melhor escolha" /></div>
           <div className="footer-message"><p className="eyebrow"><span className="eyebrow-line" /> Atendimento Local e Online</p><h2>Vamos conversar<br />sobre sua próxima moto?</h2></div>
-          <button className="footer-contact" type="button" onClick={() => openInquiry()} data-testid="button-footer-whatsapp"><MessageCircle size={18} /><span>Falar no WhatsApp</span><ArrowUpRight size={16} /></button>
+          <button className="footer-contact" type="button" onClick={() => onInquiry()}><MessageCircle size={18} /><span>Falar no WhatsApp</span><ArrowUpRight size={16} /></button>
         </div>
         <div className="footer-details">
           <p><strong>DR Motors — A sua melhor escolha</strong><span>Concessionária autorizada Shineray • João Pessoa / PB</span></p>
           <LocationPopover variant="footer" />
-          <span className="footer-legal">© DR Motors · Shineray</span>
+          <InstallApp /><span className="footer-legal">© DR Motors · Shineray</span>
         </div>
       </footer>
-      <InquiryDialog
-        open={inquiryOpen}
-        initialModel={inquiryModel}
-        models={modelNames}
-        onOpenChange={setInquiryOpen}
-      />
-      <MediaGallery model={galleryModel} media={galleryModel ? modelMedia[galleryModel] : undefined} onClose={() => setGalleryModel(null)} />
     </div>
   );
 }
 
+const FILTERS_KEY = 'dr-motors:catalog-filters';
+function loadFilters(): { query: string; category: string; range: string } {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(FILTERS_KEY) ?? 'null');
+    if (saved && typeof saved === 'object') {
+      return {
+        query: typeof saved.query === 'string' ? saved.query : '',
+        category: categories.includes(saved.category) ? saved.category : 'all',
+        range: ccRanges.some((r) => r.id === saved.range) ? saved.range : 'all',
+      };
+    }
+  } catch { /* sessionStorage indisponível: começa sem filtro */ }
+  return { query: '', category: 'all', range: 'all' };
+}
+
+function Home({ onInquiry }: { onInquiry: (n?: string) => void }) {
+  // Voltar do detalhe mantém busca/filtros que a pessoa tinha escolhido.
+  const [initial] = useState(loadFilters);
+  const [query, setQuery] = useState(initial.query);
+  const [category, setCategory] = useState(initial.category);
+  const [range, setRange] = useState(initial.range);
+  useEffect(() => {
+    try { sessionStorage.setItem(FILTERS_KEY, JSON.stringify({ query, category, range })); } catch { /* ignora */ }
+  }, [query, category, range]);
+  const visible = useMemo(() => catalog.filter((m) =>
+    (category === 'all' || m.category === category) && inRange(m, range) &&
+    (!query.trim() || matchesQuery(m, query))),
+  [query, category, range]);
+  const clear = () => { setQuery(''); setCategory('all'); setRange('all'); };
+  // Categoria e cilindrada não podem se anular (ex.: Elétrica + 125cc = vazio):
+  // escolher um lado incompatível limpa o outro.
+  const pickCategory = (c: string) => {
+    setCategory(c);
+    if (c === 'Elétrica' && range !== 'all' && range !== 'eletrica') setRange('all');
+    if (c !== 'all' && c !== 'Elétrica' && range === 'eletrica') setRange('all');
+  };
+  const pickRange = (r: string) => {
+    setRange(r);
+    if (r === 'eletrica' && category !== 'all' && category !== 'Elétrica') setCategory('all');
+    if (r !== 'all' && r !== 'eletrica' && category === 'Elétrica') setCategory('all');
+  };
+
+  return (
+    <main id="conteudo">
+      <section className="hero">
+        <HeroBackground />
+        <div className="hero-inner">
+          <div className="hero-copy">
+            <p className="eyebrow"><span className="eyebrow-line" /> Concessionária autorizada Shineray</p>
+            <h1>Seu próximo<br /><span>caminho começa</span><br />aqui.</h1>
+            <p className="hero-description">Linha completa Shineray e SBM: {catalog.length} modelos, do ciclomotor à 600, elétricas e quadriciclos. Toque num modelo e veja fotos, cores e a ficha técnica completa.</p>
+            <a className="hero-cta" href="#catalogo">Explorar modelos <ArrowDown size={17} /></a>
+          </div>
+        </div>
+        <div className="hero-bottom"><span>CATÁLOGO SHINERAY</span><span>Da cidade à estrada, no seu tempo.</span><span>ROLE PARA DESCOBRIR <ArrowDown size={13} /></span></div>
+      </section>
+
+      <section className="catalog-section" id="catalogo">
+        <div className="catalog-heading">
+          <div>
+            <p className="eyebrow dark-eyebrow"><span className="eyebrow-line" /> Linha Shineray completa</p>
+            <h2>Encontre seu<br /><span>próximo destino.</span></h2>
+          </div>
+          <p className="catalog-intro">Busque pelo nome, filtre por categoria ou cilindrada, troque a cor nas bolinhas e toque no card para a ficha técnica completa.</p>
+        </div>
+
+        <div className="catalog-tools">
+          <label className="catalog-search">
+            <Search size={16} aria-hidden="true" />
+            <input type="search" value={query} onChange={(e) => setQuery(e.target.value)}
+              placeholder="Buscar modelo… ex.: SHI 175, Jet, SBM, elétrica" aria-label="Buscar modelo"
+              autoComplete="off" enterKeyHint="search" />
+            {query && <button type="button" onClick={() => setQuery('')} aria-label="Limpar busca">✕</button>}
+          </label>
+          <p className="results-count" aria-live="polite"><strong>{visible.length}</strong> {visible.length === 1 ? 'modelo' : 'modelos'}</p>
+        </div>
+        <div className="filter-row">
+          <div className="filter-label"><span>Categoria</span><span className="filter-label-mark">↘</span></div>
+          <div className="filters" role="group" aria-label="Filtrar por categoria">
+            {['all', ...categories].map((c) => (
+              <button key={c} type="button" className={`filter-button${category === c ? ' is-active' : ''}`}
+                onClick={() => pickCategory(c)} aria-pressed={category === c}>{c === 'all' ? 'Todas' : c}</button>
+            ))}
+          </div>
+        </div>
+        <div className="filter-row">
+          <div className="filter-label"><span>Cilindrada</span><span className="filter-label-mark">↘</span></div>
+          <div className="filters" role="group" aria-label="Filtrar por cilindrada">
+            {ccRanges.map((r) => (
+              <button key={r.id} type="button" className={`filter-button${range === r.id ? ' is-active' : ''}`}
+                onClick={() => pickRange(r.id)} aria-pressed={range === r.id}>{r.label}</button>
+            ))}
+          </div>
+        </div>
+
+        <div className="motorcycle-grid">
+          {visible.map((m, i) => <Card key={m.slug} m={m} index={i} total={visible.length} onInquiry={onInquiry} />)}
+          {visible.length === 0 && (
+            <div className="empty-results"><p>Nenhum modelo encontrado com esses filtros.</p>
+              <button type="button" onClick={clear}>Limpar filtros e ver todos</button></div>
+          )}
+        </div>
+        <p className="catalog-note">Fotos e especificações como referência. Consulte a equipe DR Motors para condições e disponibilidade.</p>
+      </section>
+    </main>
+  );
+}
+
+function DetailPage({ onInquiry }: { onInquiry: (n?: string) => void }) {
+  const { slug } = useParams<{ slug: string }>();
+  const model = catalog.find((m) => m.slug === slug);
+  if (!model) return <NotFound />;
+  return <ModelDetail model={model} onInquiry={onInquiry} />;
+}
+
 function Router() {
+  const [inquiryOpen, setInquiryOpen] = useState(false);
+  const [inquiryLoaded, setInquiryLoaded] = useState(false);
+  const [inquiryModel, setInquiryModel] = useState<string | undefined>();
+  const openInquiry = (model?: string) => {
+    setInquiryModel(model);
+    setInquiryLoaded(true);
+    setInquiryOpen(true);
+  };
   return (
     <RoutedErrorBoundary>
-      <Switch>
-        <Route path="/" component={Home} />
-        <Route component={NotFound} />
-      </Switch>
+      <Shell onInquiry={openInquiry}>
+        <Switch>
+          <Route path="/">{() => <Home onInquiry={openInquiry} />}</Route>
+          <Route path="/moto/:slug">{() => <DetailPage onInquiry={openInquiry} />}</Route>
+          <Route component={NotFound} />
+        </Switch>
+      </Shell>
+      {inquiryLoaded && (
+        <Suspense fallback={null}>
+          <InquiryDialog open={inquiryOpen} initialModel={inquiryModel}
+            models={catalog.map((m) => m.name)} onOpenChange={setInquiryOpen} />
+        </Suspense>
+      )}
     </RoutedErrorBoundary>
   );
 }
 
 function RoutedErrorBoundary({ children }: { children: ReactNode }) {
   const [location] = useLocation();
+  const firstRender = useRef(true);
+  const fromPopState = useRef(false);
+  useEffect(() => {
+    const onPop = () => { fromPopState.current = true; };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+  useLayoutEffect(() => {
+    // Navegação por clique: âncora rola até a seção (ex.: voltar ao catálogo,
+    // assistir ao vídeo), senão a página nova começa do topo — na hora, antes
+    // da pintura e sem animação, senão a rolagem suave + o crescimento da
+    // página ao carregar as fotos jogava o detalhe pro final. Botão voltar
+    // do navegador mantém a restauração de rolagem dele; o 1º carregamento
+    // também.
+    const hash = window.location.hash;
+    if (hash) {
+      document.querySelector(hash)?.scrollIntoView();
+    } else if (!firstRender.current && !fromPopState.current) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+      // Reforço no quadro seguinte, caso o layout ainda esteja assentando.
+      requestAnimationFrame(() =>
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior }));
+    }
+    firstRender.current = false;
+    fromPopState.current = false;
+  }, [location]);
   return <ErrorBoundary resetKey={location}>{children}</ErrorBoundary>;
 }
 
 function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-          <Router />
-        </WouterRouter>
-        <Toaster />
-      </TooltipProvider>
-    </QueryClientProvider>
+    <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+      <Router />
+    </WouterRouter>
   );
 }
 

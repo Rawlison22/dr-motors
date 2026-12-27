@@ -201,7 +201,7 @@ export function MediaGallery({
       <DialogContent className="media-dialog">
         <DialogHeader>
           <DialogTitle>{model}</DialogTitle>
-          <DialogDescription>Fotos e vídeo do modelo, direto do site oficial da Shineray.</DialogDescription>
+          <DialogDescription>Fotos e vídeo do modelo.</DialogDescription>
         </DialogHeader>
 
         {images.length > 0 && (
@@ -244,11 +244,7 @@ export function MediaGallery({
           ) : media?.video ? (
             <video src={media.video} poster={media.poster} controls preload="none" playsInline />
           ) : (
-            <a className="media-video-link" href={media?.page} target="_blank" rel="noreferrer">
-              <PlayCircle size={20} />
-              <span>Assistir ao vídeo no site da Shineray</span>
-              <ExternalLink size={15} />
-            </a>
+            <p className="media-video-link"><span>Vídeo deste modelo com a equipe DR Motors</span></p>
           )}
         </div>
       </DialogContent>
