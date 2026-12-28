@@ -35,7 +35,7 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Cilindrada",
-   "47,9 cc"
+   "47,6 cc"
   ],
   [
    "Potência máxima",
@@ -87,7 +87,7 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Peso bruto",
-   "243kg"
+   "93kg"
   ],
   [
    "Carga máxima",
@@ -120,6 +120,10 @@ export const catalog: CatalogModel[] = [
   [
    "Iluminação",
    "Full LED"
+  ],
+  [
+   "Ignição",
+   "CDI (Ignição por descarga capacitiva)"
   ]
  ],
  "colors": [
@@ -176,8 +180,8 @@ export const catalog: CatalogModel[] = [
    "123,67 cc"
   ],
   [
-   "Potência",
-   "8,15 cv"
+   "Potência máxima",
+   "8,15 CV / 7.500 RPM"
   ],
   [
    "Câmbio",
@@ -189,11 +193,83 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Tanque",
-   "3 L"
+   "3L"
   ],
   [
-   "Freios",
-   "Disco / Tambor"
+   "Torque máximo",
+   "8,0N.M / 6000 RPM"
+  ],
+  [
+   "Bateria",
+   "12V / 5,0AH"
+  ],
+  [
+   "Partida",
+   "Elétrica/Pedal"
+  ],
+  [
+   "Comprimento Total",
+   "1910mm"
+  ],
+  [
+   "Largura Total",
+   "660mm"
+  ],
+  [
+   "Altura Total",
+   "1105mm"
+  ],
+  [
+   "Altura do assento",
+   "750mm"
+  ],
+  [
+   "Distância entre eixos",
+   "1275mm"
+  ],
+  [
+   "Distância do solo",
+   "110mm"
+  ],
+  [
+   "Suspensão dianteira",
+   "Garfo Telescópico"
+  ],
+  [
+   "Suspensão traseira",
+   "Bi-shock"
+  ],
+  [
+   "Peso líquido",
+   "92kg"
+  ],
+  [
+   "Peso em ordem de marcha",
+   "96kg"
+  ],
+  [
+   "Peso bruto total",
+   "246kg"
+  ],
+  [
+   "Capacidade máxima de carga",
+   "150kg (piloto+passageiro+bagagem+acessórios)"
+  ],
+  [
+   "Roda dianteira/Aro",
+   "2.50 – 17”"
+  ],
+  [
+   "Roda traseira/Aro",
+   "80 / 100 / 14”"
+  ],
+  [
+   "Dianteiro",
+   "Disco (Ø = 220mm) com acionamento hidráulico"
+  ],
+  [
+   "Traseiro",
+   "Tambor (Ø = 111mm) com acionamento mecânico"
   ]
  ],
  "colors": [
@@ -420,7 +496,7 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Tipo do motor",
-   "Monocilindrico, 4T, 2 Válvulas, SOHC"
+   "Monocilindrico, 4T, 2 Válvulas, OHC"
   ],
   [
    "Cilindrada",
@@ -428,11 +504,11 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Potência máxima",
-   "8,15 cv / 7.500 RPM"
+   "8 CV / 7.500 RPM"
   ],
   [
    "Torque máximo",
-   "8,0N.M / 6000 RPM"
+   "9,0 N.M / 5500 RPM"
   ],
   [
    "Bateria",
@@ -476,7 +552,7 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Peso bruto",
-   "240kg"
+   "90kg"
   ],
   [
    "Carga máxima",
@@ -521,6 +597,10 @@ export const catalog: CatalogModel[] = [
   [
    "Guarda-volumes",
    "Espaço para itens essenciais e capacete"
+  ],
+  [
+   "Ignição",
+   "Sistema EFI"
   ]
  ],
  "colors": [
@@ -686,6 +766,14 @@ export const catalog: CatalogModel[] = [
   [
    "Iluminação",
    "Full LED com luz DRL"
+  ],
+  [
+   "Acessórios",
+   "Guarda volume, porta USB carregamento 5v, cavalete central, descanso lateral e protetor de escapamento"
+  ],
+  [
+   "Rodas",
+   "Liga leve, aro 17\" dianteira e 14\" traseira"
   ]
  ],
  "colors": [
@@ -1120,11 +1208,11 @@ export const catalog: CatalogModel[] = [
    "Garfo Telescópico Convencional"
   ],
   [
-   "Curso da suspensão dianteira – Suspensão",
+   "Curso da suspensão dianteira – suspensão",
    "176mm"
   ],
   [
-   "Curso da suspensão dianteira Roda – Suspensão",
+   "Curso da suspensão dianteira – roda",
    "176mm"
   ],
   [
@@ -1165,7 +1253,7 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Roda traseira/ARO",
-   "110/90 – 19”"
+   "110/90 – 17”"
   ],
   [
    "Dianteiro",
@@ -1465,7 +1553,7 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Partida",
-   "Elétrica"
+   "Elétrica/Pedal"
   ],
   [
    "Comprimento Total",
@@ -1553,7 +1641,7 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Alimentação",
-   "Injeção eletrônica EFI"
+   "Injeção eletrônica (EFI)"
   ],
   [
    "Painel",
@@ -1676,11 +1764,11 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Largura Total",
-   "1065mm"
+   "810mm"
   ],
   [
    "Altura Total",
-   "810mm"
+   "1065mm"
   ],
   [
    "Altura do assento",
@@ -1865,7 +1953,7 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Suspensão traseira",
-   "Convencional (dois amortecedores)"
+   "Bi-shock"
   ],
   [
    "Peso líquido",
@@ -1913,7 +2001,7 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Iluminação",
-   "Farol full LED e setas em LED"
+   "Farol full LED, setas em LED e nova lanterna traseira"
   ],
   [
    "Acessórios",
@@ -1922,6 +2010,10 @@ export const catalog: CatalogModel[] = [
   [
    "Guarda-volumes",
    "Espaço para itens essenciais e capacete"
+  ],
+  [
+   "Alimentação",
+   "Carburador"
   ]
  ],
  "colors": [
@@ -2054,7 +2146,7 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Peso bruto",
-   "243kg"
+   "93kg"
   ],
   [
    "Carga máxima",
@@ -2087,6 +2179,10 @@ export const catalog: CatalogModel[] = [
   [
    "Iluminação",
    "Full LED"
+  ],
+  [
+   "Ignição",
+   "Sistema EFI"
   ]
  ],
  "colors": [
@@ -2401,6 +2497,10 @@ export const catalog: CatalogModel[] = [
   [
    "Alimentação",
    "Injeção eletrônica (EFI)"
+  ],
+  [
+   "Ignição",
+   "Sistema EFI"
   ]
  ],
  "colors": [
@@ -2677,7 +2777,7 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Dianteiro",
-   "Disco (Ø=235mm) com acionamento hidráulico"
+   "Disco (Ø=240mm) com acionamento hidráulico"
   ],
   [
    "Traseiro",
@@ -2702,6 +2802,14 @@ export const catalog: CatalogModel[] = [
   [
    "Acessórios",
    "Protetor de escapamento, porta USB, cavalete central e descanso lateral"
+  ],
+  [
+   "Ignição",
+   "Sistema EFI"
+  ],
+  [
+   "Peso líquido",
+   "121kg"
   ]
  ],
  "colors": [
@@ -2998,8 +3106,12 @@ export const catalog: CatalogModel[] = [
    "ABS de duplo canal"
   ],
   [
-   "Peso bruto total",
+   "Peso bruto",
    "194kg"
+  ],
+  [
+   "Ignição",
+   "Sistema EFI"
   ]
  ],
  "colors": [
@@ -3664,7 +3776,7 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Cilindrada",
-   "397 cm"
+   "397 cm³"
   ],
   [
    "Diâmetro x Curso",
@@ -3773,6 +3885,22 @@ export const catalog: CatalogModel[] = [
   [
    "Garantia",
    "3 anos de garantia e revisão com preço fixo"
+  ],
+  [
+   "Transmissão final",
+   "Correia"
+  ],
+  [
+   "Painel",
+   "LCD em LED"
+  ],
+  [
+   "Controle de tração",
+   "Com função ON/OFF pelo comando no guidão"
+  ],
+  [
+   "Iluminação",
+   "Full LED"
   ]
  ],
  "colors": [
@@ -4109,6 +4237,22 @@ export const catalog: CatalogModel[] = [
   [
    "Garantia",
    "3 anos de garantia e revisão com preço fixo"
+  ],
+  [
+   "Painel",
+   "Digital (relógio, odômetro e velocímetro)"
+  ],
+  [
+   "Rodas",
+   "Liga leve aro 17\""
+  ],
+  [
+   "Iluminação",
+   "Full LED"
+  ],
+  [
+   "Acessórios",
+   "Porta USB, tampa estilo aviador, cavalete central e descanso lateral"
   ]
  ],
  "colors": [
@@ -4342,7 +4486,7 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Diâmetro x Curso",
-   "66,5 mm × 66,2 mm"
+   "69,2 mm x 66,2 mm"
   ],
   [
    "Refrigeração",
@@ -4378,7 +4522,7 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Chassi",
-   "Aço, berço semi-duplo"
+   "Aço, diamond com estrutura em treliça"
   ],
   [
    "Comprimento Total",
@@ -4814,12 +4958,20 @@ export const catalog: CatalogModel[] = [
    "ABS de duplo canal"
   ],
   [
-   "Distância do solo",
-   "130mm"
-  ],
-  [
    "Garantia",
    "3 anos de garantia e revisão com preço fixo"
+  ],
+  [
+   "Potência máxima",
+   "77,49 CV / 14.000 RPM"
+  ],
+  [
+   "Torque máximo",
+   "39 N.M / 13.000 RPM"
+  ],
+  [
+   "Diâmetro x Curso",
+   "57 mm x 41,2 mm"
   ]
  ],
  "colors": [
@@ -5292,19 +5444,19 @@ export const catalog: CatalogModel[] = [
    "205mm"
   ],
   [
-   "Suspensão dianteira",
+   "Suspensão dianteira (Marzocchi)",
    "Garfo Telescópico (Invertido)"
   ],
   [
    "Curso da suspensão dianteira – suspensão",
-   "150 mm"
+   "125 mm"
   ],
   [
    "Curso da suspensão dianteira – roda",
    "125 mm"
   ],
   [
-   "Suspensão traseira",
+   "Suspensão traseira (Marzocchi)",
    "Balança monoamortecedora (monoshock)"
   ],
   [
@@ -5358,6 +5510,10 @@ export const catalog: CatalogModel[] = [
   [
    "Garantia",
    "3 anos de garantia e revisão com preço fixo"
+  ],
+  [
+   "Freios",
+   "Brembo"
   ]
  ],
  "colors": [
@@ -5451,7 +5607,7 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Chassi",
-   "Aço, quadro perimentral com estrutura treliça"
+   "Aço, quadro perimetral com estrutura treliça"
   ],
   [
    "Comprimento Total",
@@ -5526,12 +5682,12 @@ export const catalog: CatalogModel[] = [
    "ABS de duplo canal"
   ],
   [
-   "Suspensão dianteira",
-   "Garfo Telescópico (Invertido)"
-  ],
-  [
    "Garantia",
    "3 anos de garantia e revisão com preço fixo"
+  ],
+  [
+   "Freios",
+   "Brembo"
   ]
  ],
  "colors": [
@@ -5775,11 +5931,11 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Potência máxima",
-   "88,4 CV / 10.500 RPM"
+   "88,4 CV / 11.500 RPM"
   ],
   [
    "Torque máximo",
-   "56 N.M / 5.500 RPM"
+   "56 N.M / 10.500 RPM"
   ],
   [
    "Bateria",
@@ -5791,7 +5947,7 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Chassi",
-   "Aço, quadro perimentral com estrutura treliça"
+   "Aço, quadro perimetral com estrutura treliça"
   ],
   [
    "Comprimento Total",
@@ -5938,10 +6094,6 @@ export const catalog: CatalogModel[] = [
    "Até 35km/h"
   ],
   [
-   "Capacidade",
-   "36V 10AH"
-  ],
-  [
    "Tempo de carga",
    "Em média 7 horas"
   ],
@@ -5979,7 +6131,7 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Bateria",
-   "Lítio 36v 10Ah"
+   "Lítio 36V/10Ah"
   ],
   [
    "Painel",
@@ -6042,7 +6194,7 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Bateria",
-   "Chumbo Ácido"
+   "Chumbo-Ácido 48V/20Ah (4 baterias de 12V/20Ah)"
   ],
   [
    "Tempo de carga",
@@ -6191,7 +6343,7 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Bateria",
-   "Chumbo-Ácido"
+   "Chumbo-Ácido 60V/20Ah (5 baterias de 12V/20Ah)"
   ],
   [
    "Tempo de carga",
@@ -6203,7 +6355,7 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Central de alarme antifurto",
-   "60v"
+   "NFC com alarme antifurto"
   ],
   [
    "Comprimento total",
@@ -6268,10 +6420,6 @@ export const catalog: CatalogModel[] = [
   [
    "Freio traseiro",
    "Tambor (Ø=110mm) com acionamento a cabo"
-  ],
-  [
-   "Potência",
-   "800W"
   ],
   [
    "Acessórios",
@@ -6481,7 +6629,7 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Bateria",
-   "Ion-lítio"
+   "Ion-lítio removível"
   ],
   [
    "Capacidade",
@@ -6576,12 +6724,12 @@ export const catalog: CatalogModel[] = [
    "Disco (Ø=170mm) com acionamento hidráulico"
   ],
   [
-   "Potência",
-   "1000W"
-  ],
-  [
    "Torque nominal",
    "32,1 N.m"
+  ],
+  [
+   "Painel",
+   "LED 100% digital com NFC (velocidade, nível de bateria e hodômetro)"
   ]
  ],
  "colors": [
@@ -6632,7 +6780,7 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Bateria",
-   "Ion-lítio"
+   "Ion-lítio removível"
   ],
   [
    "Capacidade",
@@ -6859,6 +7007,14 @@ export const catalog: CatalogModel[] = [
   [
    "Acessórios",
    "Suporte para os pés e sissy bar (encosto para passageiro)"
+  ],
+  [
+   "Suspensão dianteira",
+   "Garfo Telescópico"
+  ],
+  [
+   "Suspensão traseira",
+   "Convencional (Dois Amortecedores)"
   ]
  ],
  "colors": [
@@ -6940,7 +7096,7 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Tempo de recarga",
-   "Em média 6 horas"
+   "4 a 6 horas"
   ],
   [
    "Autonomia",
@@ -7027,16 +7183,8 @@ export const catalog: CatalogModel[] = [
    "Disco (Ø=170mm) com acionamento hidráulico"
   ],
   [
-   "Potência",
-   "1000W"
-  ],
-  [
    "Torque nominal",
    "32,1 N.m"
-  ],
-  [
-   "Tempo de carga",
-   "4 a 6 horas"
   ],
   [
    "Rodas",
@@ -7158,6 +7306,22 @@ export const catalog: CatalogModel[] = [
   [
    "Freio traseiro",
    "disco"
+  ],
+  [
+   "Painel",
+   "100% digital (velocidade, modo de condução, nível de carga da bateria e odômetro)"
+  ],
+  [
+   "Rodas",
+   "Liga leve aro 10"
+  ],
+  [
+   "Freios",
+   "À disco"
+  ],
+  [
+   "Acessórios",
+   "Suporte para os pés e sissy bar (encosto para passageiro)"
   ]
  ],
  "colors": [
@@ -7224,7 +7388,7 @@ export const catalog: CatalogModel[] = [
  "specs": [
   [
    "Tipo do motor",
-   "Brushless"
+   "Elétrico Indutivo Brushless"
   ],
   [
    "Potência",
@@ -7424,7 +7588,7 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Suspensão traseira",
-   "Convencional (Dois Amortecedores)."
+   "Convencional (Dois Amortecedores)"
   ],
   [
    "Peso bruto",
@@ -7571,6 +7735,22 @@ export const catalog: CatalogModel[] = [
   [
    "Freio traseiro",
    "disco"
+  ],
+  [
+   "Bateria",
+   "Lítio"
+  ],
+  [
+   "Painel",
+   "100% digital (velocidade, modo de condução, nível de carga da bateria e odômetro)"
+  ],
+  [
+   "Rodas",
+   "Liga leve aro 6,5″"
+  ],
+  [
+   "Acessórios",
+   "Banco e guidão dobráveis, banco ajustável"
   ]
  ],
  "colors": [
@@ -7635,7 +7815,7 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Bateria",
-   "I"
+   "Ion lítio 36V 7,8Ah"
   ],
   [
    "Autonomia",
@@ -7676,6 +7856,18 @@ export const catalog: CatalogModel[] = [
   [
    "Freio traseiro",
    "disco"
+  ],
+  [
+   "Painel",
+   "100% digital"
+  ],
+  [
+   "Rodas",
+   "Liga leve"
+  ],
+  [
+   "Acessórios",
+   "Descanso lateral"
   ]
  ],
  "colors": [
@@ -7710,7 +7902,7 @@ export const catalog: CatalogModel[] = [
  "specs": [
   [
    "Tipo do motor",
-   "Elétrico Indutivo Brushless"
+   "Elétrico Indutivo Brushless (Bosch)"
   ],
   [
    "Potência",
@@ -7783,6 +7975,18 @@ export const catalog: CatalogModel[] = [
   [
    "Freio traseiro",
    "disco"
+  ],
+  [
+   "Painel",
+   "100% digital (velocidade, temperatura, modo de condução, nível de carga da bateria e odômetro)"
+  ],
+  [
+   "Rodas",
+   "Liga leve aro 12"
+  ],
+  [
+   "Freios",
+   "À disco"
   ]
  ],
  "colors": [
@@ -7960,8 +8164,8 @@ export const catalog: CatalogModel[] = [
    "Disco (Ø=180mm) com acionamento hidráulico"
   ],
   [
-   "Potência",
-   "2000W"
+   "Torque nominal",
+   "15,3 N.m"
   ]
  ],
  "colors": [
@@ -8046,7 +8250,7 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Bateria",
-   "LifeP04"
+   "LiFePO4 removível"
   ],
   [
    "Capacidade",
@@ -8107,6 +8311,22 @@ export const catalog: CatalogModel[] = [
   [
    "Freio traseiro",
    "disco"
+  ],
+  [
+   "Painel",
+   "Digital TFT (velocidade, nível de bateria, modo de condução, hodômetro, temperatura e indicadores de direção)"
+  ],
+  [
+   "Rodas",
+   "Liga leve aro 17"
+  ],
+  [
+   "Freios",
+   "À disco"
+  ],
+  [
+   "Acessórios",
+   "Espaço para segunda bateria"
   ]
  ],
  "colors": [
@@ -8483,7 +8703,7 @@ export const catalog: CatalogModel[] = [
  "specs": [
   [
    "Tipo do motor",
-   "Monocilindrico, 4T, refrigerado a ar, OHC"
+   "Monocilindrico, 4T, 2 Válvulas, refrigerado a ar, OHC"
   ],
   [
    "Cilindrada",
@@ -8631,7 +8851,7 @@ export const catalog: CatalogModel[] = [
  "specs": [
   [
    "Tipo do motor",
-   "Monocilindrico, 4T, refrigerado a ar, OHC"
+   "Monocilindrico, 4T, 2 Válvulas, refrigerado a ar, OHC"
   ],
   [
    "Cilindrada",
@@ -8703,11 +8923,11 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Freio dianteiro",
-   "Disco (Ø=160 mm) com acionamento hidráulico"
+   "Hidráulico Disco"
   ],
   [
    "Freio traseiro",
-   "Disco (Ø=210 mm) com acionamento hidráulico"
+   "Hidráulico Disco"
   ],
   [
    "Câmbio",
@@ -8758,7 +8978,7 @@ export const catalog: CatalogModel[] = [
  "specs": [
   [
    "Tipo do motor",
-   "Monocilindrico, 4T, refrigerado a ar, OHC"
+   "Monocilindrico, 4T, 2 Válvulas, refrigerado a ar, OHC"
   ],
   [
    "Cilindrada",
@@ -8909,7 +9129,7 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Cilindrada",
-   "289,08c"
+   "289,08cc"
   ],
   [
    "Potência máxima",
@@ -9049,7 +9269,7 @@ export const catalog: CatalogModel[] = [
  "specs": [
   [
    "Tipo do motor",
-   "Bicilindrico, 4T, 8 válvulas, SOHC"
+   "Bicilindrico em V, 4T, 8 válvulas, SOHC"
   ],
   [
    "Cilindrada",
@@ -9277,6 +9497,18 @@ export const catalog: CatalogModel[] = [
   [
    "Freio traseiro",
    "Disco (Ø=190mm) com acionamento hidráulico"
+  ],
+  [
+   "Acessórios",
+   "Bagageiro traseiro, cinto de segurança 4 pontos e porta USB com carregamento de 5v"
+  ],
+  [
+   "Marcha ré",
+   "Sim"
+  ],
+  [
+   "Freios",
+   "Dianteiro e traseiro a disco hidráulico"
   ]
  ],
  "colors": [
@@ -9391,11 +9623,23 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Freio traseiro",
-   "Disco (Ø=190mm) com acionamento hidráulico"
+   "Disco com acionamento hidráulico"
   ],
   [
    "Acessórios",
    "Bagageiro traseiro com tela, cinto de segurança 4 pontos"
+  ],
+  [
+   "Freio dianteiro",
+   "Não possui"
+  ],
+  [
+   "Peso em ordem de marcha",
+   "125,5kg"
+  ],
+  [
+   "Câmbio",
+   "Variável CVT + Reverso"
   ]
  ],
  "colors": [
@@ -9499,7 +9743,7 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Carga máxima",
-   "150kg (piloto+passageiro+bagagem+acessórios)"
+   "150kg (incluindo condutor)"
   ],
   [
    "Tanque de combustível",
@@ -9519,7 +9763,23 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Freio traseiro",
-   "Disco (Ø=190mm) com acionamento hidráulico"
+   "Disco (Ø=220mm) com acionamento hidráulico"
+  ],
+  [
+   "Câmbio",
+   "D-N-R / Variável CVT + Reverso"
+  ],
+  [
+   "Painel",
+   "Digital"
+  ],
+  [
+   "Acessórios",
+   "Bagageiro traseiro"
+  ],
+  [
+   "Marcha ré",
+   "Sim"
   ]
  ],
  "colors": [
@@ -9925,6 +10185,10 @@ export const catalog: CatalogModel[] = [
   [
    "Iluminação",
    "LED dianteira e traseira"
+  ],
+  [
+   "Acessórios",
+   "Campainha de ré e buzina"
   ]
  ],
  "colors": [
@@ -10670,6 +10934,18 @@ export const catalog: CatalogModel[] = [
   [
    "Roda traseira / Aro",
    "225/40-10″."
+  ],
+  [
+   "Painel",
+   "100% digital (velocidade, modo de condução, nível de bateria e odômetro)"
+  ],
+  [
+   "Iluminação",
+   "FULL LED"
+  ],
+  [
+   "Acessórios",
+   "Cesto para transporte de carga, porta-objetos, sissy bar (encosto para passageiro) e espaço para 2ª bateria"
   ]
  ],
  "colors": [
@@ -10831,6 +11107,14 @@ export const catalog: CatalogModel[] = [
   [
    "Freio traseiro",
    "Tambor (Ø=117mm) com acionamento a cabo"
+  ],
+  [
+   "Painel",
+   "100% digital"
+  ],
+  [
+   "Acessórios",
+   "Bagageiro traseiro, porta-objetos (frontal, inferior, laterais e traseiro tipo baú), encosto de costas e braços"
   ]
  ],
  "colors": [
@@ -11002,7 +11286,7 @@ export const catalog: CatalogModel[] = [
  "specs": [
   [
    "Tipo do motor",
-   "XC4F18-T / SWJ16"
+   "SWJ16"
   ],
   [
    "Cilindrada",
@@ -11022,7 +11306,7 @@ export const catalog: CatalogModel[] = [
   ],
   [
    "Sinaleiras dianteira e traseira",
-   "Halôgeno"
+   "Halôgeno, repetidor na lateral"
   ],
   [
    "Luz de freio",
@@ -11099,6 +11383,10 @@ export const catalog: CatalogModel[] = [
   [
    "Acessórios",
    "Rádio AM/FM, ar condicionado, vidros elétricos, carregador USB e direção elétrica"
+  ],
+  [
+   "Dimensão da caçamba – CxLxA (mm)",
+   "3050x1645x370"
   ]
  ],
  "colors": [

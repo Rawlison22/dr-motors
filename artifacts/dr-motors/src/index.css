@@ -944,3 +944,13 @@ html{scroll-padding-top:calc(82px + var(--sat))}
 @media (max-width:680px){
   .back-to-top{right:calc(16px + var(--sar));bottom:calc(16px + var(--sab));width:46px;height:46px}
 }
+
+/* Botão "Quero esse!" com ícone do WhatsApp (pedido do dono, 2026-12-28) */
+.inquiry-link { font-size: 12px; letter-spacing: .2px; }
+.inquiry-link .whatsapp-icon { flex: none; color: #fff; }
+
+/* Carrossel mobile: sem hover grudado no toque */
+@media (hover: none) {
+  .motorcycle-card:hover { transform: none; }
+  .motorcycle-card:hover .photo-layer.is-contain:not(.is-out) { transform: scale(var(--zoom, 1)); }
+}

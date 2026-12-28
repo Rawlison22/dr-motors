@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { LocationPopover } from '@/components/location-popover';
 import NotFound from '@/pages/not-found';
@@ -6,6 +6,7 @@ import { ArrowDown, ArrowUp, ArrowUpRight, MessageCircle, Play, MoveRight, Searc
 import { HeroBackground } from '@/components/hero-showcase';
 import { ColorDots, ModelDetail } from '@/components/model-detail';
 import { InstallApp } from '@/components/install-app';
+import { WhatsAppIcon } from '@/components/whatsapp-icon';
 import { catalog, categories, type CatalogModel } from '@/lib/catalog';
 import drMotorsLogo from '@assets/dr-motors-logo-transparente_1794323280971.png';
 import { Link, Route, Switch, useLocation, useParams, Router as WouterRouter } from 'wouter';
@@ -56,11 +57,89 @@ const highlights = (m: CatalogModel) => {
   return (unique.length ? unique : m.specs).slice(0, 5);
 };
 
+// Carrossel automático no celular (pedido do dono, 2026-12-28): sem hover,
+// quem reproduz as fotos é o card mais visível na tela — só um por vez.
+// Cada card touch registra seu .card-visual aqui com a razão de visibilidade;
+// o coordenador elege o vencedor, para o anterior (que volta à capa/cor) e
+// agenda o novo. Limiar sozinho não basta: dois visuais podem estar 100%
+// visíveis ao mesmo tempo numa viewport alta.
+type CarouselEntry = {
+  ratio: number;
+  centerDist: number;
+  setActive: (active: boolean) => void;
+};
+const carouselRegistry = new Map<string, CarouselEntry>();
+let activeCarouselId: string | null = null;
+let pendingCarouselId: string | null = null;
+let pendingCarouselTimer: number | null = null;
+const CAROUSEL_START_RATIO = 0.65; // foto ≥65% visível para começar
+const CAROUSEL_KEEP_RATIO = 0.5;   // quem roda só para abaixo de 50%…
+const CAROUSEL_SWITCH_MARGIN = 0.08; // …ou se outro passar dele por >8%
+const CAROUSEL_START_DELAY_MS = 300; // estabilidade antes de começar (rolagem rápida não dispara)
+
+function cancelPendingCarousel() {
+  if (pendingCarouselTimer) window.clearTimeout(pendingCarouselTimer);
+  pendingCarouselTimer = null;
+  pendingCarouselId = null;
+}
+
+function recomputeActiveCarousel() {
+  let bestId: string | null = null;
+  let best: CarouselEntry | null = null;
+  for (const [id, entry] of carouselRegistry) {
+    if (entry.ratio < CAROUSEL_START_RATIO) continue;
+    if (!best || entry.ratio > best.ratio + 0.001
+      || (Math.abs(entry.ratio - best.ratio) <= 0.001 && entry.centerDist < best.centerDist)) {
+      best = entry;
+      bestId = id;
+    }
+  }
+  // Histerese: quem já está rodando mantém o posto enquanto estiver ≥50%
+  // visível e nenhum outro estiver claramente mais visível que ele.
+  if (activeCarouselId && bestId !== activeCarouselId) {
+    const current = carouselRegistry.get(activeCarouselId);
+    if (current && current.ratio >= CAROUSEL_KEEP_RATIO
+      && (!best || best.ratio - current.ratio < CAROUSEL_SWITCH_MARGIN)) {
+      bestId = activeCarouselId;
+    }
+  }
+  if (bestId === activeCarouselId) {
+    if (pendingCarouselId && pendingCarouselId !== bestId) cancelPendingCarousel();
+    return;
+  }
+  // O anterior para na hora (volta à capa/cor); o novo espera estabilizar.
+  if (activeCarouselId) {
+    carouselRegistry.get(activeCarouselId)?.setActive(false);
+    activeCarouselId = null;
+  }
+  if (pendingCarouselId === bestId) return;
+  cancelPendingCarousel();
+  if (!bestId) return;
+  pendingCarouselId = bestId;
+  pendingCarouselTimer = window.setTimeout(() => {
+    pendingCarouselTimer = null;
+    const id = pendingCarouselId;
+    pendingCarouselId = null;
+    if (id && carouselRegistry.has(id)) {
+      activeCarouselId = id;
+      carouselRegistry.get(id)?.setActive(true);
+    }
+  }, CAROUSEL_START_DELAY_MS);
+}
+
 function Card({ m, index, total, onInquiry }: { m: CatalogModel; index: number; total: number; onInquiry: (n: string) => void }) {
   const [photo, setPhoto] = useState(m.cover);
-  const [hoverIdx, setHoverIdx] = useState(-1);
+  const [slideIdx, setSlideIdx] = useState(-1);
   const [broken, setBroken] = useState<ReadonlySet<string>>(new Set());
+  // Carrossel mobile: `mobileActive` = este card é o eleito do coordenador;
+  // `colorPinned` = a pessoa escolheu uma cor e ela fica até o card sair de cena.
+  const [mobileActive, setMobileActive] = useState(false);
+  const [colorPinned, setColorPinned] = useState(false);
+  const [autoplayOk, setAutoplayOk] = useState(() =>
+    window.matchMedia('(hover: none) and (pointer: coarse)').matches
+    && !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const timer = useRef<number | null>(null);
+  const visualRef = useRef<HTMLDivElement | null>(null);
   // O nome da cor sai da foto exibida: capa que é foto de cor já mostra o
   // nome, e trocar a foto nunca deixa nome de outra cor na tela.
   const colorName = m.colors.find((c) => c.image === photo)?.name ?? '';
@@ -68,16 +147,15 @@ function Card({ m, index, total, onInquiry }: { m: CatalogModel; index: number; 
     () => m.gallery.filter((g) => g !== photo && !broken.has(g)),
     [photo, m.gallery, broken],
   );
-  const stopHover = () => {
+  const stopSlideshow = useCallback(() => {
     if (timer.current) window.clearInterval(timer.current);
     timer.current = null;
-    setHoverIdx(-1);
-  };
-  const startHover = () => {
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches
-      || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    setSlideIdx(-1);
+  }, []);
+  const startSlideshow = useCallback(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches
       || slides.length < 2) return;
-    stopHover();
+    stopSlideshow();
     let i = 0;
     const preload = (n: number) => {
       const img = new Image();
@@ -85,32 +163,114 @@ function Card({ m, index, total, onInquiry }: { m: CatalogModel; index: number; 
       img.src = slides[n % slides.length];
     };
     preload(0); preload(1);
-    setHoverIdx(0);
+    setSlideIdx(0);
     timer.current = window.setInterval(() => {
       i = (i + 1) % slides.length;
-      setHoverIdx(i);
+      setSlideIdx(i);
       preload(i + 1);
     }, 1600);
+  }, [slides, stopSlideshow]);
+  // PC: hover/foco como sempre foi. Celular: quem manda é o coordenador.
+  const startHover = () => {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    startSlideshow();
+  };
+  const stopHover = () => {
+    // Toque gera mouseleave sintético; não pode matar o carrossel mobile.
+    if (mobileActive) return;
+    stopSlideshow();
   };
   useEffect(() => () => { if (timer.current) window.clearInterval(timer.current); }, []);
-  const shown = hoverIdx >= 0 && slides[hoverIdx] ? slides[hoverIdx] : photo;
+
+  // Liga/desliga o modo touch se o aparelho mudar (mouse conectado, girar,
+  // "reduzir movimento" ligado no meio da sessão).
+  useEffect(() => {
+    const coarse = window.matchMedia('(hover: none) and (pointer: coarse)');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setAutoplayOk(coarse.matches && !reduced.matches);
+    update();
+    coarse.addEventListener('change', update);
+    reduced.addEventListener('change', update);
+    return () => {
+      coarse.removeEventListener('change', update);
+      reduced.removeEventListener('change', update);
+    };
+  }, []);
+
+  // Registra o visual no coordenador e reporta a visibilidade. Sem listener
+  // de scroll: IntersectionObserver não briga com a rolagem.
+  useEffect(() => {
+    if (!autoplayOk || !visualRef.current) {
+      setMobileActive(false);
+      return;
+    }
+    const entry: CarouselEntry = {
+      ratio: 0,
+      centerDist: Number.POSITIVE_INFINITY,
+      setActive: setMobileActive,
+    };
+    carouselRegistry.set(m.slug, entry);
+    const observer = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        entry.ratio = e.intersectionRatio;
+        const r = e.boundingClientRect;
+        entry.centerDist = Math.hypot(
+          r.left + r.width / 2 - window.innerWidth / 2,
+          r.top + r.height / 2 - window.innerHeight / 2,
+        );
+      }
+      recomputeActiveCarousel();
+    }, { threshold: [0, 0.25, 0.5, 0.65, 0.8, 0.9, 1] });
+    observer.observe(visualRef.current);
+    return () => {
+      observer.disconnect();
+      carouselRegistry.delete(m.slug);
+      if (activeCarouselId === m.slug) activeCarouselId = null;
+      if (pendingCarouselId === m.slug) cancelPendingCarousel();
+      setMobileActive(false);
+      recomputeActiveCarousel();
+    };
+  }, [autoplayOk, m.slug]);
+
+  // Eleito (e sem cor fixada pela pessoa) = reproduz; perdeu o posto = para
+  // e volta à capa/cor, e a cor fixada é liberada para a próxima vez.
+  useEffect(() => {
+    if (!mobileActive) setColorPinned(false);
+  }, [mobileActive]);
+  useEffect(() => {
+    if (mobileActive && photo && !colorPinned) startSlideshow();
+    else stopSlideshow();
+    return () => stopSlideshow();
+  }, [mobileActive, photo, colorPinned, startSlideshow, stopSlideshow]);
+
+  // Aba/app em segundo plano: para; ao voltar, retoma se ainda for o eleito.
+  useEffect(() => {
+    const onVisibility = () => {
+      if (document.hidden) stopSlideshow();
+      else if (mobileActive && photo && !colorPinned) startSlideshow();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => document.removeEventListener('visibilitychange', onVisibility);
+  }, [mobileActive, photo, colorPinned, startSlideshow, stopSlideshow]);
+
+  const shown = slideIdx >= 0 && slides[slideIdx] ? slides[slideIdx] : photo;
   const onImgError = () => {
     // Foto fora do ar (hotlink trocado): sai do carrossel; se era a foto
     // principal, volta para a capa e, sem capa, para o gráfico.
     setBroken((prev) => new Set(prev).add(shown));
     if (shown === photo) setPhoto(photo !== m.cover && !broken.has(m.cover) ? m.cover : '');
-    else stopHover();
+    else stopSlideshow();
   };
   return (
     <article className="motorcycle-card" data-testid={`card-model-${m.slug}`}>
-      <div className={`card-visual${photo ? ' has-photo' : ''}`}>
+      <div ref={visualRef} className={`card-visual${photo ? ' has-photo' : ''}`}>
         <div className="visual-head"><span>{m.category}</span><span className="visual-index">{String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span></div>
         {photo ? (
           <Link href={`/moto/${m.slug}`} className="visual-photo" aria-label={`Ver detalhes de ${m.name}`}
             onMouseEnter={startHover} onMouseLeave={stopHover} onFocus={startHover} onBlur={stopHover}>
             <img key={shown} src={shown} alt={`${m.name}${colorName && shown === photo ? ` — ${colorName}` : ''}`}
               loading="lazy" decoding="async" referrerPolicy="no-referrer" draggable={false} onError={onImgError}
-              className={`photo-layer ${hoverIdx >= 0 && slides[hoverIdx] ? 'is-fill' : 'is-contain'} is-in`} />
+              className={`photo-layer ${slideIdx >= 0 && slides[slideIdx] ? 'is-fill' : 'is-contain'} is-in`} />
           </Link>
         ) : (
           <Link href={`/moto/${m.slug}`} className="visual-graphic" aria-label={`Ver detalhes de ${m.name}`}>
@@ -127,7 +287,7 @@ function Card({ m, index, total, onInquiry }: { m: CatalogModel; index: number; 
             <h3><Link href={`/moto/${m.slug}`}>{m.name}</Link></h3></div>
           <Link href={`/moto/${m.slug}`} className="card-arrow" aria-label={`Abrir ${m.name}`}><ArrowUpRight size={18} /></Link>
         </div>
-        <ColorDots model={m} active={photo} onPick={(img) => { stopHover(); setPhoto(img); }} />
+        <ColorDots model={m} active={photo} onPick={(img) => { stopSlideshow(); setPhoto(img); setColorPinned(true); }} />
         {colorName && <p className="card-color-name">{colorName}</p>}
         <dl className="spec-list">
           {highlights(m).map(([k, v]) => <div className="spec-row" key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
@@ -136,8 +296,9 @@ function Card({ m, index, total, onInquiry }: { m: CatalogModel; index: number; 
         {(m.youtubeId || m.video) && (
           <Link href={`/moto/${m.slug}#video`} className="gallery-link video-link"><Play size={15} /> Assistir ao vídeo</Link>
         )}
-        <button className="inquiry-link" type="button" onClick={() => onInquiry(m.name)}>
-          <MessageCircle size={17} /><span>Consultar este modelo</span><MoveRight size={17} />
+        <button className="inquiry-link" type="button" onClick={() => onInquiry(m.name)}
+          aria-label={`Quero esse! Consultar ${m.name} no WhatsApp`}>
+          <WhatsAppIcon size={17} /><span>Quero esse!</span><MoveRight size={17} />
         </button>
       </div>
     </article>
