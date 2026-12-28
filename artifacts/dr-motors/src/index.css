@@ -918,3 +918,29 @@ html{scroll-padding-top:calc(82px + var(--sat))}
 @media (display-mode:fullscreen),(display-mode:standalone){
   body{overscroll-behavior-y:none}
 }
+
+/* --- Botão voltar ao topo (2026-12-27) ---
+   Fixo no canto inferior direito, preto com setinha para cima, em todas
+   as páginas. Escondido no topo; aparece ao rolar para baixo. Respeita
+   a safe-area para não ficar cortado no app instalado (iPhone/Android
+   tela cheia). */
+.back-to-top{
+  position:fixed;
+  right:calc(18px + var(--sar));
+  bottom:calc(18px + var(--sab));
+  z-index:30;
+  width:48px;height:48px;
+  display:grid;place-items:center;
+  padding:0;border:1px solid rgba(255,255,255,.28);border-radius:50%;
+  background:#000;color:#fff;cursor:pointer;
+  box-shadow:0 8px 24px rgba(0,0,0,.38);
+  opacity:0;visibility:hidden;transform:translateY(10px);pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease,visibility .25s;
+  -webkit-tap-highlight-color:transparent;
+}
+.back-to-top.is-visible{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.back-to-top:active{transform:translateY(0) scale(.96)}
+.back-to-top:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (max-width:680px){
+  .back-to-top{right:calc(16px + var(--sar));bottom:calc(16px + var(--sab));width:46px;height:46px}
+}

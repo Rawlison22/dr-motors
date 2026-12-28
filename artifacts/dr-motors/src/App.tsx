@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, 
 import { ErrorBoundary } from '@/components/error-boundary';
 import { LocationPopover } from '@/components/location-popover';
 import NotFound from '@/pages/not-found';
-import { ArrowDown, ArrowUpRight, MessageCircle, Play, MoveRight, Search } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpRight, MessageCircle, Play, MoveRight, Search } from 'lucide-react';
 import { HeroBackground } from '@/components/hero-showcase';
 import { ColorDots, ModelDetail } from '@/components/model-detail';
 import { InstallApp } from '@/components/install-app';
@@ -291,6 +291,45 @@ function DetailPage({ onInquiry }: { onInquiry: (n?: string) => void }) {
   return <ModelDetail model={model} onInquiry={onInquiry} />;
 }
 
+// Botão "voltar ao topo" (pedido do dono, 2026-12-27): fixo no canto
+// inferior direito em todas as páginas, preto com setinha para cima.
+// Aparece ao rolar para baixo e some ao voltar ao topo; só serve para
+// levar ao topo da página.
+function BackToTop() {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      setVisible(window.scrollY > 400);
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  return (
+    <button
+      type="button"
+      className={`back-to-top${visible ? ' is-visible' : ''}`}
+      aria-label="Voltar ao topo"
+      aria-hidden={!visible}
+      tabIndex={visible ? 0 : -1}
+      onClick={() => {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, left: 0, behavior: reduced ? 'auto' : 'smooth' });
+      }}
+    >
+      <ArrowUp size={22} aria-hidden="true" />
+    </button>
+  );
+}
+
 function Router() {
   const [inquiryOpen, setInquiryOpen] = useState(false);
   const [inquiryLoaded, setInquiryLoaded] = useState(false);
@@ -309,6 +348,7 @@ function Router() {
           <Route component={NotFound} />
         </Switch>
       </Shell>
+      <BackToTop />
       {inquiryLoaded && (
         <Suspense fallback={null}>
           <InquiryDialog open={inquiryOpen} initialModel={inquiryModel}
