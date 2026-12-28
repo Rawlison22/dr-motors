@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'wouter';
-import { ArrowLeft, ChevronLeft, ChevronRight, MessageCircle } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/whatsapp-icon';
 import type { CatalogModel } from '@/lib/catalog';
 import { VideoPlayer } from '@/components/video-player';
 
@@ -160,8 +161,9 @@ export function ModelDetail({ model, onInquiry }: { model: CatalogModel; onInqui
           {model.tagline && <p className="detail-tagline">{model.tagline}</p>}
           {model.description && <p className="detail-desc">{model.description}</p>}
           {model.colorNames.length > 0 && <p className="detail-desc"><strong>Cores:</strong> {model.colorNames.join(' · ')}</p>}
-          <button type="button" className="inquiry-link detail-cta" onClick={() => onInquiry(model.name)}>
-            <MessageCircle size={17} /><span>Consultar este modelo no WhatsApp</span>
+          <button type="button" className="inquiry-link detail-cta" onClick={() => onInquiry(model.name)}
+            aria-label={`Quero esse! Consultar ${model.name} no WhatsApp`}>
+            <WhatsAppIcon size={17} /><span>Quero esse!</span>
           </button>
 
           <h2>Ficha técnica completa</h2>
